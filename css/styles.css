@@ -1,0 +1,3514 @@
+
+    :root {
+      --ink: #2f0055;
+      --soft-ink: #6d5b76;
+      --paper: rgba(255, 255, 255, 0.78);
+      --rose: #e85d8c;
+      --coral: #ff8a7a;
+      --gold: #e7b85f;
+      --sky: #98d8dc;
+      --mint: #bde7c7;
+      --shadow: 0 24px 70px rgba(72, 36, 73, 0.22);
+
+      /* ── Libro: papel y tinta (edición de colección) ── */
+      --page-light: #fffdf8;
+      --page-mid: #faf4ea;
+      --page-deep: #f2e9d9;
+      --page-shade: rgba(190, 160, 115, 0.16);
+      --page-ink: #46363f;
+      --page-ink-soft: #7c6a6e;
+      --page-rose: #8f3f5c;
+      --page-rule: rgba(186, 146, 98, 0.55);
+      --page-frame: rgba(168, 133, 92, 0.30);
+      --page-gold: #c49345;
+      --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-caps: "Marcellus", Georgia, "Times New Roman", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 219, 142, 0.88), transparent 28%),
+        radial-gradient(circle at 85% 18%, rgba(152, 216, 220, 0.76), transparent 24%),
+        radial-gradient(circle at 72% 82%, rgba(189, 231, 199, 0.76), transparent 25%),
+        linear-gradient(135deg, #fff2f4 0%, #fff8e8 48%, #eef9f7 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.32) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.28) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.14));
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -48px;
+      width: 22px;
+      height: 22px;
+      transform: rotate(45deg);
+      background: rgba(232, 93, 140, 0.55);
+      animation: float-up var(--duration) linear infinite;
+      left: var(--left);
+      opacity: 0;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .heart::before {
+      left: -11px;
+    }
+
+    .heart::after {
+      top: -11px;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0 56px;
+    }
+
+    .hero {
+      min-height: 88vh;
+      display: grid;
+      align-items: center;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+      gap: 34px;
+    }
+
+    .intro {
+      padding: 36px 0;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border: 1px solid rgba(232, 93, 140, 0.28);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.56);
+      color: #8b3c60;
+      font-size: 0.95rem;
+      font-weight: 700;
+      box-shadow:
+    inset 0 0 15px rgba(255,255,255,.35),
+    0 0 20px rgba(255,0,110,.45),
+    0 0 40px rgba(131,56,236,.35),
+    0 0 70px rgba(58,134,255,.25);
+    }
+
+    h1 {
+      margin: 22px 0 16px;
+      font-size: clamp(3rem, 8vw, 6.6rem);
+      line-height: 0.92;
+      letter-spacing: 0;
+    }
+
+    .name {
+      display: block;
+      color: var(--rose);
+      text-shadow:
+    0 0 8px rgba(255,255,255,.8),
+    0 0 20px rgba(255,255,255,.5);
+    }
+
+    .subtitle {
+      max-width: 650px;
+      margin: 0;
+      color: var(--soft-ink);
+      font-size: clamp(1.08rem, 2.2vw, 1.32rem);
+      line-height: 1.7;
+    }
+
+    .highlight-bg {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.74);
+      border-radius: 8px;
+      box-shadow: 0 14px 38px rgba(72, 36, 73, 0.13);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    a.button,
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 13px 18px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    a.button.primary,
+    button.primary {
+      color: rgb(255, 255, 255);
+      background: linear-gradient(135deg, var(--rose), var(--coral));
+      box-shadow: 0 16px 34px rgba(232, 93, 140, 0.28);
+    }
+
+    a.button.secondary,
+    button.secondary {
+      color: #7a3152;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(122, 49, 82, 0.16);
+    }
+
+    a.button:hover,
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 42px rgba(72, 36, 73, 0.18);
+    }
+
+    .keepsake {
+      position: relative;
+      padding: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 8px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .photo-frame {
+      display: grid;
+      place-items: center;
+      min-height: 390px;
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.38), rgba(255,255,255,0.1)),
+        conic-gradient(from 180deg at 50% 50%, #ff8a7a, #e7b85f, #98d8dc, #bde7c7, #e85d8c, #ff8a7a);
+      overflow: hidden;
+    }
+
+    
+ .portrait {
+    width: min(78%, 330px);
+    aspect-ratio: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+    text-align: center;
+    color: white;
+    padding: 32px;
+
+    background: linear-gradient(
+        45deg,
+        #ff006e,
+        #1511f3,
+        #3a86ff,
+        #55ff06,
+        #fa003e,
+        #ae00ff,
+        #ff006e
+    );
+
+    background-size: 400% 400%;
+    animation: rgbFlow 15s linear infinite;
+
+    box-shadow:
+        inset 0 0 15px rgba(255,255,255,.35),
+        0 0 20px rgba(255,0,110,.35),
+        0 0 40px rgba(131,56,236,.30);
+}
+
+.portrait span {
+    font-size: clamp(4.8rem, 12vw, 7.2rem);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 12px;
+
+    background: linear-gradient(
+        90deg,
+        #ff0000,
+        #ff7300,
+        #ffee00,
+        #00ff88,
+        #00c3ff,
+        #6a00ff,
+        #ff00aa,
+        #ff0000
+    );
+
+    background-size: 600% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    animation: rgbText 15s linear infinite;
+}
+
+    .portrait small {
+      display: block;
+      margin-top: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.78rem;
+
+      background: linear-gradient(
+        90deg,
+        #ff0055,
+        #09ff00,
+        #00fff2,
+        #00ff88,
+        #00c3ff,
+        #0048ff,
+        #cc00ff,
+        #ff00aa,
+        #8400ff
+      );
+
+      background-size: 600% 100%;
+      background-position: 0% 50%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+
+      animation: rgbText 15s linear infinite;
+    }
+
+    @keyframes rgbText {
+      0% {
+        background-position: 0% 50%;
+      }
+      100% {
+        background-position: 600% 50%;
+      }
+    }
+
+    .note-strip {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 28px;
+      padding: 16px 18px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 18px 40px rgba(72, 36, 73, 0.16);
+      font-weight: 750;
+      color: #7a3152;
+    }
+
+    section {
+      padding: 54px 0;
+    }
+
+    .section-title {
+      margin: 0 0 18px;
+      font-size: clamp(3.8rem, 9vw, 5.8rem);
+      line-height: 1.05;
+      background: linear-gradient(90deg, #8e2de2, #b14ce8, #c084fc, #7c3aed, #9b59b6, #a855f7, #8e2de2);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      animation: titlePurpleFlow 14s linear infinite;
+    }
+
+    @keyframes titlePurpleFlow {
+      0% {
+        background-position: 0% 50%;
+      }
+      100% {
+        background-position: 300% 50%;
+      }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .card {
+      min-height: 190px;
+      padding: 22px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.74);
+      box-shadow: 0 14px 38px rgba(72, 36, 73, 0.13);
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 10px;
+      color: #9a3c64;
+      font-size: 1.05rem;
+    }
+
+    .card p,
+    .letter p {
+      color: var(--soft-ink);
+      line-height: 1.72;
+      margin: 0;
+    }
+
+    .letter {
+      padding: clamp(24px, 5vw, 46px);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: var(--shadow);
+    }
+
+    .letter p + p {
+      margin-top: 18px;
+    }
+
+    .hidden-message {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 450ms ease;
+    }
+
+    .hidden-message.open {
+      grid-template-rows: 1fr;
+    }
+
+    .hidden-message > div {
+      overflow: hidden;
+    }
+
+    .promise {
+      margin-top: 18px;
+      padding: 18px;
+      border-left: 5px solid var(--rose);
+      background: rgba(255, 246, 248, 0.9);
+      color: #6e3150;
+      line-height: 1.7;
+      border-radius: 8px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .line {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 18px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.66);
+      border: 1px solid rgba(255, 255, 255, 0.76);
+    }
+
+    .dot {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: white;
+      background: var(--rose);
+      font-weight: 900;
+    }
+
+    .line h3 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+    }
+
+    .line p {
+      margin: 0;
+      color: var(--soft-ink);
+      line-height: 1.65;
+    }
+
+    footer {
+      padding: 30px 0 12px;
+      color: #7c5e70;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .spark {
+      display: inline-block;
+      animation: pulse 1.4s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes float-up {
+      0% {
+        transform: translateY(0) rotate(45deg) scale(0.75);
+        opacity: 0;
+      }
+      14% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(-112vh) rotate(45deg) scale(1.12);
+        opacity: 0;
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.16);
+      }
+    }
+.book-section{
+    padding:120px 0;
+    text-align:center;
+}
+
+.book-title-main{
+    font-size:clamp(2.5rem,6vw,4rem);
+    margin-bottom:20px;
+    animation:titlePastel 14s linear infinite;
+}
+
+.book-title-main i{
+    vertical-align:middle;
+    font-style:normal;
+}
+
+/* Recorre exactamente 8 colores pastel con transición suave e infinita */
+@keyframes titlePastel{
+    0%{ color:#ffb7d0; }
+    12.5%{ color:#ffd3ad; }
+    25%{ color:#fff0a6; }
+    37.5%{ color:#b3edcf; }
+    50%{ color:#b8dcff; }
+    62.5%{ color:#d6b7ff; }
+    75%{ color:#eeb7ff; }
+    87.5%{ color:#ffc0ad; }
+    100%{ color:#ffb7d0; }
+}
+
+.book-text{
+    max-width:700px;
+    margin:0 auto 60px;
+    color:var(--soft-ink);
+    font-size:1.2rem;
+    line-height:1.8;
+}
+
+.book-wrapper{
+    display:inline-block;
+    position:relative;
+    perspective:1200px;
+    isolation:isolate;
+    animation:bookBreathe 7s ease-in-out infinite;
+}
+
+.book{
+    width:260px;
+    height:340px;
+    margin:auto;
+    position:relative;
+    cursor:pointer;
+    transform-style:preserve-3d;
+    /* La caja raíz (plano z=0) no debe capturar el ratón en zonas vacías:
+       solo reaccionan las hojas y la foto de la contraportada (se reactivan
+       explícitamente debajo). Sin esto, la contraportada (z negativa) nunca
+       recibiría hover ni arrastre. */
+    pointer-events:none;
+}
+
+.book__leaves{
+    position:absolute;
+    inset:0;
+    transform-style:preserve-3d;
+    z-index:1;
+    /* El contenedor no roba el puntero sobre la contraportada; las hojas y
+       su contenido se reactivan abajo, y las hojas volteadas (is-open)
+       siguen pasando los clics (regla posterior). */
+    pointer-events:none;
+}
+
+/* Interacción: solo las hojas (con su contenido) y el marco de la foto de la
+   contraportada vuelven a recibir puntero; las hojas is-open mantienen su
+   pointer-events:none por la regla posterior (.book__page.is-open). */
+.book__leaves .book__page{
+    pointer-events:auto;
+}
+
+.book__back .book__back-photo-frame{
+    pointer-events:auto;
+}
+
+/* ── Portada (front cover) ── */
+.book__cover{
+    position:absolute;
+    inset:0;
+    border-radius:14px;
+    overflow:visible;
+    transform:translateZ(18px);
+    transform-style:preserve-3d;
+    z-index:10;
+    background:linear-gradient(
+        135deg,
+        #f6c9d8,
+        #f1b4cb 38%,
+        #e79eb8 70%,
+        #d888a7
+    );
+    box-shadow:
+        0 14px 30px rgba(70,20,50,.28),
+        0 42px 90px rgba(70,20,50,.20),
+        inset 0 0 0 1px rgba(120,30,70,.12),
+        inset 0 0 50px rgba(120,30,70,.14);
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+}
+
+/* Cara interior de la portada (papel) — visible al abrir */
+.book__cover-back{
+    position:absolute;
+    inset:0;
+    transform:rotateY(180deg);
+    border-radius:14px;
+    background:linear-gradient(135deg, #fffdf8, #fbf6ef);
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+    box-shadow:inset 0 0 30px rgba(190,170,130,.14);
+}
+
+.book__shine,
+.book__title,
+.book__subtitle,
+.book__lock{
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+}
+
+/* ── Capas de material de la portada (solo decoración) ── */
+.book__cover-material{
+    position:absolute;
+    inset:0;
+    border-radius:14px;
+    background:
+        radial-gradient(130% 110% at 22% 14%, rgba(255,255,255,.34), transparent 55%),
+        radial-gradient(110% 90% at 88% 10%, rgba(255,214,150,.30), transparent 46%),
+        radial-gradient(95% 75% at 72% 100%, rgba(150,50,95,.20), transparent 58%),
+        linear-gradient(150deg, #f9d2df 0%, #f2b5cb 38%, #e89fb9 68%, #d58aa8 100%);
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+}
+
+.book__cover-grain{
+    position:absolute;
+    inset:0;
+    border-radius:14px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:120px 120px;
+    opacity:.07;
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+}
+
+.book__cover-vignette{
+    position:absolute;
+    inset:0;
+    border-radius:14px;
+    background:radial-gradient(95% 95% at 50% 42%, transparent 52%, rgba(120,25,70,.14) 80%, rgba(90,15,55,.26) 100%);
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+}
+
+.book__cover-sheen{
+    position:absolute;
+    inset:0;
+    border-radius:14px;
+    background:
+        linear-gradient(180deg, rgba(255,255,255,.32) 0%, rgba(255,255,255,.10) 18%, rgba(255,255,255,0) 44%),
+        linear-gradient(100deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 32%);
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+}
+
+.book__cover-frame{
+    position:absolute;
+    inset:14px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,.32);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.42),
+        inset 0 -1px 1px rgba(120,25,70,.20),
+        0 1px 1px rgba(120,25,70,.18);
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+}
+
+.book__cover-gild{
+    position:absolute;
+    inset:19px;
+    border-radius:8px;
+    border:1px solid rgba(231,184,95,.62);
+    box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.12),
+        0 0 9px rgba(231,184,95,.20);
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+}
+
+/* Cabezadas del lomo (costuras decorativas) */
+.book__headband,
+.book__tailband{
+    position:absolute;
+    left:3px;
+    width:31px;
+    height:10px;
+    border-radius:6px;
+    background:
+        linear-gradient(90deg, rgba(255,255,255,.32), rgba(255,255,255,0) 55%, rgba(0,0,0,.14)),
+        repeating-linear-gradient(90deg, #c98f5f 0px, #c98f5f 4px, #efd9a6 4px, #efd9a6 8px);
+    box-shadow:
+        inset 0 -1px 1px rgba(0,0,0,.30),
+        inset 0 1px 1px rgba(255,255,255,.38),
+        0 1px 2px rgba(60,10,40,.35);
+    z-index:7;
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+}
+
+.book__headband{
+    top:8px;
+}
+
+.book__tailband{
+    bottom:8px;
+}
+
+/* ── Llave (flotante, se anima con GSAP hasta el candado) ── */
+.book__key{
+    position:absolute;
+    top:-20px;
+    right:-30px;
+    z-index:5;
+    border:0;
+    background:transparent;
+    padding:8px;
+    font-size:34px;
+    line-height:1;
+    color:#e7b85f;
+    text-shadow:0 0 14px rgba(231,184,95,.65);
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    animation:keyFloat 3s ease-in-out infinite;
+}
+
+.book__key:hover{
+    color:#ffd98a;
+}
+
+.book__key.no-float{
+    animation:none;
+}
+
+@keyframes keyFloat{
+    0%,100%{
+        transform:rotate(32deg) translateY(0);
+    }
+    50%{
+        transform:rotate(32deg) translateY(-12px);
+    }
+}
+
+/* ── Lomo (spine) ── */
+.book__cover::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    width:34px;
+    height:100%;
+    border-radius:14px 0 0 14px;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.18),
+            rgba(255,255,255,0) 18%,
+            rgba(0,0,0,.05) 52%,
+            rgba(0,0,0,.20) 100%
+        ),
+        linear-gradient(
+            90deg,
+            #944d7e 0%,
+            #c2739e 24%,
+            #e3a2be 50%,
+            #c2739e 76%,
+            #8d4973 100%
+        );
+    box-shadow:
+        inset -3px 0 5px rgba(0,0,0,.24),
+        inset -1px 0 1px rgba(0,0,0,.30),
+        inset 2px 0 3px rgba(255,255,255,.32);
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+}
+
+/* ── Contraportada (cierre del libro) ── */
+.book__back{
+    position:absolute;
+    inset:0;
+    border-radius:14px;
+    transform:translateZ(-24px);
+    z-index:0;
+    overflow:hidden;
+    background:
+        radial-gradient(130% 100% at 20% 8%, rgba(255,216,184,.20), transparent 52%),
+        radial-gradient(120% 110% at 88% 100%, rgba(50,8,34,.38), transparent 62%),
+        linear-gradient(152deg, #b0708d 0%, #945a77 42%, #70385a 100%);
+    box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.16),
+        inset 0 0 46px rgba(55,10,40,.30),
+        0 -6px 20px rgba(0,0,0,.18);
+}
+
+/* Grano del material de la contraportada */
+.book__back-grain{
+    position:absolute;
+    inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    background-size:130px 130px;
+    opacity:.10;
+    mix-blend-mode:overlay;
+}
+
+/* Viñeta para dar profundidad */
+.book__back-vignette{
+    position:absolute;
+    inset:0;
+    background:radial-gradient(110% 110% at 50% 38%, transparent 55%, rgba(45,8,32,.30) 88%, rgba(40,6,28,.42) 100%);
+}
+
+/* Marco interior (doble línea) */
+.book__back-inner{
+    position:absolute;
+    inset:10px;
+    border-radius:8px;
+    border:1px solid rgba(255,244,224,.34);
+    outline:1px solid rgba(231,184,95,.30);
+    outline-offset:3px;
+    display:flex;
+    flex-direction:column;
+    padding:14px 14px 12px;
+}
+
+.book__back-heading{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+}
+
+.book__back-rule{
+    height:1px;
+    flex:1;
+    max-width:54px;
+    background:linear-gradient(90deg, transparent, rgba(240,214,168,.7));
+}
+
+.book__back-rule:last-child{
+    background:linear-gradient(90deg, rgba(240,214,168,.7), transparent);
+}
+
+.book__back-fleuron{
+    color:#f3d9a8;
+    font-size:1rem;
+    line-height:1;
+    text-shadow:0 1px 2px rgba(70,20,45,.5);
+}
+}
+
+/* ── Bloque de hojas (page block) ── */
+.book__pages{
+    position:absolute;
+    inset:0;
+    border-radius:12px;
+    transform:translateZ(-8px);
+    background:
+        linear-gradient(to right, rgba(255,255,255,0), rgba(190,170,130,.10) 60%, rgba(190,170,130,.18)),
+        linear-gradient(180deg, #f1ebe5, #fbf7f3 55%, #f1ebe5);
+    box-shadow:
+        inset 0 0 0 1px rgba(0,0,0,.05),
+        inset 0 0 26px rgba(190,170,130,.12);
+}
+
+/* Contraportada: siempre detrás de las hojas; solo se muestra al final */
+.book__back.is-hidden{
+    visibility:hidden;
+}
+
+/* Al llegar a la última hoja, el bloque de hojas retrocede para dejar
+   ver la contraportada (que permanece detrás de las hojas). */
+.book__pages.is-away{
+    transform:translate3d(0,0,-28px) !important;
+}
+
+/* Borde derecho del bloque de hojas */
+.book__pages-edge--right{
+    position:absolute;
+    top:4px;
+    right:-16px;
+    width:16px;
+    height:calc(100% - 8px);
+    border-radius:0 10px 10px 0;
+    background:
+        linear-gradient(90deg, rgba(190,170,130,.12), rgba(190,170,130,.03)),
+        repeating-linear-gradient(
+            to right,
+            #f7f3ee 0px,
+            #f7f3ee 1px,
+            #dcd5ce 2px,
+            #efe9e3 3px
+        );
+    box-shadow:
+        inset -3px 0 5px rgba(0,0,0,.16);
+}
+
+/* Borde inferior del bloque de hojas */
+.book__pages-edge--bottom{
+    position:absolute;
+    left:4px;
+    bottom:-14px;
+    width:calc(100% - 8px);
+    height:14px;
+    border-radius:0 0 10px 10px;
+    background:
+        linear-gradient(180deg, rgba(190,170,130,.12), rgba(190,170,130,.03)),
+        repeating-linear-gradient(
+            to bottom,
+            #f7f3ee 0px,
+            #f7f3ee 1px,
+            #dcd5ce 2px,
+            #efe9e3 3px
+        );
+    box-shadow:
+        inset 0 -3px 5px rgba(0,0,0,.16);
+}
+
+/* ── Páginas interiores (hojas físicas con dos caras) ── */
+.book__page{
+    position:absolute;
+    inset:0;
+    transform-origin:left center;
+    transform-style:preserve-3d;
+}
+
+/* Interacción: la hoja volteada (que flota sobre el libro a translateZ 114)
+   NO debe interceptar los clics sobre la página derecha visible. Su caja
+   (inset:0) cubre todo el libro; se deja pasar los punteros salvo los
+   elementos que explicitan pointer-events:auto (las flores del dorso). */
+.book__page.is-open{
+    pointer-events:none;
+}
+
+/* Interacción: las flores de la cara que queda OJO AL VOLTEO (la cara que
+   NO mira al lector tras el flip) no deben recibir clics: son invisibles y
+   su hitbox quedaría fantasma sobre la página visible. La cara visible de
+   cada hoja (frontal si está cerrada, dorso si está abierta) mantiene sus
+   flores clicables. Se aplica a la flor y a su hitbox (::after). */
+.book__page:not(.is-open) .page-back .flower,
+.book__page.is-open .page-front .flower{
+    pointer-events:none;
+}
+.book__page:not(.is-open) .page-back .flower::after,
+.book__page.is-open .page-front .flower::after{
+    pointer-events:none;
+}
+
+/* Virtualización: solo se renderizan las hojas visibles o cercanas a la actual.
+   La contraportada queda siempre visible para que el libro se vea completo. */
+.book__page.is-hidden{
+    visibility:hidden;
+}
+
+.book__page--1{ transform:translateZ(-1px); }
+.book__page--2{ transform:translateZ(-2px); }
+.book__page--3{ transform:translateZ(-3px); }
+.book__page--4{ transform:translateZ(-4px); }
+.book__page--5{ transform:translateZ(-5px); }
+.book__page--6{ transform:translateZ(-6px); }
+.book__page--7{ transform:translateZ(-7px); }
+.book__page--8{ transform:translateZ(-8px); }
+.book__page--9{ transform:translateZ(-9px); }
+.book__page--10{ transform:translateZ(-10px); }
+
+/* Pila dinámica: la profundidad 3D (translateZ de .book__page) ordena la
+   pila izquierda (114+), la hoja en vuelo (126) y el reposo derecho (-n).
+   No se usa z-index: un z-index no-auto saca la página del contexto 3D de
+   .book__leaves y la contraportada vuelve a pintar por encima de la pila. */
+/* Hoja física: dentro de .book__page (que solo lleva translateZ),
+   .book__sheet es el plano que rota sobre el lomo. GSAP anima la hoja. */
+.book__sheet{
+    position:absolute;
+    inset:0;
+    transform-origin:left center;
+    transform-style:preserve-3d;
+}
+
+/* Canto de la hoja (grosor visible): cara perpendicular en el borde derecho.
+   Solo se muestra en hojas ya volteadas para dar espesor a la pila izquierda. */
+.page-edge{
+    position:absolute;
+    top:0;
+    right:0;
+    width:5px;
+    height:100%;
+    transform-origin:right center;
+    transform:rotateY(90deg);
+    display:none;
+    pointer-events:none;
+    background:
+        repeating-linear-gradient(
+            to right,
+            #f7f3ee 0px,
+            #f7f3ee 1px,
+            #dcd5ce 2px,
+            #efe9e3 3px
+        );
+    box-shadow:
+        inset -2px 0 3px rgba(0,0,0,.14);
+}
+
+.book__page.is-open .page-edge{
+    display:block;
+}
+
+/* Sombra propia de la hoja volteada (sombreado junto al lomo) */
+.page-shadow{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    opacity:0;
+    transition:opacity .35s ease;
+    background:linear-gradient(90deg, rgba(120,90,60,.16), rgba(120,90,60,0) 16%);
+}
+
+.book__page.is-open .page-shadow{
+    opacity:1;
+}
+
+/* Sombra que la hoja volteada proyecta sobre la hoja siguiente (junto al lomo) */
+.book__page.is-open + .book__page .page-front::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:linear-gradient(90deg, rgba(120,90,60,.14), rgba(120,90,60,0) 12%);
+}
+
+/* Caras de cada hoja — papel real: grano fino, envejecido, luz diagonal */
+.page-front,
+.page-back{
+    position:absolute;
+    inset:0;
+    box-sizing:border-box;
+    border-radius:4px 12px 12px 4px;
+    overflow:hidden;
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+}
+
+.page-front{
+    background-image:
+        radial-gradient(130% 95% at 18% 6%, rgba(255,255,255,.90), transparent 48%),
+        radial-gradient(120% 110% at 100% 100%, var(--pg-veil, rgba(206,172,118,.14)), transparent 56%),
+        radial-gradient(90% 70% at 0% 100%, rgba(120,90,60,.09), transparent 60%),
+        linear-gradient(158deg, var(--pg-light, var(--page-light)) 0%, var(--pg-mid, var(--page-mid)) 52%, var(--pg-deep, var(--page-deep)) 100%),
+        var(--pg-corner, none);
+    background-size:auto, auto, auto, auto, 84px 84px;
+    background-position:0 0, 0 0, 0 0, 0 0, calc(100% - 20px) 14px;
+    background-repeat:no-repeat;
+    box-shadow:
+        inset 0 0 0 1px rgba(168,133,92,.08),
+        inset 0 -8px 14px -10px rgba(140,100,65,.32),
+        inset 8px 0 14px -12px rgba(150,120,90,.26),
+        inset -8px 0 14px -12px rgba(150,120,90,.14),
+        inset -1px 0 0 rgba(255,255,255,.30);
+}
+
+.page-back{
+    transform:rotateY(180deg);
+    border-radius:12px 4px 4px 12px;
+    background-image:
+        radial-gradient(130% 95% at 82% 6%, rgba(255,255,255,.88), transparent 48%),
+        radial-gradient(120% 110% at 0% 100%, var(--pg-veil, rgba(206,172,118,.14)), transparent 56%),
+        radial-gradient(90% 70% at 100% 100%, rgba(120,90,60,.09), transparent 60%),
+        linear-gradient(158deg, var(--pg-light, var(--page-light)) 0%, var(--pg-mid, var(--page-mid)) 52%, var(--pg-deep, var(--page-deep)) 100%),
+        var(--pg-corner, none);
+    background-size:auto, auto, auto, auto, 84px 84px;
+    background-position:0 0, 0 0, 0 0, 0 0, 20px 14px;
+    background-repeat:no-repeat;
+    box-shadow:
+        inset 0 0 0 1px rgba(168,133,92,.08),
+        inset 0 -8px 14px -10px rgba(140,100,65,.32),
+        inset -8px 0 14px -12px rgba(150,120,90,.26),
+        inset 8px 0 14px -12px rgba(150,120,90,.14),
+        inset 1px 0 0 rgba(255,255,255,.30);
+}
+
+/* Grano del papel (textura muy fina) */
+.page-front::before,
+.page-back::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+    background-size:140px 140px;
+    opacity:.045;
+    mix-blend-mode:multiply;
+}
+
+/* Luz rasante desde el lomo (curvatura del papel) */
+.page-front::after,
+.page-back::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    background:linear-gradient(90deg, rgba(255,255,255,.30), transparent 9%);
+    mix-blend-mode:soft-light;
+}
+
+/* Contenido de página */
+.page-content{
+    position:absolute;
+    inset:0;
+    box-sizing:border-box;
+    padding:32px 30px 40px;
+}
+
+/* Marco interior muy fino (doble línea con puntitos ornamentales) */
+.page-content::before{
+    content:"";
+    position:absolute;
+    inset:16px;
+    border:1px solid var(--pg-frame, var(--page-frame));
+    outline:1px solid rgba(168,133,92,.10);
+    outline-offset:4px;
+    border-radius:2px;
+    background-image:
+        radial-gradient(circle at 50% 50%, rgba(168,133,92,.5) 0 1.4px, transparent 2px),
+        radial-gradient(circle at 50% 50%, rgba(168,133,92,.5) 0 1.4px, transparent 2px);
+    background-size:4px 4px, 4px 4px;
+    background-position:9px 9px, calc(100% - 9px) 9px;
+    background-repeat:no-repeat;
+    pointer-events:none;
+    z-index:1;
+}
+
+/* Numeración elegante al pie (solo cara frontal de cada hoja) */
+.book__page{
+    counter-increment:page;
+}
+
+.page-front .page-content::after{
+    content:counter(page);
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:20px;
+    text-align:center;
+    font-family:var(--font-display);
+    font-style:italic;
+    font-size:.94rem;
+    color:var(--pg-rule, rgba(120,95,70,.52));
+    letter-spacing:.28em;
+    text-indent:.28em;
+    text-shadow:0 1px 0 rgba(255,255,255,.75);
+    pointer-events:none;
+    z-index:1;
+}
+
+.page-kicker{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-family:var(--font-caps);
+    font-size:.6rem;
+    font-weight:400;
+    letter-spacing:.34em;
+    text-transform:uppercase;
+    color:var(--pg-gold, #b08a63);
+    margin-bottom:18px;
+    text-align:center;
+}
+
+.page-kicker::before,
+.page-kicker::after{
+    content:"";
+    height:1px;
+    width:26px;
+    background:linear-gradient(90deg, transparent, var(--pg-rule, rgba(186,146,98,.65)));
+}
+
+.page-kicker::after{
+    background:linear-gradient(90deg, var(--pg-rule, rgba(186,146,98,.65)), transparent);
+}
+
+.page-title{
+    margin:0 0 18px;
+    text-align:center;
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1.55rem;
+    color:var(--pg-rose, var(--page-rose));
+    line-height:1.14;
+    letter-spacing:.02em;
+    text-shadow:0 1px 0 rgba(255,255,255,.6);
+}
+
+/* Pequeña regla dorada bajo el título (sello del artista) */
+.page-title::after{
+    content:"";
+    display:block;
+    width:68px;
+    height:1px;
+    margin:12px auto 0;
+    background:linear-gradient(90deg, transparent, var(--pg-rule, rgba(186,146,98,.6)), transparent);
+}
+
+.page-body{
+    margin:0;
+    font-family:var(--font-display);
+    font-size:.99rem;
+    line-height:1.9;
+    color:var(--pg-ink, var(--page-ink));
+    letter-spacing:.006em;
+}
+
+/* Capital ornamentada al inicio de cada carta */
+.page-text .page-body:first-of-type::first-letter{
+    float:left;
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:3em;
+    line-height:.8;
+    padding:4px 8px 0 0;
+    color:var(--pg-rose, #a14a63);
+}
+
+.page-body--quote{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    height:100%;
+    gap:10px;
+    padding:0 28px;
+    text-align:center;
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:500;
+    font-size:1.04rem;
+    line-height:1.66;
+    color:var(--pg-ink, #7c6158);
+}
+
+.page-body--quote::before{
+    content:"\201C";
+    font-family:Georgia, serif;
+    font-style:normal;
+    font-size:2.6rem;
+    line-height:.6;
+    color:var(--pg-rule, rgba(186,146,98,.55));
+}
+
+.page-body--quote::after{
+    content:"\2766";
+    font-size:1rem;
+    line-height:1;
+    color:var(--pg-gold, rgba(186,146,98,.5));
+    text-shadow:0 1px 0 rgba(255,255,255,.6);
+}
+
+/* ════════════════════════════════════════════════════════════
+   IDENTIDAD DE CADA PÁGINA (edición de colección)
+   Cinco caracteres florales que se repiten cada 5 hojas. Cada
+   hoja define su propio papel, tinta, oro y el ornamento floral
+   que se estampa en su esquina exterior. Las caras los heredan.
+   ════════════════════════════════════════════════════════════ */
+
+/* Página 1 y 6 — Flor de cerezo, rosa pastel */
+.book__page--1,
+.book__page--6{
+    --pg-light:#fffbfc;
+    --pg-mid:#fdeef3;
+    --pg-deep:#f7dfe9;
+    --pg-rose:#c4728f;
+    --pg-gold:#c9a08a;
+    --pg-ink:#5a4550;
+    --pg-rule:rgba(196,114,143,.52);
+    --pg-frame:rgba(196,114,143,.24);
+    --pg-veil:rgba(214,143,170,.10);
+    --pg-photo-tilt:-1.4deg;
+    --pg-corner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Cpath d='M8 56 C 20 46 30 36 40 22' stroke='%23c4728f' stroke-width='1.3' stroke-linecap='round' opacity='.55'/%3E%3Cpath d='M27 36 C 25 31 26 26 29 23' stroke='%23c4728f' stroke-width='1' opacity='.45'/%3E%3Cg fill='%23e0a3ba' opacity='.9'%3E%3Ccircle cx='42' cy='15' r='3.6'/%3E%3Ccircle cx='46.6' cy='18' r='3.6'/%3E%3Ccircle cx='46.6' cy='12' r='3.6'/%3E%3Ccircle cx='51' cy='15' r='3.6'/%3E%3Ccircle cx='46.6' cy='15' r='1.4' fill='%23f9d9e4'/%3E%3Ccircle cx='30' cy='21' r='2.8'/%3E%3Ccircle cx='30' cy='21' r='1.1' fill='%23f9d9e4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Página 2 y 7 — Rosa antigua, detalles dorados */
+.book__page--2,
+.book__page--7{
+    --pg-light:#fffdf6;
+    --pg-mid:#f8efdf;
+    --pg-deep:#eee0c4;
+    --pg-rose:#a8575f;
+    --pg-gold:#b58a3e;
+    --pg-ink:#52433a;
+    --pg-rule:rgba(168,87,95,.48);
+    --pg-frame:rgba(181,138,62,.30);
+    --pg-veil:rgba(190,150,80,.12);
+    --pg-photo-tilt:1.1deg;
+    --pg-corner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Cpath d='M8 54 C 16 44 22 36 28 22' stroke='%238a9a68' stroke-width='1.3' stroke-linecap='round' opacity='.5'/%3E%3Cpath d='M44 8 C 51 8 56 13 56 19 C 56 27 51 31 44 31 C 37 31 32 27 32 19 C 32 13 37 8 44 8 Z' fill='%23c07a6f' opacity='.95'/%3E%3Ccircle cx='44' cy='17' r='6' fill='%23d99a8d'/%3E%3Cpath d='M43 13 C 46 13 47 15 46 18 C 44 17 42 17 43 13 Z' fill='%23ecc0b4'/%3E%3Cpath d='M44 32 C 44 38 44 42 42 48' stroke='%239b5f4f' stroke-width='1.1' opacity='.5'/%3E%3Cpath d='M42 42 C 37 40 34 36 33 31 C 38 32 41 35 42 42 Z' fill='%23aabf87' opacity='.8'/%3E%3C/svg%3E");
+}
+
+/* Página 3 y 8 — Margarita, tonos crema */
+.book__page--3,
+.book__page--8{
+    --pg-light:#fffef8;
+    --pg-mid:#f9f4e6;
+    --pg-deep:#efe7d1;
+    --pg-rose:#a39a56;
+    --pg-gold:#c8a94f;
+    --pg-ink:#55503e;
+    --pg-rule:rgba(163,154,86,.48);
+    --pg-frame:rgba(200,169,79,.30);
+    --pg-veil:rgba(210,190,120,.12);
+    --pg-photo-tilt:-1.2deg;
+    --pg-corner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Cpath d='M32 26 C 32 34 32 42 30 50' stroke='%23a89a5e' stroke-width='1.2' opacity='.5'/%3E%3Cg fill='%23fdf6de' stroke='%23dccb92' stroke-width='.6'%3E%3Cellipse cx='32' cy='20' rx='3.2' ry='6' transform='rotate(0 32 20)'/%3E%3Cellipse cx='32' cy='20' rx='3.2' ry='6' transform='rotate(45 32 20)'/%3E%3Cellipse cx='32' cy='20' rx='3.2' ry='6' transform='rotate(90 32 20)'/%3E%3Cellipse cx='32' cy='20' rx='3.2' ry='6' transform='rotate(135 32 20)'/%3E%3Cellipse cx='32' cy='20' rx='3.2' ry='6' transform='rotate(180 32 20)'/%3E%3Cellipse cx='32' cy='20' rx='3.2' ry='6' transform='rotate(225 32 20)'/%3E%3Cellipse cx='32' cy='20' rx='3.2' ry='6' transform='rotate(270 32 20)'/%3E%3Cellipse cx='32' cy='20' rx='3.2' ry='6' transform='rotate(315 32 20)'/%3E%3C/g%3E%3Ccircle cx='32' cy='20' r='4' fill='%23e6b64e'/%3E%3C/svg%3E");
+}
+
+/* Página 4 y 9 — Peonía, pétalos suaves */
+.book__page--4,
+.book__page--9{
+    --pg-light:#fff9f6;
+    --pg-mid:#fae9ed;
+    --pg-deep:#f4d7e1;
+    --pg-rose:#bd6180;
+    --pg-gold:#c68e6a;
+    --pg-ink:#563f48;
+    --pg-rule:rgba(189,97,128,.48);
+    --pg-frame:rgba(189,97,128,.24);
+    --pg-veil:rgba(200,120,150,.10);
+    --pg-photo-tilt:1.3deg;
+    --pg-corner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Cpath d='M8 54 C 16 44 22 36 26 24' stroke='%238a9a68' stroke-width='1.3' stroke-linecap='round' opacity='.5'/%3E%3Cg fill='%23d991ab' opacity='.95'%3E%3Ccircle cx='36' cy='18' r='8'/%3E%3Ccircle cx='26' cy='22' r='6.5'/%3E%3Ccircle cx='46' cy='22' r='6.5'/%3E%3Ccircle cx='36' cy='10' r='5.5'/%3E%3C/g%3E%3Ccircle cx='35' cy='18' r='4' fill='%23edc0cf'/%3E%3Cpath d='M30 24 C 32 27 35 28 38 28' stroke='%23b56883' stroke-width='1' opacity='.6'/%3E%3C/svg%3E");
+}
+
+/* Página 5 y 10 — Tulipán, verdes suaves */
+.book__page--5,
+.book__page--10{
+    --pg-light:#fbfffa;
+    --pg-mid:#f0f6ec;
+    --pg-deep:#e1ecda;
+    --pg-rose:#7d9671;
+    --pg-gold:#b5a14e;
+    --pg-ink:#45503e;
+    --pg-rule:rgba(125,150,113,.48);
+    --pg-frame:rgba(125,150,113,.28);
+    --pg-veil:rgba(150,180,130,.12);
+    --pg-photo-tilt:-1deg;
+    --pg-corner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Cpath d='M32 28 C 32 36 32 44 30 52' stroke='%237d9671' stroke-width='1.2' opacity='.55'/%3E%3Cpath d='M28 46 C 23 44 20 40 19 35 C 24 35 27 38 28 46 Z' fill='%239db08a' opacity='.85'/%3E%3Cpath d='M34 44 C 38 43 41 39 42 35 C 37 35 34 38 34 44 Z' fill='%23a8ba94' opacity='.8'/%3E%3Cpath d='M32 30 C 29 30 27 33 28 38 C 30 33 31 32 32 30 Z' fill='%23e7a97f' opacity='.95'/%3E%3Cpath d='M32 30 C 35 30 37 33 36 38 C 34 33 33 32 32 30 Z' fill='%23df9f76' opacity='.95'/%3E%3Cpath d='M28 38 C 30 42 34 42 36 38 C 34 40 30 40 28 38 Z' fill='%23f3c39a' opacity='.9'/%3E%3C/svg%3E");
+}
+
+/* Contenido de foto */
+.page-photo{
+    display:flex;
+    flex-direction:column;
+}
+
+.page-photo-frame{
+    position:relative;
+    flex:1;
+    min-height:0;
+    margin:4px 12px 12px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    border-radius:3px;
+    background-image:
+        radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.88), transparent 55%),
+        radial-gradient(120% 120% at 50% 110%, rgba(190,150,110,.13), transparent 58%),
+        linear-gradient(160deg, #fdf7ec, #f2e6d1),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    background-size:auto, auto, auto, 120px 120px;
+    background-repeat:no-repeat;
+    box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.9),
+        inset 0 0 0 1px rgba(190,160,120,.30),
+        0 1px 0 rgba(255,255,255,.85),
+        0 14px 26px -12px rgba(90,60,40,.45),
+        0 4px 10px rgba(120,85,50,.18);
+    transform:rotate(var(--pg-photo-tilt, -1.3deg));
+    transition:transform .4s cubic-bezier(.22,1,.36,1);
+    color:#a9855c;
+}
+
+.page-photo-frame:hover{
+    transform:rotate(0deg) scale(1.015);
+}
+
+/* Cintas de papel que fijan la foto a la hoja */
+.page-photo-frame::before,
+.page-photo-frame::after{
+    content:"";
+    position:absolute;
+    top:-6px;
+    width:54px;
+    height:15px;
+    border-radius:2px;
+    background:linear-gradient(180deg, rgba(255,248,228,.95), rgba(240,222,188,.82));
+    box-shadow:0 1px 2px rgba(120,80,40,.28);
+    opacity:.9;
+    pointer-events:none;
+    z-index:2;
+}
+
+.page-photo-frame::before{
+    left:16px;
+    transform:rotate(-7deg);
+}
+
+.page-photo-frame::after{
+    right:16px;
+    transform:rotate(7deg);
+}
+
+.page-photo-frame span{
+    display:grid;
+    place-items:center;
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    font-size:1.45rem;
+    color:#b08653;
+    background:radial-gradient(circle at 32% 28%, #fff9ec, #f3e2c0 62%, #d9bd86);
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,.85),
+        inset 0 -2px 4px rgba(140,95,45,.28),
+        0 3px 8px rgba(120,80,40,.30);
+}
+
+.page-photo-frame small{
+    font-family:var(--font-caps);
+    font-size:.66rem;
+    font-weight:400;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:#8a6a55;
+}
+
+/* Foto dentro del marco: ocupa el marco dejando un borde de papel como paspartú */
+.page-photo-frame img{
+    width:calc(100% - 20px);
+    height:calc(100% - 20px);
+    object-fit:cover;
+    border-radius:2px;
+    background:#fff;
+    box-shadow:
+        inset 0 0 0 1px rgba(120,80,40,.14),
+        0 1px 2px rgba(90,60,35,.20),
+        0 10px 18px -10px rgba(90,60,35,.40);
+    pointer-events:none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Contenido de música — reproductor premium (estilo Apple Music/iOS)
+   Panel de cristal oscuro, portada flotante, glow, microanimaciones.
+   Solo animan transform y opacity (compositor → 60 FPS).
+   ═══════════════════════════════════════════════════════════════════ */
+.page-music{
+    display:flex;
+    flex-direction:column;
+    padding:30px 18px 12px;
+}
+
+/* ── Panel de cristal ── */
+.player{
+    position:relative;
+    flex:1;
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:150px 10px 4px;
+    border-radius:16px;
+    background:linear-gradient(160deg, rgba(50,37,68,.72), rgba(30,22,42,.68) 55%, rgba(20,14,30,.74));
+    -webkit-backdrop-filter:blur(18px) saturate(150%);
+    backdrop-filter:blur(18px) saturate(150%);
+    color:#fff;
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.18),
+        inset 0 0 0 1px rgba(255,255,255,.03),
+        0 18px 44px rgba(46,16,38,.34),
+        0 4px 14px rgba(46,16,38,.22);
+}
+
+/* Reflejo superior del cristal */
+.player::before{
+    content:"";
+    position:absolute;
+    inset:1px;
+    border-radius:15px;
+    background:linear-gradient(160deg, rgba(255,255,255,.14), transparent 34%);
+    pointer-events:none;
+}
+
+/* ── Glow enorme detrás de la portada ── */
+.player__glow{
+    position:absolute;
+    left:50%;
+    top:-24px;
+    width:240px;
+    height:240px;
+    transform:translateX(-50%);
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(232,93,140,.55), rgba(232,93,140,.20) 45%, transparent 70%);
+    filter:blur(30px);
+    opacity:.45;
+    transition:opacity .7s ease;
+    pointer-events:none;
+    z-index:0;
+}
+
+/* Halo luminoso que rodea la portada mientras suena */
+.player__halo{
+    position:absolute;
+    left:50%;
+    top:-33px;
+    width:186px;
+    height:186px;
+    transform:translateX(-50%);
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,.26), rgba(232,93,140,.18) 46%, transparent 70%);
+    opacity:0;
+    transition:opacity .7s ease;
+    pointer-events:none;
+    z-index:1;
+}
+
+/* ── Portada circular flotante ── */
+.player__coverwrap{
+    position:absolute;
+    left:50%;
+    top:-26px;
+    width:176px;
+    height:176px;
+    transform:translateX(-50%);
+    z-index:3;
+    pointer-events:none;
+}
+
+.player__coverstage{
+    position:absolute;
+    inset:0;
+    animation:coverFloat 6s ease-in-out infinite;
+}
+
+.player__cover{
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    overflow:hidden;
+    border:2px solid rgba(255,255,255,.62);
+    background:#000;
+    box-shadow:
+        0 18px 40px rgba(20,5,18,.5),
+        0 6px 16px rgba(20,5,18,.35),
+        0 0 0 1px rgba(255,255,255,.12),
+        inset 0 0 0 1px rgba(255,255,255,.10);
+    animation:coverSpin 44s linear infinite;
+    animation-play-state:paused;
+    will-change:transform;
+}
+
+.player__cover img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:50%;
+}
+
+/* Brillo especular que se enciende al reproducir (solo opacity) */
+.player__cover::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 25%, rgba(255,255,255,.35), transparent 55%);
+    opacity:0;
+    transition:opacity .7s ease;
+}
+
+@keyframes coverFloat{
+    0%, 100%{ transform:translateY(0); }
+    50%{ transform:translateY(-2px); }
+}
+
+@keyframes coverSpin{
+    to{ transform:rotate(360deg) scale(1.03); }
+}
+
+@keyframes glowBreathe{
+    0%, 100%{ transform:translateX(-50%) scale(1); opacity:.6; }
+    50%{ transform:translateX(-50%) scale(1.14); opacity:1; }
+}
+
+/* ── Pétalos discretos que se elevan al reproducir ── */
+.player__petal{
+    position:absolute;
+    top:62%;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #ffd9e2, #ff8aa8 60%, #e85d8c);
+    opacity:0;
+    pointer-events:none;
+    z-index:2;
+    will-change:transform, opacity;
+}
+
+.player__petal--1{ left:26%; }
+.player__petal--2{ left:72%; top:66%; }
+.player__petal--3{ left:48%; top:72%; }
+
+@keyframes petalRise{
+    0%{ transform:translateY(0) scale(.4); opacity:0; }
+    18%{ opacity:.9; }
+    100%{ transform:translateY(-46px) scale(1); opacity:0; }
+}
+
+/* ── Título y artista ── */
+.player__meta{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    line-height:1.1;
+}
+
+.player__title{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:1.375rem;
+    letter-spacing:.01em;
+    color:#fff;
+}
+
+.player__artist{
+    margin-top:2px;
+    font-family:var(--font-caps);
+    font-size:.94rem;
+    letter-spacing:.05em;
+    color:rgba(255,255,255,.6);
+}
+
+/* ── Barra de progreso moderna ── */
+.player__progress{
+    position:relative;
+    width:100%;
+    margin-top:6px;
+    padding:2px 0;
+}
+
+.player__bar{
+    position:relative;
+    height:5px;
+    border-radius:99px;
+    background:rgba(255,255,255,.16);
+    cursor:pointer;
+    touch-action:none;
+}
+
+.player__bar-fill{
+    position:absolute;
+    left:0;
+    top:0;
+    height:100%;
+    width:0%;
+    border-radius:99px;
+    background:linear-gradient(90deg, #ff8a7a, #e85d8c);
+    overflow:hidden;
+    pointer-events:none;
+}
+
+/* Brillo que recorre lo ya reproducido */
+.player__bar-fill::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:36px;
+    height:100%;
+    background:linear-gradient(105deg, transparent, rgba(255,255,255,.85), transparent);
+    animation:barShine 2.6s linear infinite;
+    animation-play-state:paused;
+}
+
+@keyframes barShine{
+    from{ transform:translateX(-36px); }
+    to{ transform:translateX(260px); }
+}
+
+.player__bar-thumb{
+    position:absolute;
+    left:0;
+    top:50%;
+    width:12px;
+    height:12px;
+    margin:-6px 0 0 -6px;
+    border-radius:50%;
+    background:#fff;
+    box-shadow:0 0 0 3px rgba(232,93,140,.45), 0 2px 8px rgba(0,0,0,.4);
+    pointer-events:none;
+    transform:scale(0);
+    transition:transform .16s ease;
+}
+
+.player__bar:hover .player__bar-thumb,
+.page-music.is-playing .player__bar-thumb{
+    transform:scale(1);
+}
+
+.player__time{
+    display:flex;
+    justify-content:space-between;
+    margin-top:4px;
+    font-size:.6rem;
+    color:rgba(255,255,255,.5);
+    font-variant-numeric:tabular-nums;
+}
+
+/* ── Controles (anterior · play · siguiente · repetir · volumen) ── */
+.player__controls{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    width:100%;
+    margin-top:auto;
+    padding-top:6px;
+}
+
+.player__ctrl{
+    position:relative;
+    display:grid;
+    place-items:center;
+    width:28px;
+    height:28px;
+    border:0;
+    border-radius:50%;
+    cursor:pointer;
+    color:rgba(255,255,255,.92);
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.14);
+    font-size:.74rem;
+    transition:transform .16s ease, background .16s ease, box-shadow .16s ease, color .16s ease;
+}
+
+.player__ctrl:hover{
+    transform:scale(1.1);
+    background:rgba(255,255,255,.16);
+    color:#fff;
+}
+
+.player__ctrl:focus-visible{
+    outline:2px solid rgba(255,255,255,.55);
+    outline-offset:2px;
+}
+
+.player__ctrl--play{
+    width:40px;
+    height:40px;
+    font-size:1rem;
+    background:linear-gradient(135deg, #ff8a7a, #e85d8c);
+    border:0;
+    color:#fff;
+    box-shadow:0 10px 24px rgba(232,93,140,.45), inset 0 1px 0 rgba(255,255,255,.35);
+}
+
+.player__ctrl--play:hover{
+    transform:scale(1.08);
+    box-shadow:0 12px 30px rgba(232,93,140,.6), inset 0 1px 0 rgba(255,255,255,.35);
+}
+
+/* Iluminación pulsante del play al reproducir */
+.page-music.is-playing .player__ctrl--play{
+    animation:playPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes playPulse{
+    0%, 100%{ box-shadow:0 10px 24px rgba(232,93,140,.45); }
+    50%{ box-shadow:0 10px 30px rgba(232,93,140,.75), 0 0 0 6px rgba(232,93,140,.18); }
+}
+
+.player__ctrl--repeat.is-active{
+    color:#ff9db8;
+    background:rgba(232,93,140,.18);
+    border-color:rgba(232,93,140,.45);
+}
+
+/* ── Volumen: relleno con la variable --vol (la actualiza player.js) ── */
+.player__volume{
+    position:relative;
+    width:100%;
+    height:3px;
+    margin-top:6px;
+    -webkit-appearance:none;
+    appearance:none;
+    border-radius:99px;
+    background:linear-gradient(90deg, #e85d8c, #ff8a7a) 0 / var(--vol, 80%) 100% no-repeat, rgba(255,255,255,.18);
+    cursor:pointer;
+    outline:none;
+}
+
+.player__volume::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#fff;
+    border:0;
+    box-shadow:0 0 0 2px rgba(232,93,140,.5);
+}
+
+.player__volume::-moz-range-thumb{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#fff;
+    border:0;
+    box-shadow:0 0 0 2px rgba(232,93,140,.5);
+}
+
+/* ── Estado de reproducción: portada, glow, halo y pétalos ── */
+.page-music.is-playing .player__cover{
+    animation-play-state:running;
+}
+
+.page-music.is-playing .player__cover::after{
+    opacity:1;
+}
+
+.page-music.is-playing .player__glow{
+    opacity:1;
+    animation:glowBreathe 4s ease-in-out infinite;
+}
+
+.page-music.is-playing .player__halo{
+    opacity:1;
+}
+
+.page-music.is-playing .player__petal{
+    animation:petalRise 4.2s ease-out infinite;
+}
+
+.page-music.is-playing .player__petal--1{ animation-delay:.4s; }
+.page-music.is-playing .player__petal--2{ animation-delay:1.6s; }
+.page-music.is-playing .player__petal--3{ animation-delay:2.8s; }
+
+.page-music.is-playing .player__bar-fill::after{
+    animation-play-state:running;
+}
+
+/* ── Foto de la contraportada ── */
+.book__back-photo{
+    flex:1;
+    min-height:0;
+    margin-top:12px;
+    display:flex;
+    flex-direction:column;
+}
+
+.book__back-photo-frame{
+    position:relative;
+    flex:1;
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    border:1px solid rgba(255,244,224,.38);
+    outline:1px solid rgba(255,244,224,.16);
+    outline-offset:4px;
+    border-radius:4px;
+    background:
+        radial-gradient(130% 90% at 50% 0%, rgba(255,255,255,.20), transparent 55%),
+        rgba(255,255,255,.05);
+    box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.14),
+        inset 0 16px 30px -20px rgba(30,5,22,.6);
+    color:rgba(255,246,232,.92);
+}
+
+.book__back-photo-frame span{
+    display:grid;
+    place-items:center;
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    font-size:1.3rem;
+    color:#f0e0b8;
+    background:radial-gradient(circle at 32% 28%, #fffdf4, #e8cfa0 58%, #cfa86a);
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,.85),
+        inset 0 -2px 4px rgba(120,70,30,.4),
+        0 3px 10px rgba(40,8,26,.4);
+}
+
+.book__back-photo-frame small{
+    font-family:var(--font-caps);
+    font-size:.6rem;
+    letter-spacing:.26em;
+    text-transform:uppercase;
+    color:rgba(255,246,232,.85);
+}
+
+/* Foto de la contraportada: rellena el marco con un pequeño margen oscuro */
+.book__back-photo-frame img{
+    width:calc(100% - 22px);
+    height:calc(100% - 22px);
+    object-fit:cover;
+    border-radius:2px;
+    background:#fff;
+    box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.18),
+        0 1px 3px rgba(0,0,0,.40),
+        0 12px 24px -10px rgba(0,0,0,.55);
+    pointer-events:none;
+    transition:transform .18s cubic-bezier(.22,1,.36,1);
+}
+
+/* Al recortar (zoom o desplazamiento) la sombra grande no debe escalarse */
+.book__back-photo-frame img.is-cropped{
+    box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.18),
+        0 1px 3px rgba(0,0,0,.35);
+}
+
+/* ── Editor de la contraportada (solo desarrollo) ── */
+.book__back-photo-frame.is-editor img{
+    pointer-events:auto;
+    cursor:grab;
+    will-change:transform;
+    -webkit-user-drag:none;
+    user-select:none;
+}
+
+.book__back-photo-frame.is-editor.is-dragging img{
+    cursor:grabbing;
+}
+
+.book__back-photo-frame.is-dragging img{
+    transition:none;
+}
+
+/* Barra de herramientas pequeña, discreta y de cristal esmerilado */
+.book__back-photo-editor{
+    position:absolute;
+    top:8px;
+    left:50%;
+    display:flex;
+    align-items:center;
+    gap:2px;
+    padding:4px 7px;
+    border-radius:999px;
+    background:rgba(28,10,24,.55);
+    -webkit-backdrop-filter:blur(12px) saturate(1.4);
+    backdrop-filter:blur(12px) saturate(1.4);
+    border:1px solid rgba(255,244,224,.22);
+    box-shadow:
+        0 6px 18px -8px rgba(0,0,0,.6),
+        inset 0 1px 0 rgba(255,255,255,.14);
+    opacity:0;
+    visibility:hidden;
+    transform:translateX(-50%) translateY(-4px);
+    transition:opacity .25s ease, transform .25s ease, visibility .25s;
+    pointer-events:none;
+    z-index:5;
+}
+
+.book__back-photo-frame.is-editor:hover .book__back-photo-editor,
+.book__back-photo-frame.is-editor.is-dragging .book__back-photo-editor,
+.book__back-photo-editor:focus-within{
+    opacity:1;
+    visibility:visible;
+    transform:translateX(-50%) translateY(0);
+    pointer-events:auto;
+}
+
+.editor-btn{
+    width:26px;
+    height:26px;
+    display:grid;
+    place-items:center;
+    border:0;
+    border-radius:50%;
+    background:transparent;
+    font-size:.6rem;
+    color:rgba(255,246,232,.88);
+    cursor:pointer;
+    transition:background .18s ease, color .18s ease, transform .12s ease;
+}
+
+.editor-btn:hover{
+    background:rgba(255,255,255,.14);
+    color:#fff;
+}
+
+.editor-btn:active{
+    transform:scale(.9);
+}
+
+.editor-btn--center{
+    color:#ffd9a8;
+}
+
+.editor-divider{
+    width:1px;
+    height:16px;
+    margin:0 3px;
+    background:rgba(255,244,224,.18);
+}
+
+.book__back-caption{
+    margin:12px 0 0;
+    text-align:center;
+    font-family:var(--font-display);
+    font-style:italic;
+    font-size:.8rem;
+    line-height:1.4;
+    color:rgba(255,246,232,.88);
+}
+
+.book__back-sign{
+    display:flex;
+    align-items:baseline;
+    justify-content:center;
+    gap:10px;
+    margin-top:10px;
+}
+
+.book__back-sig{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-size:.82rem;
+    color:#f5e3c0;
+    letter-spacing:.03em;
+}
+
+.book__back-date{
+    font-family:var(--font-caps);
+    font-size:.56rem;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:rgba(245,227,192,.7);
+}
+
+/* ── Brillo (lighting overlay) ── */
+.book__shine-clip{
+    position:absolute;
+    inset:0;
+    border-radius:14px;
+    overflow:hidden;
+    transform:translateZ(0);
+    pointer-events:none;
+}
+.book__shine{
+    position:absolute;
+    top:-40%;
+    left:0;
+    width:70px;
+    height:220%;
+    background:rgba(255,255,255,.25);
+    transform:translateX(-120px) rotate(25deg);
+    pointer-events:none;
+    visibility:hidden;
+    opacity:0;
+    transition:transform .05s linear, opacity .18s ease, visibility .18s;
+}
+.book__shine.is-active{
+    visibility:visible;
+    opacity:1;
+}
+
+/* ── Contenido de la portada ── */
+.book__title{
+    position:absolute;
+    left:0;
+    right:0;
+    top:100px;
+    z-index:10;
+    text-align:center;
+    color:white;
+    font-family:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif;
+}
+
+.book__title-name{
+    display:block;
+    font-style:italic;
+    font-weight:600;
+    font-size:46px;
+    line-height:1.02;
+    letter-spacing:.02em;
+    background:linear-gradient(180deg,#fff8e1 8%,#f5d891 42%,#d9a33f 58%,#f9ecc0 82%,#c98f2e 100%);
+    background-clip:text;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    color:transparent;
+    filter:drop-shadow(0 1px 0 rgba(255,255,255,.45)) drop-shadow(0 2px 3px rgba(90,25,50,.38));
+}
+
+.book__title-surname{
+    display:block;
+    margin-top:8px;
+    margin-right:-.42em;
+    font-family:"Marcellus",Georgia,"Times New Roman",serif;
+    font-weight:400;
+    font-size:19px;
+    line-height:1;
+    letter-spacing:.42em;
+    text-transform:uppercase;
+    color:#fff6e3;
+    text-shadow:
+        0 1px 0 rgba(255,255,255,.5),
+        0 -1px 1px rgba(90,25,50,.45),
+        0 2px 5px rgba(90,25,50,.35);
+}
+
+.book__cover-fleuron{
+    position:absolute;
+    left:50%;
+    top:188px;
+    z-index:10;
+    width:190px;
+    transform:translateX(-50%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+}
+
+.book__cover-fleuron-line{
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg, transparent, rgba(231,184,95,.80), rgba(231,184,95,.80), transparent);
+}
+
+.book__cover-fleuron-diamond{
+    flex:0 0 auto;
+    width:7px;
+    height:7px;
+    transform:rotate(45deg);
+    background:linear-gradient(135deg, #fbe9b8, #d9a33f);
+    box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.35),
+        0 1px 2px rgba(90,25,50,.4),
+        0 0 6px rgba(231,184,95,.55);
+}
+
+.book__subtitle{
+    position:absolute;
+    left:0;
+    right:0;
+    top:208px;
+    z-index:10;
+    color:rgba(255,246,235,.92);
+    font-family:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:17px;
+    line-height:1.4;
+    letter-spacing:.05em;
+    text-align:center;
+    text-shadow:
+        0 1px 0 rgba(255,255,255,.35),
+        0 2px 6px rgba(90,25,50,.30);
+}
+
+.book__lock{
+    position:absolute;
+    bottom:24px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:42px;
+    color:#f7e3a6;
+    text-shadow:
+        0 1px 0 rgba(255,244,214,.6),
+        0 -1px 2px rgba(120,60,30,.55),
+        0 3px 8px rgba(70,25,15,.40),
+        0 0 20px rgba(231,184,95,.40);
+    z-index:9;
+    animation:pulseLock 2s infinite;
+}
+
+.book__lock::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:58px;
+    height:58px;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, rgba(255,250,235,.95), rgba(241,205,128,.55) 42%, rgba(186,128,54,.30) 68%, rgba(120,75,30,.45) 100%);
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,.6),
+        inset 0 -2px 4px rgba(120,60,20,.45),
+        0 2px 5px rgba(60,20,10,.35),
+        0 0 0 2px rgba(170,120,60,.45),
+        0 0 14px rgba(231,184,95,.35);
+    z-index:-1;
+}
+
+.book__lock i{
+    position:relative;
+    z-index:1;
+}
+
+.book__lock.is-unlocked{
+    animation:none;
+    color:#c9f7df;
+}
+
+/* ── Sombra proyectada (cast shadow) ── */
+.book__shadow{
+    position:relative;
+    width:250px;
+    height:20px;
+    margin:20px auto 0;
+    border-radius:50%;
+    background:radial-gradient(ellipse at center, rgba(60,20,50,.38) 0%, rgba(60,20,50,.18) 45%, transparent 72%);
+}
+
+.book__shadow::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:150%;
+    height:420%;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:radial-gradient(ellipse at center, rgba(60,20,50,.12), transparent 62%);
+}
+
+/* ── Navegación del libro (visible solo cuando está abierto) ── */
+.book__nav{
+    position:absolute;
+    left:0;
+    right:0;
+    top:100%;
+    margin-top:16px;
+    z-index:10;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(8px);
+    pointer-events:none;
+}
+
+.book__nav-inner{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.book__nav-btn,
+.book__nav-close{
+    width:42px;
+    height:42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+    margin:0;
+    border:1px solid rgba(232,93,140,.28);
+    border-radius:50%;
+    background:rgba(255,255,255,.55);
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
+    color:#c24a75;
+    font:inherit;
+    font-size:18px;
+    line-height:1;
+    cursor:pointer;
+    box-shadow:0 8px 22px rgba(232,93,140,.18);
+    transition:
+        background .25s ease,
+        color .25s ease,
+        transform .2s ease,
+        box-shadow .25s ease;
+}
+
+.book__nav-btn i,
+.book__nav-close i{
+    display:block;
+    line-height:1;
+}
+
+.book__nav-btn:hover,
+.book__nav-close:hover{
+    transform:scale(1.05);
+    background:rgba(255,185,210,.30);
+    box-shadow:0 0 14px rgba(255,150,200,.35);
+}
+
+.book__nav-btn:active,
+.book__nav-close:active{
+    transform:scale(.92);
+    background:#d85f8f;
+    color:#fff;
+    box-shadow:inset 0 3px 8px rgba(0,0,0,.25);
+}
+
+.book__nav-btn:focus-visible,
+.book__nav-close:focus-visible{
+    outline:none;
+    box-shadow:0 0 0 3px rgba(255,170,210,.5);
+}
+
+.book__nav-close{
+    color:#ad3c63;
+}
+
+.book__nav-close:hover{
+    background:#efc1d3;
+    box-shadow:0 0 16px rgba(232,93,140,.45);
+}
+
+.book__nav-close:active{
+    background:#cb5a7f;
+    color:#fff;
+    box-shadow:inset 0 3px 8px rgba(0,0,0,.25);
+}
+
+.book__nav-btn:disabled,
+.book__nav-close:disabled{
+    opacity:.4;
+    cursor:default;
+    transform:none;
+    background:rgba(255,255,255,.55);
+    box-shadow:0 6px 16px rgba(232,93,140,.12);
+}
+
+.book__nav-label{
+    min-width:86px;
+    padding:8px 14px;
+    text-align:center;
+    font-size:.95rem;
+    font-weight:800;
+    letter-spacing:.04em;
+    color:#a34a6e;
+    background:rgba(255,255,255,.55);
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
+    border:1px solid rgba(232,93,140,.24);
+    border-radius:999px;
+    box-shadow:0 6px 18px rgba(232,93,140,.14);
+}
+
+@keyframes pulseLock{
+    0%{
+        transform:translateX(-50%) scale(1);
+    }
+    50%{
+        transform:translateX(-50%) scale(1.15);
+    }
+    100%{
+        transform:translateX(-50%) scale(1);
+    }
+    }
+
+    @media (max-width: 830px) {
+      .page {
+        width: min(100% - 22px, 680px);
+        padding-top: 18px;
+      }
+
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding-top: 24px;
+      }
+
+      .intro {
+        padding: 18px 0;
+      }
+
+      .photo-frame {
+        min-height: 310px;
+      }
+
+      .book {
+        transform: scale(0.85);
+        margin: -20px auto;
+      }
+
+      .book__shadow {
+        margin-top: 0;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      a.button,
+      button {
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+@keyframes rgbFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+    25% {
+        background-position: 100% 50%;
+    }
+    50% {
+        background-position: 100% 100%;
+    }
+    75% {
+        background-position: 0% 100%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ════════════════════════════════════════════════════════════
+   SISTEMA DE FLORES ILUSTRADAS (capa adicional)
+   Flores con personalidad: respiran, se balancean, brillan y cada
+   pétalo ilustrado se mece con su propio ritmo. En reposo parecen
+   flores prensadas sobre el papel; al interactuar despiertan.
+   Nunca tocan el motor: son botones absolutos dentro de la hoja.
+   ════════════════════════════════════════════════════════════ */
+
+/* Base: botón absoluto; la inclinación hacia el cursor (`--tilt`)
+   la fija el motor con JS y se suaviza aquí. */
+.flower{
+    position:absolute;
+    padding:0;
+    border:0;
+    background:none;
+    cursor:pointer;
+    pointer-events:auto;
+    z-index:3;
+    transform:scale(var(--guard-scale, 1)) rotate(var(--tilt, 0deg));
+    transition:transform .25s cubic-bezier(.22,1,.36,1);
+    will-change:transform;
+    -webkit-tap-highlight-color:transparent;
+}
+
+/* Marca de flor prensada: sombra que asienta la flor en el papel */
+.flower::before{
+    content:"";
+    position:absolute;
+    inset:-16%;
+    border-radius:50%;
+    background:radial-gradient(ellipse at 50% 62%, rgba(120,70,60,.18), rgba(120,70,60,0) 68%);
+    filter:blur(1px);
+    pointer-events:none;
+}
+
+/* Zona de pulsación generosa e invisible: un círculo fijo (~80px)
+   centrado en la flor sea cual sea su tamaño. El clic se siente
+   como el de un botón moderno, sin tocar el diseño. */
+.flower::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:80px;
+    height:80px;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    pointer-events:auto;
+}
+
+/* Decoración interior de la flor: jamás captura el puntero. Solo el
+   botón y su zona de pulsación (::after) reciben el clic. */
+.flower__motion,
+.flower__petals,
+.flower__petal,
+.flower__petal svg,
+.flower__core,
+.flower__core::after,
+.flower__glow,
+.flower__flash,
+.flower__tab,
+.flower__tab-blossom,
+.flower__tab-label{
+    pointer-events:none;
+}
+
+/* Balanceo: la flor entera oscila con `--sway` */
+.flower__motion{
+    position:absolute;
+    inset:0;
+    transform-origin:50% 100%;
+    animation:flowerSway var(--sway-dur, var(--breath, 7s)) ease-in-out infinite;
+}
+
+/* Respiración + sombra de los pétalos */
+.flower__petals{
+    position:absolute;
+    inset:0;
+    animation:flowerBreathe calc(var(--breath, 7s) * 0.5) ease-in-out infinite;
+    filter:drop-shadow(0 2px 4px rgba(90,40,60,.22));
+    transition:filter .3s ease;
+}
+
+.flower:hover .flower__petals{
+    filter:drop-shadow(0 3px 7px rgba(90,40,60,.34)) brightness(1.05);
+}
+
+/* Pétalo: lo coloca el motor (rotate + translateY) y se mece con su
+   propio drift usando la propiedad `rotate` (independiente de
+   `transform`, así no pisa la posición inline). */
+.flower__petal{
+    position:absolute;
+    left:50%;
+    top:50%;
+    display:block;
+    animation:petalDrift var(--drift-dur, 6s) ease-in-out infinite alternate;
+}
+
+.flower__petal svg{
+    display:block;
+    width:100%;
+    height:100%;
+    overflow:visible;
+    transform-origin:50% 90%;
+    transition:transform .28s cubic-bezier(.34,1.56,.64,1), filter .28s ease;
+}
+
+/* Hover: los pétalos se levantan desde su base (< 300ms) */
+.flower:hover .flower__petal svg{
+    transform:scale(1.08);
+    filter:brightness(1.05) saturate(1.06);
+}
+
+.flower:hover .flower__petal:nth-child(odd) svg{
+    transform:scale(1.12);
+}
+
+/* Apertura: los pétalos se separan y alargan */
+.flower.is-open .flower__petal svg{
+    transform:scale(1.15);
+    filter:brightness(1.08) saturate(1.08);
+}
+
+.flower.is-open .flower__petal:nth-child(odd) svg{
+    transform:scale(1.2);
+}
+
+/* Corola: centro con profundidad, `--c/--c2/--c3` por paleta */
+.flower__core{
+    position:absolute;
+    left:50%;
+    top:50%;
+    border-radius:50%;
+    background:radial-gradient(circle at 36% 30%, var(--c) 0%, var(--c2) 58%, var(--c3) 100%);
+    box-shadow:
+        inset 0 -2px 3px rgba(90,35,50,.35),
+        inset 0 1px 1px rgba(255,255,255,.4),
+        0 1px 2px rgba(90,35,50,.25);
+    transition:filter .3s ease, transform .3s ease;
+}
+
+.flower:hover .flower__core{
+    filter:brightness(1.1) saturate(1.05);
+}
+
+.flower.is-open .flower__core{
+    transform:scale(1.06);
+    filter:brightness(1.12) saturate(1.06);
+}
+
+/* Grano del centro (puntitos opcionales por especie, `--dots`) */
+.flower__core::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    background-image:radial-gradient(var(--dot) 0 1.4px, transparent 1.6px);
+    background-size:calc(var(--core-size) * 0.34) calc(var(--core-size) * 0.34);
+    background-position:center;
+    opacity:var(--dots, 0);
+}
+
+/* Halo de luz suave (late con la flor) */
+.flower__glow{
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:230%;
+    height:230%;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:radial-gradient(circle, var(--glow) 0%, rgba(255,255,255,0) 62%);
+    opacity:var(--glow-op, .5);
+    pointer-events:none;
+    animation:flowerGlow var(--glow-dur, var(--breath, 7s)) ease-in-out infinite;
+    transition:transform .35s cubic-bezier(.22,1,.36,1), opacity .35s ease;
+}
+
+.flower:hover .flower__glow{
+    transform:translate(-50%,-50%) scale(1.2);
+    opacity:.85;
+}
+
+.flower.is-open .flower__glow{
+    transform:translate(-50%,-50%) scale(1.55);
+    opacity:.5;
+    animation:none;
+}
+
+/* Destello breve al abrir */
+.flower__flash{
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:120%;
+    height:120%;
+    transform:translate(-50%,-50%) scale(.3);
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,250,230,.95) 0%, rgba(255,250,230,0) 70%);
+    opacity:0;
+    pointer-events:none;
+}
+
+.flower.is-open .flower__flash{
+    animation:flowerFlash .55s ease-out forwards;
+}
+
+/* Compresión al pulsar (130ms) y apertura elegante */
+.flower.is-pressed .flower__petals{
+    animation:flowerPress .13s ease;
+}
+
+.flower.is-open .flower__petals{
+    animation:flowerOpen .5s cubic-bezier(.22,1,.36,1) forwards;
+}
+
+@keyframes flowerBreathe{
+    0%, 100%{ transform:scale(1); }
+    50%{ transform:scale(1.08); }
+}
+
+@keyframes flowerSway{
+    0%, 100%{ transform:rotate(var(--sway, -3deg)); }
+    50%{ transform:rotate(calc(var(--sway, -3deg) + 5deg)); }
+}
+
+@keyframes flowerGlow{
+    0%, 100%{ opacity:calc(var(--glow-op, .85) * .6); }
+    50%{ opacity:var(--glow-op, .85); }
+}
+
+@keyframes flowerPress{
+    0%{ transform:scale(1); }
+    60%{ transform:scale(.88); }
+    100%{ transform:scale(1); }
+}
+
+@keyframes flowerOpen{
+    0%{ transform:scale(1); }
+    100%{ transform:scale(1.14); }
+}
+
+@keyframes petalDrift{
+    from{ rotate:calc(var(--drift, 0deg) * -1); }
+    to{ rotate:var(--drift, 0deg); }
+}
+
+@keyframes flowerFlash{
+    0%{ opacity:0; transform:translate(-50%,-50%) scale(.3); }
+    18%{ opacity:.9; }
+    100%{ opacity:0; transform:translate(-50%,-50%) scale(1.7); }
+}
+
+/* Foco accesible */
+.flower:focus-visible{
+    outline:2px solid rgba(231,184,95,.75);
+    outline-offset:4px;
+    border-radius:50%;
+}
+
+/* ════════════════════════════════════════════════════════════
+   PARTÍCULAS (pool del sistema de flores)
+   Base posicional: el JS las mueve solo con `transform`.
+   ════════════════════════════════════════════════════════════ */
+.fx{
+    position:absolute;
+    top:0;
+    left:0;
+    display:block;
+    pointer-events:none;
+    will-change:transform;
+}
+
+.fx svg{
+    display:block;
+    width:100%;
+    height:100%;
+    overflow:visible;
+}
+
+/* ════════════════════════════════════════════════════════════
+   ORNAMENTOS (ramas, hojas, filigranas, flores prensadas)
+   Viven detrás de las flores, decoran el papel y no capturan
+   el puntero. La posición/size/rotación la fija el JS por hoja.
+   ════════════════════════════════════════════════════════════ */
+.orn{
+    position:absolute;
+    z-index:1;
+    display:block;
+    pointer-events:none;
+}
+
+.orn svg{
+    display:block;
+    width:100%;
+    height:100%;
+    overflow:visible;
+}
+
+/* Rama de escena: SVG a página completa que une las flores.
+   Detrás de las flores (z-index 1 < 3), jamás captura el puntero. */
+.scene__branch{
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:1;
+}
+
+/* Hoja de escena: se coloca con --rot desde JS y respira en el sitio */
+.scene__leaf{
+    z-index:1;
+    opacity:.92;
+    animation:sceneLeafBreathe calc(var(--leaf-dur, 9s)) ease-in-out infinite;
+    transform-origin:50% 60%;
+}
+
+.scene__leaf svg{
+    filter:drop-shadow(0 1px 2px rgba(60,90,40,.18));
+}
+
+@keyframes sceneLeafBreathe{
+    0%, 100%{ transform:rotate(var(--rot, 0deg)) rotate(0deg) translateY(0); }
+    50%{ transform:rotate(var(--rot, 0deg)) rotate(-2.5deg) translateY(-1px); }
+}
+
+/* Pétalo suelto de escena: cae y roza muy despacio, como polen */
+.scene__petal{
+    z-index:1;
+    opacity:.88;
+    animation:scenePetalDrift var(--petal-dur, 9s) ease-in-out infinite;
+}
+
+.scene__petal svg{
+    filter:drop-shadow(0 1px 2px rgba(90,40,60,.14));
+}
+
+@keyframes scenePetalDrift{
+    0%, 100%{
+        transform:rotate(var(--rot, 0deg)) translate(0, 0) rotate(0deg);
+    }
+    50%{
+        transform:rotate(var(--rot, 0deg)) translate(3px, 10px) rotate(16deg);
+    }
+}
+
+/* Estado de ánimo: tintes sutiles sobre la flor prensada */
+.flower--memories .flower__petal svg{
+    filter:sepia(.12) saturate(.85);
+}
+
+.flower--intro .flower__petal svg{
+    filter:brightness(1.04) saturate(.9);
+}
+
+/* La flor de la canción reacciona mientras el reproductor suena:
+   el centro late y el halo crece con el ritmo (aditivo, CSS puro) */
+.page-music.is-playing .flower--song .flower__core{
+    animation:songBeat 1.25s ease-in-out infinite;
+}
+
+.page-music.is-playing .flower--song .flower__glow{
+    animation:songBeatGlow 1.25s ease-in-out infinite;
+}
+
+@keyframes songBeat{
+    0%, 100%{ transform:scale(1); }
+    50%{ transform:scale(1.14); }
+}
+
+@keyframes songBeatGlow{
+    0%, 100%{ transform:translate(-50%,-50%) scale(1); opacity:calc(var(--glow-op, .85) * .5); }
+    50%{ transform:translate(-50%,-50%) scale(1.3); opacity:var(--glow-op, .85); }
+}
+
+/* ════════════════════════════════════════════════════════════
+   CARTA DE PAPEL ANTIGUO (ventana flotante sobre el libro)
+   Papel artesanal con grano, bordes envejecidos, esquinas
+   ornamentales y una mini flor que hereda el color de la especie.
+   Vive en una capa fija por encima de la hoja: nunca un tooltip,
+   nunca recortada por la página. Detrás, solo un blur muy ligero.
+   ════════════════════════════════════════════════════════════ */
+.book-letter{
+    position:fixed;
+    z-index:9950;
+    padding:20px 18px 16px;
+    border-radius:5px;
+    text-align:center;
+    font-family:var(--font-display);
+    background:
+        radial-gradient(120% 100% at 22% 0%, rgba(255,255,255,.8), transparent 52%),
+        linear-gradient(160deg, #fbf4e6 0%, #f4e9d3 58%, #ead8bb 100%);
+    box-shadow:
+        0 18px 40px rgba(60,20,45,.38),
+        0 3px 10px rgba(60,20,45,.18),
+        inset 0 0 0 1px rgba(180,150,105,.4),
+        inset 0 0 30px rgba(190,150,100,.15);
+    will-change:transform, opacity;
+    pointer-events:none;
+}
+
+/* Telón de desenfoque muy ligero detrás de la carta: el libro se sigue
+   viendo y el cursor lo atraviesa (pointer-events none). */
+.book-letter__backdrop{
+    position:fixed;
+    inset:0;
+    z-index:9900;
+    pointer-events:none;
+    opacity:0;
+    -webkit-backdrop-filter:blur(2px) saturate(.88);
+    backdrop-filter:blur(2px) saturate(.88);
+    transition:opacity .35s ease;
+    will-change:opacity;
+}
+
+.book-letter__backdrop.is-on{
+    opacity:1;
+}
+
+/* El pliegue (scaleY) lo anima GSAP con origen en la flor; al estar
+   abierta responde al cursor. */
+.book-letter.is-open{
+    pointer-events:auto;
+}
+
+/* Grano del papel antiguo */
+.book-letter::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:4px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130'%3E%3Cfilter id='lp'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23lp)'/%3E%3C/svg%3E");
+    background-size:130px 130px;
+    opacity:.05;
+    mix-blend-mode:multiply;
+    pointer-events:none;
+}
+
+/* Borde envejecido (viñeta interior) */
+.book-letter::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:4px;
+    background:
+        linear-gradient(90deg, rgba(170,130,80,.18), transparent 8%, transparent 92%, rgba(170,130,80,.18)),
+        linear-gradient(180deg, rgba(170,130,80,.18), transparent 8%, transparent 92%, rgba(170,130,80,.2));
+    pointer-events:none;
+}
+
+/* Esquinas ornamentales (grabadas) */
+.book-letter__corner{
+    position:absolute;
+    width:18px;
+    height:18px;
+    pointer-events:none;
+}
+
+.book-letter__corner::before{
+    content:"";
+    position:absolute;
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:rgba(190,130,80,.55);
+}
+
+.book-letter__corner--tl{ top:6px; left:6px; border-top:1.5px solid rgba(140,90,60,.55); border-left:1.5px solid rgba(140,90,60,.55); }
+.book-letter__corner--tr{ top:6px; right:6px; border-top:1.5px solid rgba(140,90,60,.55); border-right:1.5px solid rgba(140,90,60,.55); }
+.book-letter__corner--bl{ bottom:6px; left:6px; border-bottom:1.5px solid rgba(140,90,60,.55); border-left:1.5px solid rgba(140,90,60,.55); }
+.book-letter__corner--br{ bottom:6px; right:6px; border-bottom:1.5px solid rgba(140,90,60,.55); border-right:1.5px solid rgba(140,90,60,.55); }
+
+.book-letter__corner--tl::before{ top:0; left:0; }
+.book-letter__corner--tr::before{ top:0; right:0; }
+.book-letter__corner--bl::before{ bottom:0; left:0; }
+.book-letter__corner--br::before{ bottom:0; right:0; }
+
+/* Mini flor que corona la carta */
+.book-letter__flower{
+    display:block;
+    margin:2px auto 0;
+}
+
+.book-letter__flower svg{
+    display:block;
+    margin:0 auto;
+    filter:drop-shadow(0 2px 4px rgba(120,70,40,.25));
+}
+
+/* Regla decorativa con diamante central */
+.book-letter__line{
+    position:relative;
+    display:block;
+    height:1px;
+    margin:0 8px 10px;
+    background:linear-gradient(90deg, transparent, rgba(160,105,60,.35) 30%, rgba(160,105,60,.35) 70%, transparent);
+}
+
+.book-letter__line::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:5px;
+    height:5px;
+    transform:translate(-50%,-50%) rotate(45deg);
+    background:rgba(180,120,70,.55);
+}
+
+/* Texto que se escribe: se reserva altura para que la carta no baile
+   mientras la máquina de escribir lo va revelando. */
+.book-letter__message{
+    min-height:3.6em;
+    margin:0 0 12px;
+    font-style:italic;
+    font-weight:500;
+    font-size:.9rem;
+    line-height:1.6;
+    text-align:left;
+    text-indent:1.2em;
+    color:var(--letter-accent, #5c473f);
+}
+
+.book-letter__text{
+    white-space:pre-wrap;
+}
+
+.book-letter__caret{
+    display:inline-block;
+    width:1px;
+    height:1em;
+    margin-left:2px;
+    vertical-align:-.15em;
+    background:var(--letter-accent, #8f5a52);
+    animation:letterCaret .85s steps(1) infinite;
+}
+
+@keyframes letterCaret{
+    50%{ opacity:0; }
+}
+
+/* Etiqueta de la página: anuncia a quién va la carta */
+.book-letter__tag{
+    display:inline-block;
+    margin:0;
+    padding:3px 11px;
+    border-radius:999px;
+    border:1px solid color-mix(in srgb, var(--letter-accent, #8f5a52) 45%, transparent);
+    font-family:var(--font-caps);
+    font-size:.58rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--letter-accent, #8f5a52);
+}
+
+.book-letter__foot{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:6px;
+}
+
+.book-letter__signature{
+    font-style:italic;
+    font-size:.82rem;
+    color:var(--letter-accent, #8f5a52);
+    white-space:nowrap;
+}
+
+.book-letter__date{
+    font-family:var(--font-caps);
+    font-size:.62rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:#a58a6a;
+    white-space:nowrap;
+}
+
+/* Ramita prensada junto a la esquina de la carta */
+.book-letter__sprig{
+    position:absolute;
+    top:-9px;
+    right:-7px;
+    width:30px;
+    height:30px;
+    transform:rotate(24deg);
+    opacity:.75;
+    pointer-events:none;
+}
+
+.book-letter__sprig svg{
+    display:block;
+    width:100%;
+    height:100%;
+}
+
+/* Sello de cera en el borde inferior: el color lo pone la variante */
+.book-letter__seal{
+    position:absolute;
+    bottom:-13px;
+    left:50%;
+    width:30px;
+    height:30px;
+    margin-left:-15px;
+    border-radius:50%;
+    box-shadow:
+        0 2px 6px rgba(60,20,45,.35),
+        inset 0 0 6px rgba(255,255,255,.22);
+    pointer-events:none;
+}
+
+.book-letter__seal::after{
+    content:"";
+    position:absolute;
+    inset:5px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,.55) 0%, rgba(255,255,255,.1) 45%, transparent 70%);
+}
+
+/* ── Variantes de papel: cada carta tiene su propia decoración ── */
+.book-letter__ribbon,
+.book-letter__drawn{
+    display:none;
+}
+
+/* Delicada (cerezo): esquinas tenues y pétalos que flotan en el papel */
+.book-letter--delicate .book-letter__corner{
+    opacity:.65;
+}
+
+.book-letter--delicate .book-letter__petal{
+    position:absolute;
+    width:13px;
+    height:13px;
+    opacity:.55;
+    pointer-events:none;
+    animation:letterPetalDrift 6s ease-in-out infinite alternate;
+}
+
+.book-letter--delicate .book-letter__petal svg{
+    display:block;
+    width:100%;
+    height:100%;
+}
+
+@keyframes letterPetalDrift{
+    0%{ transform:translateY(0) rotate(-18deg); }
+    100%{ transform:translateY(10px) rotate(8deg); }
+}
+
+/* Cálida: cinta de raso que envuelve la carta por la parte superior */
+.book-letter--warm .book-letter__ribbon{
+    display:block;
+    position:absolute;
+    left:-8px;
+    right:-8px;
+    top:-14px;
+    height:26px;
+    pointer-events:none;
+}
+
+.book-letter--warm .book-letter__ribbon::before{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    top:8px;
+    height:9px;
+    background:linear-gradient(90deg,
+        color-mix(in srgb, var(--letter-seal, #9c3f4c) 82%, white),
+        color-mix(in srgb, var(--letter-seal, #9c3f4c) 55%, white) 14%,
+        var(--letter-seal, #9c3f4c) 38%,
+        color-mix(in srgb, var(--letter-seal, #9c3f4c) 72%, #2a0d0f) 62%,
+        color-mix(in srgb, var(--letter-seal, #9c3f4c) 30%, white) 100%);
+    box-shadow:0 3px 8px rgba(60,20,45,.28);
+}
+
+/* Lazada central de la cinta */
+.book-letter--warm .book-letter__ribbon::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:2px;
+    width:22px;
+    height:22px;
+    transform:translateX(-50%);
+    background:var(--letter-seal, #9c3f4c);
+    box-shadow:inset -2px -2px 4px rgba(0,0,0,.22), 0 2px 5px rgba(60,20,45,.3);
+}
+
+/* Luminosa: el sello de cera se vuelve protagonista */
+.book-letter--bright .book-letter__seal{
+    width:36px;
+    height:36px;
+    margin-left:-18px;
+    bottom:-16px;
+    box-shadow:
+        0 3px 9px rgba(60,20,45,.4),
+        0 0 0 3px color-mix(in srgb, var(--letter-accent, #b59a3f) 30%, transparent);
+}
+
+/* Recuerdo: flor prensada dibujada en la esquina superior */
+.book-letter--keepsake .book-letter__drawn{
+    display:block;
+    position:absolute;
+    left:-10px;
+    top:-10px;
+    width:34px;
+    height:34px;
+    opacity:.85;
+    pointer-events:none;
+}
+
+.book-letter--keepsake .book-letter__drawn svg{
+    filter:drop-shadow(0 2px 3px rgba(120,70,40,.25));
+}
+
+/* Gran cierre: doble filete dorado que enmarca la carta */
+.book-letter--grand{
+    box-shadow:
+        0 18px 40px rgba(60,20,45,.4),
+        inset 0 0 0 1px var(--letter-seal, #a8842f),
+        inset 0 0 0 4px rgba(255,255,255,.55),
+        inset 0 0 0 5px color-mix(in srgb, var(--letter-seal, #a8842f) 45%, transparent);
+}
+
+/* Cabecera: la flor de la especie corona la carta, seguida de la etiqueta */
+.book-letter__head{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    margin-bottom:10px;
+}
+
+/* Cierre: un botón de flor, nunca una X genérica */
+.book-letter__close{
+    position:absolute;
+    top:-9px;
+    right:-9px;
+    width:30px;
+    height:30px;
+    padding:0;
+    border:0;
+    border-radius:50%;
+    cursor:pointer;
+    background:
+        radial-gradient(circle at 34% 30%, var(--letter-accent, #c98fa0) 0%, var(--letter-seal, #b98a5a) 62%);
+    box-shadow:
+        0 3px 8px rgba(60,20,45,.35),
+        inset 0 -3px 5px rgba(90,35,50,.35),
+        inset 0 2px 3px rgba(255,255,255,.4);
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1), filter .25s ease, box-shadow .25s ease;
+}
+
+.book-letter__close::before{
+    content:"";
+    position:absolute;
+    inset:-4px;
+    border-radius:50%;
+    background:radial-gradient(circle at 50% 55%, transparent 42%, color-mix(in srgb, var(--letter-seal, #b98a5a) 42%, transparent) 46%, transparent 60%);
+}
+
+.book-letter__close::after{
+    content:"✿";
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:.6rem;
+    line-height:1;
+    color:#fff;
+    text-shadow:0 1px 2px rgba(90,35,50,.5);
+}
+
+.book-letter__close:hover{
+    transform:scale(1.14) rotate(10deg);
+    filter:brightness(1.1);
+    box-shadow:
+        0 5px 12px rgba(60,20,45,.42),
+        inset 0 -3px 5px rgba(90,35,50,.35),
+        inset 0 2px 3px rgba(255,255,255,.45);
+}
+
+.book-letter__close:active{
+    transform:scale(.94);
+}
+
+/* Pétalos flotantes (solo la carta de cerezo los pinta) */
+.book-letter__petals{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    border-radius:5px;
+    pointer-events:none;
+}
+
+/* ── Pestaña "Leer / Abrir carta" de la flor ──────────────────────── */
+.flower__tab{
+    position:absolute;
+    left:50%;
+    bottom:-17px;
+    transform:translateX(-50%);
+    translate:0 0;
+    display:flex;
+    align-items:center;
+    gap:4px;
+    padding:3px 9px 3px 5px;
+    border-radius:999px;
+    background:linear-gradient(160deg, #fffaf0, #f4e9d3);
+    box-shadow:
+        0 2px 6px rgba(60,20,45,.22),
+        inset 0 0 0 1px rgba(180,150,105,.45);
+    font-family:var(--font-caps);
+    font-size:.5rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:#8a6a52;
+    white-space:nowrap;
+    opacity:.92;
+    transition:opacity .25s ease, translate .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease;
+    animation:tabBob 3.2s ease-in-out infinite;
+    z-index:1;
+}
+
+.flower__tab-blossom svg{
+    display:block;
+    width:11px;
+    height:11px;
+}
+
+.flower__tab-label{
+    line-height:1;
+}
+
+@keyframes tabBob{
+    0%, 100%{ translate:0 0; }
+    50%{ translate:0 -1.5px; }
+}
+
+.flower:hover .flower__tab{
+    translate:0 -2px;
+    opacity:1;
+    box-shadow:
+        0 4px 10px rgba(60,20,45,.3),
+        inset 0 0 0 1px rgba(180,150,105,.55);
+}
+
+.flower.is-open .flower__tab{
+    opacity:0;
+    translate:0 4px;
+    transform:translateX(-50%) scale(.9);
+    animation:none;
+}
+
+/* Mientras la carta está abierta, las flores cercanas brillan y
+   respiran más despacio (`.is-near` lo pone el sistema al abrir). */
+.flower.is-near .flower__glow{
+    animation-duration:calc(var(--glow-dur, var(--breath, 7s)) * 0.55);
+}
+
+.flower.is-near .flower__motion{
+    animation-duration:calc(var(--breath-dur, var(--breath, 7s)) * 0.62);
+}
+
+.flower.is-near .flower__petals{
+    filter:drop-shadow(0 2px 4px rgba(90,40,60,.22)) brightness(1.05) saturate(1.06);
+}
+
+.flower.is-near .flower__core{
+    filter:brightness(1.1) saturate(1.05);
+}
+
+/* ════════════════════════════════════════════════════════════
+   FINAL · la última carta del libro
+   Lluvia lenta de pétalos sobre toda la pantalla y la frase de
+   cierre al pie. Sin botones: nunca estorba (pointer-events none).
+   ════════════════════════════════════════════════════════════ */
+.book-finale{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.book-finale__line{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:7vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    text-align:center;
+    font-family:var(--font-display);
+    font-size:clamp(1rem, 2.6vw, 1.5rem);
+    font-style:italic;
+    letter-spacing:.04em;
+    color:#8a6a52;
+    text-shadow:0 1px 0 rgba(255,255,255,.85);
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity 1.4s ease, transform 1.4s cubic-bezier(.22,1,.36,1);
+    pointer-events:none;
+}
+
+.book-finale__line em{
+    font-style:italic;
+    color:#b8863a;
+}
+
+.book-finale__line.is-on{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.book-finale__line.is-on em{
+    animation:finaleHeart 2.6s ease-in-out infinite;
+}
+
+@keyframes finaleHeart{
+    0%, 100%{ transform:scale(1); opacity:.9; }
+    50%{ transform:scale(1.05); opacity:1; }
+}
+
+.book-finale.is-out{
+    opacity:0;
+    transition:opacity 1.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce){
+    .book-letter__caret,
+    .flower__tab,
+    .book-letter__petal,
+    .book-finale__line.is-on em{
+        animation:none;
+    }
+}
+
+/* Altar musical (página 10): las flores respiran con la canción y se
+   apartan del reproductor; la escena se apoya en los bordes. */
+.page-music .scene__branch,
+.page-music .scene__leaf,
+.page-music .scene__petal{
+    opacity:.75;
+}
+
+@media (prefers-reduced-motion: reduce){
+    .scene__leaf,
+    .scene__petal{
+        animation:none;
+    }
+}
+
+/* ════════════════════════════════════════════════════════════
+   FASE 5 · MICRODETALLES (respiración, reflejo, luz ambiental)
+   Solo opacidad y transform en el compositor. El motor controla
+   transform de `.book` y translateX de `.book__shine`, por eso la
+   respiración vive en `.book-wrapper` y en capas que el motor no
+   mueve. Se desactiva con prefers-reduced-motion.
+   ════════════════════════════════════════════════════════════ */
+
+/* Respiración suave del libro completo (escala apenas perceptible) */
+@keyframes bookBreathe{
+    0%, 100%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.012);
+    }
+}
+
+/* Al pasar el ratón, la respiración se detiene: la interacción manda */
+.book-wrapper:hover{
+    animation-play-state:paused;
+}
+
+/* Reflejo vivo sobre el material de la portada (late lentamente) */
+.book__cover-sheen{
+    animation:sheenPulse 7s ease-in-out infinite;
+}
+
+@keyframes sheenPulse{
+    0%, 100%{
+        opacity:.82;
+    }
+    50%{
+        opacity:1;
+    }
+}
+
+/* Luz ambiental que respira detrás del libro */
+.book-wrapper::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:175%;
+    height:125%;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:
+        radial-gradient(ellipse at center, rgba(231,184,95,.16), rgba(231,184,95,0) 42%),
+        radial-gradient(ellipse at center, rgba(214,110,155,.12), transparent 68%);
+    pointer-events:none;
+    z-index:-1;
+    animation:glowPulse 7s ease-in-out infinite;
+}
+
+@keyframes glowPulse{
+    0%, 100%{
+        opacity:.5;
+    }
+    50%{
+        opacity:.95;
+    }
+}
+
+/* El respiro de la sombra acompaña a la respiración del libro */
+.book__shadow{
+    animation:shadowBreathe 7s ease-in-out infinite;
+}
+
+@keyframes shadowBreathe{
+    0%, 100%{
+        opacity:.78;
+    }
+    50%{
+        opacity:1;
+    }
+}
+
+/* Movimiento reducido: se apagan los latidos ambientales */
+@media (prefers-reduced-motion: reduce){
+    .book-wrapper,
+    .book__cover-sheen,
+    .book-wrapper::before,
+    .book__shadow{
+        animation:none;
+    }
+}
+
+/* ════════════════════════════════════════════════════════════
+   FASE 6 · PULIDO FINAL
+   ════════════════════════════════════════════════════════════ */
+
+/* La carta nunca debe exceder la ventana en pantallas bajas */
+.flower-letter__paper{
+    max-height:86vh;
+    overflow:auto;
+}
+
+/* Foco accesible para las flores (estilo minimalista) */
+.flower:focus-visible{
+    outline:2px solid rgba(231,184,95,.75);
+    outline-offset:4px;
+    border-radius:50%;
+}
+
