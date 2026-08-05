@@ -81,7 +81,7 @@
         "aria-label": mem.title,
         title: mem.title,
         "data-mc-id": mem.id
-      }, [buildThumb(mem), U.el("span", "memory-chest__item-label", { text: mem.title })]);
+      }, [buildThumb(mem), U.el("span", "memory-chest__item-glint", { "aria-hidden": "true" }), U.el("span", "memory-chest__item-label", { text: mem.title })]);
 
       btn.style.left = pos.x + "px";
       btn.style.top = pos.y + "px";
