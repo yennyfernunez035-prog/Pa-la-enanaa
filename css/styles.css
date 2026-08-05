@@ -1546,7 +1546,7 @@
     z-index:1;
 }
 
-/* ── Portada circular flotante ── */
+/* ── Portada de álbum + vinilo físico flotante ── */
 .player__coverwrap{
     position:absolute;
     left:50%;
@@ -1558,45 +1558,135 @@
     pointer-events:none;
 }
 
-.player__coverstage{
+/* Vinilo negro que asoma 24px por detrás de la portada (a la derecha) */
+.player__vinyl{
     position:absolute;
-    inset:0;
-    animation:coverFloat 6s ease-in-out infinite;
-}
-
-.player__cover{
-    position:absolute;
-    inset:0;
+    left:50%;
+    top:50%;
+    width:160px;
+    height:160px;
+    margin:-80px 0 0 -80px;
+    transform:translateX(20px);
     border-radius:50%;
-    overflow:hidden;
-    border:2px solid rgba(255,255,255,.62);
-    background:#000;
-    box-shadow:
-        0 18px 40px rgba(20,5,18,.5),
-        0 6px 16px rgba(20,5,18,.35),
-        0 0 0 1px rgba(255,255,255,.12),
-        inset 0 0 0 1px rgba(255,255,255,.10);
-    animation:coverSpin 44s linear infinite;
-    animation-play-state:paused;
+    z-index:1;
+    pointer-events:none;
+    filter:drop-shadow(0 10px 16px rgba(20,5,18,.5));
+    transition:transform .45s cubic-bezier(.22,1,.36,1), opacity .45s ease;
     will-change:transform;
 }
 
-.player__cover img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    border-radius:50%;
-}
-
-/* Brillo especular que se enciende al reproducir (solo opacity) */
-.player__cover::after{
-    content:"";
+.player__vinyl-disc{
     position:absolute;
     inset:0;
     border-radius:50%;
-    background:radial-gradient(circle at 30% 25%, rgba(255,255,255,.35), transparent 55%);
+    background:
+        radial-gradient(circle at 36% 30%, rgba(255,255,255,.10), transparent 42%),
+        repeating-radial-gradient(circle at center, rgba(255,255,255,.045) 0 1px, transparent 1px 3px),
+        radial-gradient(circle at 50% 50%, #26262b, #121214 62%, #08080a);
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.08), inset 0 0 26px rgba(0,0,0,.85);
+    will-change:transform;
+}
+
+.player__vinyl-hole{
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:10px;
+    height:10px;
+    margin:-5px 0 0 -5px;
+    border-radius:50%;
+    background:#050506;
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,.22),
+        0 0 0 3px rgba(255,255,255,.04),
+        0 0 0 6px rgba(0,0,0,.4);
+}
+
+/* El vinilo se desliza hacia fuera y entra al cambiar de canción */
+.player__vinyl.is-switching{
+    transform:translateX(-46px);
+    opacity:0;
+}
+
+.player__coverstage{
+    position:absolute;
+    inset:0;
+    z-index:2;
+    animation:coverFloat 6s ease-in-out infinite;
+}
+
+/* Carátula de álbum: esquinas suaves, marco fino, sombras elegantes */
+.player__cover{
+    position:absolute;
+    inset:0;
+    border-radius:18px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.32);
+    background:#000;
+    box-shadow:
+        0 18px 38px rgba(20,5,18,.5),
+        0 6px 16px rgba(20,5,18,.35),
+        0 0 0 1px rgba(255,255,255,.08),
+        inset 0 0 0 1px rgba(255,255,255,.05);
+    pointer-events:auto;
+    cursor:pointer;
+    transition:transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s ease, opacity .35s ease;
+    will-change:transform;
+}
+
+/* Hover: la portada sube 3px · Active: se hunde al pulsar */
+.player__cover:hover{
+    transform:translateY(-3px);
+    box-shadow:
+        0 22px 44px rgba(20,5,18,.55),
+        0 8px 20px rgba(20,5,18,.4),
+        0 0 0 1px rgba(255,255,255,.12),
+        inset 0 0 0 1px rgba(255,255,255,.05);
+}
+.player__cover:active{
+    transform:translateY(1px) scale(.97);
+}
+
+/* Respiración lenta + brillo suave mientras suena (solo transform/opacity) */
+.player__coverart{
+    position:absolute;
+    inset:0;
+    will-change:transform;
+}
+
+.player__coverart img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.player__coverart::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:18px;
+    background:radial-gradient(circle at 30% 24%, rgba(255,255,255,.32), transparent 55%);
     opacity:0;
     transition:opacity .7s ease;
+}
+
+/* Cambio de canción: la portada se desvanece y se reduce ligeramente */
+.player__coverstage.is-switching .player__cover{
+    opacity:0;
+    transform:scale(.92) translateY(-2px);
+    transition-duration:.28s;
+}
+
+/* Título y artista cruzan con fade al cambiar de canción */
+.player__meta .player__title,
+.player__meta .player__artist{
+    transition:opacity .28s ease, transform .28s ease;
+}
+.player__meta.is-switching .player__title,
+.player__meta.is-switching .player__artist{
+    opacity:0;
+    transform:translateY(-4px);
 }
 
 @keyframes coverFloat{
@@ -1604,8 +1694,9 @@
     50%{ transform:translateY(-2px); }
 }
 
-@keyframes coverSpin{
-    to{ transform:rotate(360deg) scale(1.03); }
+@keyframes coverBreathe{
+    0%, 100%{ transform:scale(1); }
+    50%{ transform:scale(1.045); }
 }
 
 @keyframes glowBreathe{
@@ -1662,6 +1753,7 @@
     font-size:.94rem;
     letter-spacing:.05em;
     color:rgba(255,255,255,.6);
+    min-height:1.05em;
 }
 
 /* ── Barra de progreso moderna ── */
@@ -1734,11 +1826,17 @@
 .player__time{
     display:flex;
     justify-content:space-between;
+    align-items:center;
     margin-top:5px;
     font-size:.62rem;
     letter-spacing:.04em;
     color:rgba(255,255,255,.58);
     font-variant-numeric:tabular-nums;
+}
+
+/* Duración en el centro, más tenue que el resto */
+.player__time-dur{
+    color:rgba(255,255,255,.38);
 }
 
 /* ── Controles (anterior · play · siguiente · repetir · volumen) ── */
@@ -1747,16 +1845,41 @@
     display:flex;
     align-items:center;
     justify-content:center;
-    gap:clamp(16px, 4vw, 28px);
+    gap:14px;
     width:100%;
     margin-top:auto;
     padding-top:10px;
 }
 
-/* prev/next quedan en el DOM (los requiere player.js) pero fuera de la vista */
-.player__ctrl[data-action="prev"],
+/* Transporte compacto: anterior/siguiente se ciñen al play (estilo Apple Music) */
+.player__ctrl[data-action="prev"]{
+    margin-right:-5px;
+}
 .player__ctrl[data-action="next"]{
-    display:none;
+    margin-left:-5px;
+}
+
+/* Entrada suave de anterior/siguiente al abrir la página 10: aparecen
+   deslizándose desde su lado, muy tenues, y se asientan sin rebote. */
+.book__page--10.is-open .player__ctrl[data-action="prev"],
+.book__page--10.is-open .player__ctrl[data-action="next"]{
+    animation:ctrlIn .8s cubic-bezier(.22,1,.36,1) backwards;
+}
+.book__page--10.is-open .player__ctrl[data-action="prev"]{
+    animation-delay:.05s;
+}
+.book__page--10.is-open .player__ctrl[data-action="next"]{
+    animation-delay:.15s;
+}
+.player__ctrl[data-action="prev"]{
+    --dir:-12px;
+}
+.player__ctrl[data-action="next"]{
+    --dir:12px;
+}
+@keyframes ctrlIn{
+    from{ opacity:0; transform:translateX(var(--dir)) scale(.8); }
+    to{ opacity:1; transform:translateX(0) scale(1); }
 }
 
 .player__ctrl{
@@ -1833,6 +1956,31 @@
     border-color:rgba(232,93,140,.45);
 }
 
+/* Badge "1" que marca el modo repetir una canción */
+.player__ctrl-badge{
+    position:absolute;
+    top:-3px;
+    right:-3px;
+    min-width:12px;
+    height:12px;
+    padding:0 2px;
+    border-radius:99px;
+    background:linear-gradient(140deg, #ff8a7a, #e85d8c);
+    color:#fff;
+    font-size:.5rem;
+    font-weight:700;
+    line-height:12px;
+    text-align:center;
+    opacity:0;
+    transform:scale(.4);
+    transition:opacity .25s ease, transform .25s ease;
+    pointer-events:none;
+}
+.player__ctrl--repeat.is-one .player__ctrl-badge{
+    opacity:1;
+    transform:scale(1);
+}
+
 /* ── Volumen: relleno con la variable --vol (la actualiza player.js) ── */
 .player__volume{
     position:relative;
@@ -1867,11 +2015,11 @@
 }
 
 /* ── Estado de reproducción: portada, glow, halo y pétalos ── */
-.page-music.is-playing .player__cover{
-    animation-play-state:running;
+.page-music.is-playing .player__coverart{
+    animation:coverBreathe 4.4s ease-in-out infinite;
 }
 
-.page-music.is-playing .player__cover::after{
+.page-music.is-playing .player__coverart::after{
     opacity:1;
 }
 
@@ -1956,7 +2104,7 @@
 /* ── Guardia responsive: los controles nunca se montan ── */
 @media (max-width: 400px){
     .player__controls{
-        gap:16px;
+        gap:12px;
     }
     .player__ctrl{
         width:26px;
