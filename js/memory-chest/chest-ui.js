@@ -70,6 +70,7 @@
     bind(refs.stage, "pointerleave", function () {
       refs.root.classList.remove("is-hover");
       UI._sheenPending = false;
+      if (refs.lid && FX.lidReset) FX.lidReset(refs.lid);
     });
     bind(refs.stage, "pointermove", function (e) {
       if (UI._sheenPending) return;
@@ -80,6 +81,11 @@
         var x = ((e.clientX - r.left) / r.width) * 100;
         var y = ((e.clientY - r.top) / r.height) * 100;
         FX.setSheen(refs.stage, x, y);
+        /* Tapa cerrada: parallax sutil hacia el cursor */
+        if (refs.lid && FX.lidParallax &&
+            engine.state && engine.state() === "closed") {
+          FX.lidParallax(refs.lid, (x - 50) / 50, (y - 50) / 50);
+        }
       });
     });
 

@@ -164,6 +164,20 @@
     stage.style.setProperty("--mc-my", y.toFixed(2) + "%");
   };
 
+  /* Parallax de tapa cerrada: se inclina apenas hacia el cursor.
+     Solo se usa con el cofre en reposo; open/close matan el tween
+     (killTargets) antes de tomar el control de la tapa. */
+  E.lidParallax = function (lid, nx, ny) {
+    if (!lid) return;
+    E.killTargets(lid);
+    E.to(lid, { rotationY: nx * 2.6, rotationX: ny * -1.8 }, 480, "power1.out");
+  };
+  E.lidReset = function (lid) {
+    if (!lid) return;
+    E.killTargets(lid);
+    E.to(lid, { rotationX: 0, rotationY: 0 }, 600, "power2.out");
+  };
+
   /* Aparición/desaparición genérica */
   E.fadeIn = function (el, dur, onDone) {
     E.to(el, { opacity: 1 }, dur, "power1.out", onDone);

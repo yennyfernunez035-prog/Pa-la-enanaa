@@ -497,6 +497,11 @@
 .memory-chest__hinge--left  { left: 14px; }
 .memory-chest__hinge--right { right: 14px; }
 
+/* Bisagras: brillan apenas al acechar el cofre */
+#memory-chest-root.is-hover .memory-chest__hinge {
+  filter: drop-shadow(0 0 6px rgba(217, 181, 108, 0.5));
+}
+
 /* Brillo del cuero que sigue al cursor */
 .memory-chest__sheen,
 .memory-chest__base-sheen {
