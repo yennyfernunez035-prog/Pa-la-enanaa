@@ -77,10 +77,21 @@
     });
 
     wrap.classList.add("is-open");
-    FX.fromTo(card, { opacity: 0, scale: 0.9, y: 10, rotation: P._rot * 2 }, { opacity: 1, scale: 1, y: 0, rotation: 0 }, 480, "power3.out", function () {
-      FX.to(pol, { rotation: P._rot }, 520, "power2.out");
+    /* Como si alguien la sacara del cofre: sale desde abajo, se levanta
+       y se estabiliza en su inclinación natural */
+    FX.fromTo(card, { opacity: 0, scale: 0.92, y: 30 }, { opacity: 1, scale: 1, y: 0 }, 420, "power3.out", function () {
       FX.delayed(function () { if (close && close.focus) close.focus(); }, 60);
     });
+    FX.fromTo(pol,
+      { opacity: 0, y: 64, rotationX: 55, rotation: -9, scale: 0.94 },
+      { opacity: 1, y: 0, rotationX: 0, rotation: P._rot, scale: 1 },
+      620, "power3.out", function () {
+        /* Se balancea apenas y se asienta */
+        FX.to(pol, { rotation: P._rot - 1.6, y: -2 }, 520, "back.out(2.4)");
+      });
+    FX.delayed(function () {
+      FX.to(pol, { rotation: P._rot, y: 0 }, 340, "power1.out");
+    }, 620 + 500);
     if (AUD) AUD.playPaper();
     FX.delayed(function () { if (AUD && AUD.playGlass) AUD.playGlass(); }, 260);
   };

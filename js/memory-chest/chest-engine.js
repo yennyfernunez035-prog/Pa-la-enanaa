@@ -68,18 +68,23 @@
     var fast = FX.fast();
 
     FX.shadowOpen(E._refs.shadow, c.glowIn);
+    if (E._refs.light) FX.lightIn(E._refs.light, c.glowIn * 0.9);
+    if (E._refs.bloom) {
+      FX.bloomIn(E._refs.bloom, c.glowIn * 0.7, function () {
+        if (E._refs.bloom) FX.bloomSettle(E._refs.bloom, 900);
+      });
+    }
 
-    /* 1. Broche */
-    if (AUD) AUD.playLock();
+    /* 1. Broche → escena de audio completa (broche, metal, madera,
+       aire, bisagras, cuero, terciopelo, brillo, pad ambiental) */
+    if (AUD && AUD.playOpen) AUD.playOpen();
     FX.lockOff(E._refs.clasp, c.lockSpeed, function () {
 
       /* 2. Bisagras y tapa */
-      if (AUD && !fast) AUD.playHinge();
       FX.lidOpen(E._refs.lid, c.lidAngle, fast ? 1 : c.hingeSpeed, function () {
         /* Mitad de la apertura: luz cálida + partículas */
         E._refs.root.classList.add("is-open");
         FX.glowIn(E._refs.glow, fast ? 1 : c.glowIn);
-        if (AUD) AUD.playVelvet();
         var cx = c.fan.cx, cy = c.dims.lid + c.dims.base - 30;
         if (PARTS) {
           PARTS.spawnGoldenLight(cx, cy, 9);
@@ -91,8 +96,6 @@
         /* 3. Abanico de recuerdos */
         E._state = "open";
         if (CARDS) CARDS.spawn();
-        if (AUD) AUD.playSparkle();
-        if (AUD && AUD.playPaper) AUD.playPaper();
       });
     });
   };
@@ -107,13 +110,15 @@
     var fast = FX.fast();
 
     if (CARDS) CARDS.closeAll();
-    if (AUD) AUD.playClose();
+    if (AUD && AUD.playCloseScene) AUD.playCloseScene();
 
     if (CARDS) {
       CARDS.hide(function () {
         FX.lidClose(E._refs.lid, c.lidAngle, fast ? 1 : c.hingeSpeed, function () {
           /* Mitad del cierre: la luz se apaga */
           FX.glowOut(E._refs.glow, fast ? 1 : c.glowIn);
+          if (E._refs.light) FX.lightOut(E._refs.light, fast ? 1 : c.glowIn);
+          if (E._refs.bloom) FX.bloomOut(E._refs.bloom, fast ? 1 : c.glowIn);
         }, function () {
           E._refs.root.classList.remove("is-open");
           FX.shadowClose(E._refs.shadow, fast ? 1 : c.glowIn);

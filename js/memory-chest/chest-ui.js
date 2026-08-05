@@ -41,6 +41,27 @@
       }
     });
 
+    /* Pulsación del cofre: se hunde apenas y su sombra se cierra */
+    bind(refs.chest, "pointerdown", function () {
+      if (engine.state && engine.state() === "closed") {
+        refs.root.classList.add("is-pressing");
+      }
+    });
+    bind(refs.chest, "pointerup", function () {
+      refs.root.classList.remove("is-pressing");
+    });
+    bind(refs.chest, "pointerleave", function () {
+      refs.root.classList.remove("is-pressing");
+    });
+
+    /* Sonido físico en los botones de las ventanas (latón) */
+    bind(global.document, "pointerdown", function (e) {
+      if (!e.target || !e.target.closest) return;
+      if (e.target.closest(".memory-chest__modal-close, .memory-chest__photo-btn")) {
+        if (AUD && AUD.playButton) AUD.playButton();
+      }
+    });
+
     /* Hover: cuero brillante + metal; un sonido muy suave */
     bind(refs.stage, "pointerenter", function () {
       refs.root.classList.add("is-hover");

@@ -128,6 +128,27 @@
     E.to(glow, { opacity: 0 }, dur, "power1.in", onDone);
   };
 
+  /* Haz de luz cálido: entra y sale con el cofre */
+  E.lightIn = function (el, dur, onDone) {
+    E.fromTo(el, { opacity: 0 }, { opacity: 1 }, dur, "power1.out", onDone);
+  };
+  E.lightOut = function (el, dur, onDone) {
+    E.to(el, { opacity: 0 }, dur, "power1.in", onDone);
+  };
+
+  /* Bloom: pulso dorado al abrir, luego se asienta */
+  E.bloomIn = function (el, dur, onDone) {
+    E.fromTo(el, { opacity: 0, scale: 0.6 }, { opacity: 0.75, scale: 1.12 }, dur, "power2.out", function () {
+      if (onDone) onDone();
+    });
+  };
+  E.bloomSettle = function (el, dur) {
+    E.to(el, { opacity: 0.4, scale: 1 }, dur, "power1.inOut");
+  };
+  E.bloomOut = function (el, dur, onDone) {
+    E.to(el, { opacity: 0, scale: 0.8 }, dur, "power2.in", onDone);
+  };
+
   /* Sombra del cofre: se ensancha y suaviza al abrir */
   E.shadowOpen = function (shadow, dur) {
     E.to(shadow, { scaleX: 1.22, opacity: 0.42 }, dur, "power1.inOut");

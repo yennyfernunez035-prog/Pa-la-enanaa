@@ -67,6 +67,7 @@
       U.mount(body, [U.el("p", null, { text: line })]);
     });
 
+    var light = U.el("div", "memory-chest__letter-light", { "aria-hidden": "true" });
     U.mount(shell.inner, [
       U.el("div", "memory-chest__letter-head", null, [
         U.el("span", "memory-chest__letter-kicker", { text: "Para Ashley" }),
@@ -76,10 +77,33 @@
       U.el("div", "memory-chest__letter-foot", null, [
         U.el("span", "memory-chest__letter-sign", { text: "— Siempre" })
       ]),
-      seal
+      seal,
+      light
     ]);
 
     openShell(shell);
+    /* El papel cae un poquito: el cuerpo se asienta y las líneas entran en cadena */
+    var lines = body.querySelectorAll("p");
+    FX.delayed(function () {
+      FX.killTargets(body);
+      FX.fromTo(body, { y: -9 }, { y: 0 }, 460, "power2.out");
+    }, 90);
+    lines.forEach(function (ln, li) {
+      FX.delayed(function () {
+        FX.killTargets(ln);
+        FX.fromTo(ln, { opacity: 0, y: -6 }, { opacity: 1, y: 0 }, 380, "power2.out");
+      }, 160 + li * 80);
+    });
+    /* El sello cae y se asienta sobre el papel */
+    FX.delayed(function () {
+      FX.killTargets(seal);
+      FX.fromTo(seal, { rotationX: -70, y: -14, opacity: 0 }, { rotationX: 0, y: 0, opacity: 1 }, 500, "back.out(2)");
+    }, 280);
+    /* La luz cambia: un destello cálido recorre el papel */
+    FX.delayed(function () {
+      FX.killTargets(light);
+      FX.fromTo(light, { opacity: 0 }, { opacity: 1 }, 800, "power1.out");
+    }, 120);
     if (AUD) AUD.playPaper();
     FX.delayed(function () { if (AUD && AUD.playSeal) AUD.playSeal(); }, 620);
   }
@@ -103,6 +127,11 @@
       env.classList.add("is-open");
       msg.classList.add("is-visible");
     }, 460);
+    /* El sobre se levanta y se asienta mientras abre la solapa */
+    FX.delayed(function () {
+      FX.killTargets(env);
+      FX.fromTo(env, { y: 6, rotationX: 14 }, { y: 0, rotationX: 0 }, 420, "power3.out");
+    }, 300);
     if (AUD) AUD.playPaper();
     FX.delayed(function () { if (AUD && AUD.playPaper) AUD.playPaper(); }, 560);
   }
@@ -120,6 +149,11 @@
     openShell(shell);
     if (AUD) AUD.playPaper();
     typeWriter(textEl, mem.text || "", 18);
+    /* La nota se desliza hacia fuera y se asienta */
+    FX.delayed(function () {
+      FX.killTargets(paper);
+      FX.fromTo(paper, { y: 18, opacity: 0.6 }, { y: 0, opacity: 1 }, 460, "power3.out");
+    }, 120);
     return shell;
   }
 
@@ -147,6 +181,11 @@
 
     openShell(shell);
     if (AUD) { AUD.playGlass(); FX.delayed(function () { AUD.playSparkle(); }, 480); }
+    /* El marco de cristal desciende y se asienta */
+    FX.delayed(function () {
+      FX.killTargets(frame);
+      FX.fromTo(frame, { y: -12, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1 }, 460, "power3.out");
+    }, 160);
   }
 
   /* ── Objeto: corazón dorado ── */
@@ -164,6 +203,11 @@
 
     openShell(shell);
     if (AUD) AUD.playSparkle();
+    /* El corazón desciende y se asienta sobre su pedestal */
+    FX.delayed(function () {
+      FX.killTargets(charm);
+      FX.fromTo(charm, { y: -16, scale: 0.6, opacity: 0 }, { y: 0, scale: 1, opacity: 1 }, 520, "back.out(1.8)");
+    }, 200);
   }
 
   /* Efecto máquina de escribir sobre un elemento */

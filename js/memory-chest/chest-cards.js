@@ -100,10 +100,32 @@
           C._hoverGate = now;
           if (AUD) AUD.playLeather();
         }
-        if (C._visible) FX.to(btn, { y: -6, scale: 1.06, rotation: 0 }, 380, "power2.out");
+        if (C._visible) {
+          btn.classList.add("is-hovered");
+          FX.killTargets(btn);
+          FX.to(btn, { y: -8, scale: 1.07, rotation: 0 }, 420, "power3.out");
+        }
+      });
+      btn.addEventListener("pointerdown", function () {
+        if (!C._visible) return;
+        btn.classList.add("is-pressed");
+        if (AUD && AUD.playButton) AUD.playButton();
+        FX.killTargets(btn);
+        FX.to(btn, { y: 2, scale: 0.95, rotation: 0 }, 110, "power2.in");
+      });
+      btn.addEventListener("pointerup", function () {
+        if (!C._visible) return;
+        btn.classList.remove("is-pressed");
+        FX.killTargets(btn);
+        FX.to(btn, { y: -8, scale: 1.07, rotation: 0 }, 560, "back.out(2)");
       });
       btn.addEventListener("pointerleave", function () {
-        if (C._visible) FX.to(btn, { y: 0, scale: 1, rotation: pos.rotate }, 420, "power2.out");
+        btn.classList.remove("is-pressed");
+        if (C._visible) {
+          btn.classList.remove("is-hovered");
+          FX.killTargets(btn);
+          FX.to(btn, { y: 0, scale: 1, rotation: pos.rotate }, 460, "power2.out");
+        }
       });
 
       C._fan.appendChild(btn);
@@ -112,7 +134,9 @@
     return C._items;
   };
 
-  /* Despliegue del abanico desde la boca del cofre */
+  /* Despliegue del abanico desde la boca del cofre.
+     Cada recuerdo rompe la pila, sale con impulso, gira apenas y se
+     estabiliza con un pequeño asentamiento (como un objeto físico). */
   C.spawn = function () {
     if (!C._items.length) return;
     C._visible = true;
@@ -122,10 +146,23 @@
       var el = it.el;
       el.setAttribute("tabindex", "0");
       FX.killTargets(el);
+      var dx = mouth.x - it.pos.x;
+      var dy = mouth.y - it.pos.y;
+      var t0 = 760 + i * 120;
+      /* 1. Sale de la boca con impulso (back.out sobreexpulsa el arco) */
       FX.fromTo(el,
-        { opacity: 0, scale: 0.2, rotation: 0, x: mouth.x - it.pos.x, y: mouth.y - it.pos.y },
+        { opacity: 0, scale: 0.1, rotation: 0, x: dx, y: dy },
         { opacity: 1, scale: 1, rotation: it.pos.rotate, x: 0, y: 0 },
-        900 + i * 110, "power3.out");
+        t0, "back.out(2.4)");
+      /* 2. Asienta: pequeño rebote y estabilización */
+      FX.delayed(function () {
+        FX.killTargets(el);
+        FX.to(el, { y: -3, scale: 1.03 }, 150, "back.out(3)");
+      }, t0 + 90);
+      FX.delayed(function () {
+        FX.killTargets(el);
+        FX.to(el, { y: 0, scale: 1 }, 320, "power1.out");
+      }, t0 + 240);
     });
     FX.delayed(function () { if (AUD) AUD.playPaper(); }, 260);
     FX.delayed(function () { if (AUD) AUD.playPaper(); }, 700);
