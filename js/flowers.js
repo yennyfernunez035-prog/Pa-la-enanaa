@@ -1606,6 +1606,13 @@
     var r = btn.getBoundingClientRect();
     var hostRect = host.getBoundingClientRect();
     var avoid = rectsIn(host, btn);
+    /* Zona protegida del reproductor (solo página de la música): estricta,
+       sin tolerancia, ninguna flor puede entrar ni tocar el aire del player. */
+    var zone = playerZoneRect(host);
+    if (zone && r.left < zone.r + hostRect.left && r.right > zone.l + hostRect.left &&
+        r.top < zone.b + hostRect.top && r.bottom > zone.t + hostRect.top) {
+      return true;
+    }
     /* Tolerancia de 3px: una flor prensada puede rozar el borde del bloque
        de texto sin taparlo. Solo relaja, nunca oculta. */
     for (var i = 0; i < avoid.length; i += 1) {
@@ -1671,20 +1678,59 @@
     btn.style.transition = prevTransition;
   }
 
+  /* Zona protegida del reproductor: margen de aire alrededor del panel.
+     Solo existe en la hoja con .player (la página de la música); el resto
+     del libro no se ve afectado. */
+  var PLAYER_ZONE_MARGIN = 45;
+
+  function playerZoneRect(host) {
+    var player = host.querySelector(".player");
+    if (!player) return null;
+    var base = host.getBoundingClientRect();
+    var pr = player.getBoundingClientRect();
+    if (pr.width <= 0 || pr.height <= 0) return null;
+    return {
+      l: pr.left - base.left - PLAYER_ZONE_MARGIN,
+      t: pr.top - base.top - PLAYER_ZONE_MARGIN,
+      r: pr.right - base.left + PLAYER_ZONE_MARGIN,
+      b: pr.bottom - base.top + PLAYER_ZONE_MARGIN
+    };
+  }
+
+  /* La decoración floral suelta (pétalos, hojas, ramas) también respeta la
+     zona protegida: si entra, se oculta solo en esa hoja. Las flores se
+     reubican en guardFlower; aquí solo se esconde lo que no tiene sitio. */
+  function guardMusicDecor(host) {
+    var zone = playerZoneRect(host);
+    if (!zone) return;
+    var base = host.getBoundingClientRect();
+    Array.prototype.forEach.call(
+      host.querySelectorAll(".scene__leaf, .scene__petal, .scene__branch, .scene__stem"),
+      function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) return;
+        if (r.left < zone.r + base.left && r.right > zone.l + base.left &&
+            r.top < zone.b + base.top && r.bottom > zone.t + base.top) {
+          el.style.display = "none";
+        }
+      }
+    );
+  }
+
+  function guardContent(host) {
+    Array.prototype.forEach.call(host.querySelectorAll(".flower"), guardFlower);
+    guardMusicDecor(host);
+  }
+
   function guardPages(pages) {
-    Array.prototype.forEach.call(pages, function (pg) {
-      var front = pg.querySelector(".page-front .page-content");
-      var back = pg.querySelector(".page-back .page-content");
-      if (front) Array.prototype.forEach.call(front.querySelectorAll(".flower"), guardFlower);
-      if (back) Array.prototype.forEach.call(back.querySelectorAll(".flower"), guardFlower);
-    });
+    Array.prototype.forEach.call(pages, guardPage);
   }
 
   function guardPage(pageEl) {
     var front = pageEl.querySelector(".page-front .page-content");
     var back = pageEl.querySelector(".page-back .page-content");
-    if (front) Array.prototype.forEach.call(front.querySelectorAll(".flower"), guardFlower);
-    if (back) Array.prototype.forEach.call(back.querySelectorAll(".flower"), guardFlower);
+    if (front) guardContent(front);
+    if (back) guardContent(back);
   }
 
   /* Re-coloca las flores cuando el motor cambia el estado de las hojas
