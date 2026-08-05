@@ -38,7 +38,7 @@
 /* ── Intro ─────────────────────────────────────────────────────── */
 #memory-chest-root {
   position: relative;
-  padding: 96px 16px 116px;
+  padding: 82px 16px 116px;
   text-align: center;
   overflow: hidden;
   -webkit-tap-highlight-color: transparent;
@@ -63,10 +63,10 @@
 }
 
 .memory-chest__title {
-  margin: 10px 0 6px;
+  margin: 8px 0 6px;
   font-family: var(--mc-font-display);
   font-weight: 600;
-  font-size: clamp(1.9rem, 4.5vw, 2.7rem);
+  font-size: clamp(1.6rem, 3.8vw, 2.15rem);
   color: #4a2c1d;
 }
 
@@ -87,7 +87,7 @@
   position: relative;
   width: 300px;
   height: 238px;
-  margin: 28px auto 0;
+  margin: 22px auto 0;
   perspective: 1400px;
   cursor: pointer;
 }

@@ -108,7 +108,7 @@
 
     var intro = U.el("div", "memory-chest__intro", null, [
       U.el("p", "memory-chest__eyebrow", { text: "— Un cofre de recuerdos —" }),
-      U.el("h2", "memory-chest__title", { text: "Lo que guardé dentro" }),
+      U.el("h2", "memory-chest__title", { text: "Lo que guardé" }),
       U.el("p", "memory-chest__hint", { text: "Toca el cofre para abrirlo" })
     ]);
 
