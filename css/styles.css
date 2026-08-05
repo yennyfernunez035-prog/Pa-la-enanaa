@@ -1489,7 +1489,7 @@
     display:flex;
     flex-direction:column;
     align-items:center;
-    padding:150px 10px 4px;
+    padding:136px 10px 4px;
     border-radius:16px;
     background:linear-gradient(160deg, rgba(50,37,68,.72), rgba(30,22,42,.68) 55%, rgba(20,14,30,.74));
     -webkit-backdrop-filter:blur(18px) saturate(150%);
@@ -1550,9 +1550,9 @@
 .player__coverwrap{
     position:absolute;
     left:50%;
-    top:-26px;
-    width:176px;
-    height:176px;
+    top:-16px;
+    width:152px;
+    height:152px;
     transform:translateX(-50%);
     z-index:3;
     pointer-events:none;
@@ -1667,7 +1667,7 @@
 .player__progress{
     position:relative;
     width:100%;
-    margin-top:6px;
+    margin-top:2px;
     padding:2px 0;
 }
 
@@ -1748,7 +1748,7 @@
     gap:6px;
     width:100%;
     margin-top:auto;
-    padding-top:6px;
+    padding-top:2px;
 }
 
 .player__ctrl{
@@ -1814,7 +1814,7 @@
     position:relative;
     width:100%;
     height:3px;
-    margin-top:6px;
+    margin-top:2px;
     -webkit-appearance:none;
     appearance:none;
     border-radius:99px;
@@ -1870,6 +1870,117 @@
 
 .page-music.is-playing .player__bar-fill::after{
     animation-play-state:running;
+}
+
+/* ── Microanimación: prensado de botones ── */
+.player__ctrl:active{
+    transform:scale(.86);
+    transition-duration:.06s;
+}
+
+/* ── Iconos play/pausa con crossfade (el estado lo pone .is-playing) ── */
+.player__ctrl--play .player__ic{
+    grid-area:1/1;
+    transition:transform .32s ease, opacity .24s ease;
+}
+.player__ctrl--play .player__ic-play{
+    opacity:1;
+}
+.player__ctrl--play .player__ic-pause{
+    opacity:0;
+    transform:rotate(-35deg) scale(.5);
+}
+.page-music.is-playing .player__ctrl--play .player__ic-play{
+    opacity:0;
+    transform:rotate(35deg) scale(.5);
+}
+.page-music.is-playing .player__ctrl--play .player__ic-pause{
+    opacity:1;
+    transform:none;
+}
+
+/* ── Thumb más presente al arrastrar la barra ── */
+.player__bar.is-scrubbing .player__bar-thumb{
+    transform:scale(1.45);
+}
+
+/* ── Volumen: thumb con hover ── */
+.player__volume::-webkit-slider-thumb{
+    transition:transform .15s ease;
+}
+.player__volume:hover::-webkit-slider-thumb{
+    transform:scale(1.25);
+}
+.player__volume::-moz-range-thumb{
+    transition:transform .15s ease;
+}
+.player__volume:hover::-moz-range-thumb{
+    transform:scale(1.25);
+}
+
+/* ── Título con resplandor al reproducir ── */
+.player__title{
+    transition:text-shadow .5s ease;
+}
+.page-music.is-playing .player__title{
+    text-shadow:0 0 20px rgba(255,138,150,.55);
+}
+
+/* ── Visualizador de barras estilo B&O ── */
+.player__viz{
+    position:relative;
+    width:68%;
+    height:14px;
+    margin:2px auto 0;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    pointer-events:none;
+}
+
+.player__viz-canvas{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    opacity:0;
+    transition:opacity .55s ease;
+}
+
+.page-music.is-playing .player__viz-canvas{
+    opacity:1;
+}
+
+.player__viz-idle{
+    position:absolute;
+    bottom:3px;
+    display:flex;
+    align-items:flex-end;
+    gap:3px;
+    height:14px;
+    opacity:.45;
+    transition:opacity .55s ease;
+}
+
+.page-music.is-playing .player__viz-idle{
+    opacity:0;
+}
+
+.player__viz-idle span{
+    width:3px;
+    border-radius:2px;
+    background:linear-gradient(180deg, #ff8a7a, #e85d8c);
+    transform-origin:bottom;
+    animation:vizIdle 1.5s ease-in-out infinite;
+}
+.player__viz-idle span:nth-child(1){ height:55%; animation-delay:0s; }
+.player__viz-idle span:nth-child(2){ height:100%; animation-delay:.18s; }
+.player__viz-idle span:nth-child(3){ height:70%; animation-delay:.36s; }
+.player__viz-idle span:nth-child(4){ height:85%; animation-delay:.54s; }
+
+@keyframes vizIdle{
+    0%, 100%{ transform:scaleY(.5); }
+    50%{ transform:scaleY(1); }
 }
 
 /* ── Foto de la contraportada ── */
