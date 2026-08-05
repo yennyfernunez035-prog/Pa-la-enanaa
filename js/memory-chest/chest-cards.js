@@ -85,6 +85,9 @@
 
       btn.style.left = pos.x + "px";
       btn.style.top = pos.y + "px";
+      btn.style.zIndex = String(i);
+      /* Rotación propia: cada recuerdo asienta con una inclinación única */
+      pos.rotate = pos.rotate + (i % 2 === 0 ? 1.8 : -1.8);
       FX.set(btn, { x: 0, y: 0, rotation: pos.rotate, scale: 1, opacity: 0 });
 
       btn.addEventListener("click", function () { if (C._visible) C.openItem(mem.id); });

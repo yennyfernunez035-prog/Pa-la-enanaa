@@ -815,6 +815,9 @@
   filter: drop-shadow(0 5px 6px rgba(20, 8, 6, 0.3));
   transition: filter 0.35s ease;
 }
+.memory-chest__item.is-hovered {
+  filter: drop-shadow(0 11px 14px rgba(20, 8, 6, 0.4));
+}
 .memory-chest__item::before {
   content: "";
   position: absolute;
