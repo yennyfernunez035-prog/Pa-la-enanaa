@@ -509,6 +509,29 @@
   pointer-events: none;
 }
 
+/* Luz interior de terciopelo: resplandor vino que escapa al abrir */
+.memory-chest__inner-light {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 10px;
+  height: 64px;
+  background:
+    radial-gradient(50% 42% at 50% 0%, rgba(255, 96, 62, 0.5), rgba(190, 32, 44, 0.22) 55%, transparent 80%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 1.3s ease 0.4s;
+  filter: blur(2px);
+  pointer-events: none;
+  z-index: 3;
+}
+#memory-chest-root.is-open .memory-chest__inner-light { opacity: 1; }
+#memory-chest-root.is-open .memory-chest__mouth {
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.65),
+    0 0 16px rgba(255, 92, 58, 0.4);
+}
+
 .memory-chest__base-front {
   position: absolute;
   top: 16px;

@@ -68,6 +68,7 @@
     var base = U.el("div", "memory-chest__base");
     U.mount(base, [
       U.el("div", "memory-chest__mouth", { "aria-hidden": "true" }),
+      U.el("div", "memory-chest__inner-light", { "aria-hidden": "true" }),
       front,
       U.el("span", "memory-chest__hinge memory-chest__hinge--left", { "aria-hidden": "true" }),
       U.el("span", "memory-chest__hinge memory-chest__hinge--right", { "aria-hidden": "true" })
