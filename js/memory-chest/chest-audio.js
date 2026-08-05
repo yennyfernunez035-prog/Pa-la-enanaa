@@ -195,7 +195,7 @@
     var tt = t0();
     var padGain = c.createGain();
     padGain.gain.setValueAtTime(0.0001, tt);
-    padGain.gain.exponentialRampToValueAtTime(0.05, tt + (fadeInSec || 2.4));
+    padGain.gain.exponentialRampToValueAtTime(0.032, tt + (fadeInSec || 2.4));
     padGain.connect(A._master);
     var wetSg = c.createGain();
     wetSg.gain.value = 0.5;
@@ -252,7 +252,7 @@
     var dur = fadeOutSec || 2.2;
     var tt = t0();
     try { pg.gain.cancelScheduledValues(tt); } catch (e) {}
-    pg.gain.setValueAtTime(0.05, tt);
+    pg.gain.setValueAtTime(0.032, tt);
     pg.gain.exponentialRampToValueAtTime(0.0001, tt + dur);
     var srcs = A._padSrcs;
     global.setTimeout(function () {
