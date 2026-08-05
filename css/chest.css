@@ -134,7 +134,7 @@
   will-change: opacity;
 }
 
-/* Luz cálida que desciende cuando el cofre abre */
+/* Luz cálida dirigida: haz vertical, núcleo brillante y caída suave */
 .memory-chest__light {
   position: absolute;
   left: 50%;
@@ -143,14 +143,48 @@
   height: 360px;
   transform: translateX(-50%);
   background:
-    repeating-linear-gradient(98deg, rgba(255, 220, 160, 0.14) 0 5px, transparent 5px 22px),
-    radial-gradient(60% 45% at 50% 10%, rgba(255, 226, 170, 0.32), transparent 72%);
+    repeating-linear-gradient(98deg, rgba(255, 220, 160, 0.12) 0 5px, transparent 5px 24px),
+    radial-gradient(38% 30% at 50% 6%, rgba(255, 228, 175, 0.5), rgba(255, 210, 150, 0.18) 55%, transparent 80%);
   opacity: 0;
   mix-blend-mode: screen;
   filter: blur(5px);
   pointer-events: none;
   will-change: opacity;
   z-index: 1;
+}
+
+/* Viñeta: profundidad sobre la escena (por debajo de los modales) */
+.memory-chest__vignette {
+  position: absolute;
+  inset: -90px;
+  background:
+    radial-gradient(58% 52% at 50% 46%, transparent 55%, rgba(12, 6, 4, 0.32) 88%, rgba(8, 4, 3, 0.52) 100%);
+  pointer-events: none;
+  will-change: opacity;
+  z-index: 9;
+}
+
+/* Polvo ambiental: motas doradas que derivan muy lentas en el haz de luz */
+.memory-chest__dust-mote {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 226, 170, 0.9), rgba(255, 210, 150, 0.22) 60%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  z-index: 8;
+}
+.memory-chest__dust-mote:nth-of-type(1) { left: 16%; top: 22%; animation: mcDust 22s ease-in-out infinite; }
+.memory-chest__dust-mote:nth-of-type(2) { left: 80%; top: 36%; animation: mcDust 27s ease-in-out 5s infinite; }
+.memory-chest__dust-mote:nth-of-type(3) { left: 58%; top: 10%; animation: mcDust 31s ease-in-out 10s infinite; }
+@keyframes mcDust {
+  0%   { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  12%  { opacity: 0.7; }
+  50%  { transform: translate(24px, -44px) scale(1); opacity: 0.45; }
+  88%  { opacity: 0.7; }
+  100% { transform: translate(-16px, 24px) scale(0.7); opacity: 0; }
 }
 
 /* Bloom: halo dorado que pulsa al abrir */
@@ -193,9 +227,9 @@
   width: 640px;
   height: 640px;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(255, 218, 168, 0.16), rgba(255, 198, 128, 0.05) 46%, transparent 70%);
+  background: radial-gradient(circle, rgba(255, 218, 168, 0.13), rgba(255, 198, 128, 0.04) 46%, transparent 70%);
   mix-blend-mode: screen;
-  opacity: 0.5;
+  opacity: 0.42;
   animation: mcEnv 9s ease-in-out infinite;
   pointer-events: none;
   will-change: opacity, transform;
@@ -237,7 +271,7 @@
     inset 0 0 0 5px rgba(217, 181, 108, 0.08);
   pointer-events: none;
 }
-/* Mesa de mármol bajo el cofre */
+/* Mesa de mármol negro muy sutil bajo el cofre (vetas apenas visibles) */
 .memory-chest__pedestal::after {
   content: "";
   position: absolute;
@@ -247,12 +281,12 @@
   height: 40px;
   border-radius: 6px 6px 14px 14px;
   background:
-    repeating-linear-gradient(94deg, rgba(120, 110, 100, 0.06) 0 28px, transparent 28px 56px),
-    linear-gradient(180deg, #f0e8dc, #d8ccb8 55%, #b6a68e);
+    repeating-linear-gradient(94deg, rgba(255, 255, 255, 0.025) 0 22px, transparent 22px 47px, rgba(255, 255, 255, 0.015) 47px 68px),
+    linear-gradient(180deg, #2a2621, #1b1814 55%, #120f0c);
   box-shadow:
-    0 16px 34px rgba(20, 10, 6, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    inset 0 -4px 10px rgba(0, 0, 0, 0.18);
+    0 16px 34px rgba(20, 10, 6, 0.4),
+    inset 0 1px 0 rgba(255, 235, 200, 0.16),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.3);
 }
 /* Piscina de luz cálida sobre la mesa: se enciende al abrir el cofre */
 .memory-chest__pedestal-light {
@@ -1159,7 +1193,6 @@
   transform: rotate(-45deg);
   border-radius: 6px 6px 8px 8px;
   box-shadow: 0 14px 30px rgba(60, 35, 10, 0.4);
-  animation: mcCharm 3.4s ease-in-out infinite;
 }
 .memory-chest__charm-heart::before,
 .memory-chest__charm-heart::after {
@@ -1172,10 +1205,6 @@
 }
 .memory-chest__charm-heart::before { left: -29px; top: 0; }
 .memory-chest__charm-heart::after  { top: -29px; left: 0; }
-@keyframes mcCharm {
-  0%, 100% { transform: rotate(-45deg) translateY(0); }
-  50%      { transform: rotate(-45deg) translateY(-5px); }
-}
 
 .memory-chest__modal-caption {
   margin: 0 0 8px;
@@ -1323,5 +1352,5 @@
   #memory-chest-root.is-open .memory-chest__hinge { animation: none; }
   .memory-chest__note-cursor { animation: none; }
   .memory-chest__env-flap { transition-duration: 0.15s; }
-  .memory-chest__charm-heart { animation: none; }
+  .memory-chest__dust-mote { animation: none; opacity: 0; }
 }
