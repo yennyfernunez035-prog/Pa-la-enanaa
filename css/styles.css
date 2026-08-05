@@ -1489,7 +1489,7 @@
     display:flex;
     flex-direction:column;
     align-items:center;
-    padding:136px 10px 4px;
+    padding:136px 10px 3px;
     border-radius:16px;
     background:linear-gradient(160deg, rgba(50,37,68,.72), rgba(30,22,42,.68) 55%, rgba(20,14,30,.74));
     -webkit-backdrop-filter:blur(18px) saturate(150%);
@@ -1645,6 +1645,7 @@
     align-items:center;
     text-align:center;
     line-height:1.1;
+    margin-top:2px;
 }
 
 .player__title{
@@ -1667,7 +1668,7 @@
 .player__progress{
     position:relative;
     width:100%;
-    margin-top:2px;
+    margin-top:6px;
     padding:2px 0;
 }
 
@@ -1733,9 +1734,10 @@
 .player__time{
     display:flex;
     justify-content:space-between;
-    margin-top:4px;
-    font-size:.6rem;
-    color:rgba(255,255,255,.5);
+    margin-top:5px;
+    font-size:.62rem;
+    letter-spacing:.04em;
+    color:rgba(255,255,255,.58);
     font-variant-numeric:tabular-nums;
 }
 
@@ -1745,10 +1747,16 @@
     display:flex;
     align-items:center;
     justify-content:center;
-    gap:6px;
+    gap:clamp(16px, 4vw, 28px);
     width:100%;
     margin-top:auto;
-    padding-top:2px;
+    padding-top:10px;
+}
+
+/* prev/next quedan en el DOM (los requiere player.js) pero fuera de la vista */
+.player__ctrl[data-action="prev"],
+.player__ctrl[data-action="next"]{
+    display:none;
 }
 
 .player__ctrl{
@@ -1757,19 +1765,34 @@
     place-items:center;
     width:28px;
     height:28px;
+    padding:0;
     border:0;
     border-radius:50%;
     cursor:pointer;
     color:rgba(255,255,255,.92);
-    background:rgba(255,255,255,.08);
-    border:1px solid rgba(255,255,255,.14);
-    font-size:.74rem;
-    transition:transform .16s ease, background .16s ease, box-shadow .16s ease, color .16s ease;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.16);
+    font-family:inherit;
+    font-weight:400;
+    font-size:.7rem;
+    line-height:1;
+    -webkit-backdrop-filter:blur(4px);
+    backdrop-filter:blur(4px);
+    transition:transform .25s ease-out, filter .25s ease-out, box-shadow .25s ease-out, background-color .25s ease-out, color .25s ease-out, border-color .25s ease-out;
+    will-change:transform;
+}
+
+.player__ctrl svg{
+    display:block;
+    width:14px;
+    height:14px;
 }
 
 .player__ctrl:hover{
-    transform:scale(1.1);
-    background:rgba(255,255,255,.16);
+    transform:scale(1.05);
+    background:rgba(255,255,255,.12);
+    filter:brightness(1.12);
+    box-shadow:0 6px 16px rgba(0,0,0,.28);
     color:#fff;
 }
 
@@ -1782,15 +1805,16 @@
     width:40px;
     height:40px;
     font-size:1rem;
-    background:linear-gradient(135deg, #ff8a7a, #e85d8c);
+    background:linear-gradient(140deg, #ff8a7a 0%, #e85d8c 55%, #d34d80 100%);
     border:0;
     color:#fff;
-    box-shadow:0 10px 24px rgba(232,93,140,.45), inset 0 1px 0 rgba(255,255,255,.35);
+    box-shadow:0 8px 20px rgba(232,93,140,.42), 0 2px 8px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.4);
 }
 
 .player__ctrl--play:hover{
-    transform:scale(1.08);
-    box-shadow:0 12px 30px rgba(232,93,140,.6), inset 0 1px 0 rgba(255,255,255,.35);
+    transform:scale(1.05);
+    filter:brightness(1.08);
+    box-shadow:0 10px 26px rgba(232,93,140,.55), 0 2px 10px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.4);
 }
 
 /* Iluminación pulsante del play al reproducir */
@@ -1812,9 +1836,9 @@
 /* ── Volumen: relleno con la variable --vol (la actualiza player.js) ── */
 .player__volume{
     position:relative;
-    width:100%;
+    width:min(260px, 100%);
     height:3px;
-    margin-top:2px;
+    margin:6px auto 0;
     -webkit-appearance:none;
     appearance:none;
     border-radius:99px;
@@ -1825,21 +1849,21 @@
 
 .player__volume::-webkit-slider-thumb{
     -webkit-appearance:none;
-    width:10px;
-    height:10px;
+    width:11px;
+    height:11px;
     border-radius:50%;
     background:#fff;
     border:0;
-    box-shadow:0 0 0 2px rgba(232,93,140,.5);
+    box-shadow:0 0 0 3px rgba(232,93,140,.28), 0 2px 8px rgba(0,0,0,.35);
 }
 
 .player__volume::-moz-range-thumb{
-    width:10px;
-    height:10px;
+    width:11px;
+    height:11px;
     border-radius:50%;
     background:#fff;
     border:0;
-    box-shadow:0 0 0 2px rgba(232,93,140,.5);
+    box-shadow:0 0 0 3px rgba(232,93,140,.28), 0 2px 8px rgba(0,0,0,.35);
 }
 
 /* ── Estado de reproducción: portada, glow, halo y pétalos ── */
@@ -1874,8 +1898,17 @@
 
 /* ── Microanimación: prensado de botones ── */
 .player__ctrl:active{
-    transform:scale(.86);
-    transition-duration:.06s;
+    transform:translateY(2px) scale(.96);
+    transition-duration:.12s;
+    filter:brightness(.98);
+    box-shadow:0 2px 6px rgba(0,0,0,.22);
+}
+
+.player__ctrl--play:active{
+    transform:translateY(2px) scale(.96);
+    transition-duration:.12s;
+    filter:brightness(.98);
+    box-shadow:0 4px 12px rgba(232,93,140,.4), 0 2px 6px rgba(0,0,0,.2);
 }
 
 /* ── Iconos play/pausa con crossfade (el estado lo pone .is-playing) ── */
@@ -1906,16 +1939,33 @@
 
 /* ── Volumen: thumb con hover ── */
 .player__volume::-webkit-slider-thumb{
-    transition:transform .15s ease;
+    transition:transform .2s ease-out, box-shadow .2s ease-out;
 }
 .player__volume:hover::-webkit-slider-thumb{
-    transform:scale(1.25);
+    transform:scale(1.18);
+    box-shadow:0 0 0 4px rgba(232,93,140,.3), 0 2px 8px rgba(0,0,0,.35);
 }
 .player__volume::-moz-range-thumb{
-    transition:transform .15s ease;
+    transition:transform .2s ease-out, box-shadow .2s ease-out;
 }
 .player__volume:hover::-moz-range-thumb{
-    transform:scale(1.25);
+    transform:scale(1.18);
+    box-shadow:0 0 0 4px rgba(232,93,140,.3), 0 2px 8px rgba(0,0,0,.35);
+}
+
+/* ── Guardia responsive: los controles nunca se montan ── */
+@media (max-width: 400px){
+    .player__controls{
+        gap:16px;
+    }
+    .player__ctrl{
+        width:26px;
+        height:26px;
+    }
+    .player__ctrl--play{
+        width:38px;
+        height:38px;
+    }
 }
 
 /* ── Título con resplandor al reproducir ── */
