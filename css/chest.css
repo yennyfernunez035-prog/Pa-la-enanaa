@@ -354,12 +354,30 @@
   border-radius: 6px 6px 3px 3px;
   backface-visibility: hidden;
   background:
+    linear-gradient(115deg, transparent 62%, rgba(0, 0, 0, 0.14) 63%, rgba(0, 0, 0, 0.05) 64%, transparent 65%),
+    linear-gradient(100deg, transparent 18%, rgba(255, 236, 208, 0.07) 42%, rgba(255, 236, 208, 0.12) 50%, rgba(255, 236, 208, 0.05) 58%, transparent 82%),
     radial-gradient(circle at 50% 12%, rgba(120, 90, 60, 0.22), transparent 45%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.012) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.07) 0 3px, transparent 3px 7px),
+    repeating-linear-gradient(160deg, rgba(255, 255, 255, 0.014) 0 1px, transparent 1px 4px),
     linear-gradient(160deg, #241c16 0%, #191310 45%, #14100d 100%);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.04),
     inset 0 -18px 30px rgba(0, 0, 0, 0.5),
     0 10px 22px rgba(30, 14, 8, 0.4);
+}
+
+/* Costura dorada alrededor de la tapa */
+.memory-chest__lid-face::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  top: 6px;
+  bottom: 6px;
+  border: 1px dashed rgba(217, 181, 108, 0.3);
+  border-radius: 3px;
+  pointer-events: none;
 }
 
 .memory-chest__lid-rim {
@@ -399,14 +417,29 @@
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
 }
 
-/* Esquinas de latón */
+/* Esquinas de latón con relieve y remache */
 .memory-chest__corner {
   position: absolute;
   width: 22px;
   height: 22px;
   background: linear-gradient(135deg, var(--mc-gold-hi), var(--mc-gold) 40%, var(--mc-gold-deep));
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 210, 0.5),
+    inset -1px -1px 2px rgba(0, 0, 0, 0.35),
+    0 1px 3px rgba(0, 0, 0, 0.45);
   pointer-events: none;
+}
+.memory-chest__corner::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--mc-gold-hi), var(--mc-gold-deep) 70%);
+  box-shadow: inset 0 1px 1px rgba(255, 240, 210, 0.6), 0 1px 1px rgba(0, 0, 0, 0.4);
 }
 .memory-chest__corner--tl { top: 4px; left: 4px; border-top-left-radius: 4px; }
 .memory-chest__corner--tr { top: 4px; right: 4px; border-top-right-radius: 4px; }
@@ -484,12 +517,31 @@
   bottom: 0;
   border-radius: 2px 2px 10px 10px;
   background:
+    linear-gradient(115deg, transparent 58%, rgba(0, 0, 0, 0.12) 59%, rgba(0, 0, 0, 0.04) 60%, transparent 61%),
+    linear-gradient(100deg, transparent 18%, rgba(255, 236, 208, 0.06) 42%, rgba(255, 236, 208, 0.1) 50%, rgba(255, 236, 208, 0.04) 58%, transparent 82%),
     radial-gradient(circle at 50% 16%, rgba(110, 82, 56, 0.2), transparent 42%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.01) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0 3px, transparent 3px 7px),
+    repeating-linear-gradient(165deg, rgba(255, 255, 255, 0.013) 0 1px, transparent 1px 4px),
     linear-gradient(165deg, #1d1612 0%, #17110e 48%, #120d0a 100%);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.04),
     inset 0 14px 26px rgba(0, 0, 0, 0.45),
+    inset 0 -8px 18px rgba(0, 0, 0, 0.35),
     0 16px 30px rgba(30, 14, 8, 0.35);
+}
+
+/* Costura dorada en la base */
+.memory-chest__base-front::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 8px;
+  bottom: 8px;
+  border: 1px dashed rgba(217, 181, 108, 0.28);
+  border-radius: 2px 2px 8px 8px;
+  pointer-events: none;
 }
 
 .memory-chest__base-trim {
@@ -513,7 +565,10 @@
   transform: translateX(-50%);
   border-radius: 6px 6px 8px 8px;
   background: linear-gradient(160deg, var(--mc-gold-hi), var(--mc-gold) 45%, var(--mc-gold-deep));
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 210, 0.5),
+    inset -1px -1px 2px rgba(0, 0, 0, 0.3),
+    0 3px 6px rgba(0, 0, 0, 0.45);
   pointer-events: none;
 }
 
@@ -540,17 +595,33 @@
   background: #1a0f0a;
 }
 
-/* Bisagras traseras */
+/* Bisagras traseras con volumen: nudillos, cilindro y remache */
 .memory-chest__hinge {
   position: absolute;
   top: -2px;
   width: 16px;
   height: 26px;
   border-radius: 3px;
-  background: linear-gradient(180deg, var(--mc-gold-hi), var(--mc-gold) 50%, var(--mc-gold-deep));
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 240, 210, 0.22) 0 1px, rgba(0, 0, 0, 0.28) 1px 3px),
+    linear-gradient(180deg, var(--mc-gold-hi), var(--mc-gold) 50%, var(--mc-gold-deep));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 210, 0.45),
+    0 2px 4px rgba(0, 0, 0, 0.45);
   z-index: 3;
   pointer-events: none;
+}
+/* Cilindro de la bisagra arriba */
+.memory-chest__hinge::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 1px;
+  height: 5px;
+  border-radius: 3px;
+  background: radial-gradient(circle at 30% 40%, var(--mc-gold-hi), var(--mc-gold) 55%, var(--mc-gold-deep));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 .memory-chest__hinge--left  { left: 14px; }
 .memory-chest__hinge--right { right: 14px; }
