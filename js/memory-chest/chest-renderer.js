@@ -93,11 +93,12 @@
     var light = U.el("div", "memory-chest__light", { "aria-hidden": "true" });
     var glow = U.el("div", "memory-chest__glow", { "aria-hidden": "true" });
     var bloom = U.el("div", "memory-chest__bloom", { "aria-hidden": "true" });
+    var flash = U.el("div", "memory-chest__flash", { "aria-hidden": "true" });
     var particles = U.el("div", "memory-chest__particles", { "aria-hidden": "true" });
     var fan = U.el("div", "memory-chest__fan", { "aria-hidden": "false" });
     var modals = U.el("div", "memory-chest__modals", { "aria-hidden": "true" });
 
-    U.mount(stage, [env, pedestal, shadow, reflection, light, chest, glow, bloom, particles, fan, modals]);
+    U.mount(stage, [env, pedestal, shadow, reflection, light, chest, glow, bloom, flash, particles, fan, modals]);
 
     var intro = U.el("div", "memory-chest__intro", null, [
       U.el("p", "memory-chest__eyebrow", { text: "— Un cofre de recuerdos —" }),
@@ -126,6 +127,7 @@
       bloom: bloom,
       env: env,
       pedestal: pedestal,
+      flash: flash,
       sheens: [].slice.call(stage.querySelectorAll(".memory-chest__sheen")),
       particles: particles,
       fan: fan,

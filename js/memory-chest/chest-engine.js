@@ -74,6 +74,8 @@
         if (E._refs.bloom) FX.bloomSettle(E._refs.bloom, 900);
       });
     }
+    /* Cámara: dolly de entrada y destello al encender la luz interior */
+    if (E._refs.stage) FX.stageDolly(E._refs.stage, 1.03, c.glowIn * 1.1, "power2.out");
 
     /* 1. Broche → escena de audio completa (broche, metal, madera,
        aire, bisagras, cuero, terciopelo, brillo, pad ambiental) */
@@ -85,6 +87,7 @@
         /* Mitad de la apertura: luz cálida + partículas */
         E._refs.root.classList.add("is-open");
         FX.glowIn(E._refs.glow, fast ? 1 : c.glowIn);
+        if (E._refs.flash) FX.flash(E._refs.flash, fast ? 1 : c.glowIn * 0.9);
         var cx = c.fan.cx, cy = c.dims.lid + c.dims.base - 30;
         if (PARTS) {
           PARTS.spawnGoldenLight(cx, cy, 9);
@@ -123,6 +126,7 @@
           E._refs.root.classList.remove("is-open");
           FX.shadowClose(E._refs.shadow, fast ? 1 : c.glowIn);
           FX.lockOn(E._refs.clasp, fast ? 1 : c.lockSpeed);
+          if (E._refs.stage) FX.stageDolly(E._refs.stage, 1, c.glowIn * 1.1, "power2.inOut");
           E._state = "closed";
           E._locked = true;
           if (PARTS) PARTS.clearParticles();

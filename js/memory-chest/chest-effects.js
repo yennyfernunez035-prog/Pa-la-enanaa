@@ -149,6 +149,28 @@
     E.to(el, { opacity: 0, scale: 0.8 }, dur, "power2.in", onDone);
   };
 
+  /* Destello de cámara: sube y se funde al encender la luz interior */
+  E.flash = function (el, dur, onDone) {
+    if (!el) return;
+    E.killTargets(el);
+    if (E.fast()) {
+      E.set(el, { opacity: 0 });
+      if (onDone) onDone();
+      return;
+    }
+    var tl = GS.timeline({ onComplete: onDone });
+    tl.fromTo(el, { opacity: 0 }, { opacity: 0.55, duration: s(dur * 0.4), ease: "power2.in" }, 0)
+      .to(el, { opacity: 0, duration: s(dur * 0.6), ease: "power1.out" });
+    return tl;
+  };
+
+  /* Dolly de cámara: zoom suave del escenario (abre y cierra) */
+  E.stageDolly = function (stage, scale, dur, ease, onDone) {
+    if (!stage) return;
+    E.killTargets(stage);
+    E.to(stage, { scale: scale }, dur, ease || "power2.out", onDone);
+  };
+
   /* Sombra del cofre: se ensancha y suaviza al abrir */
   E.shadowOpen = function (shadow, dur) {
     E.to(shadow, { scaleX: 1.22, opacity: 0.42 }, dur, "power1.inOut");
