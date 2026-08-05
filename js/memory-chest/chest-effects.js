@@ -91,7 +91,38 @@
     E.to(clasp, { rotationX: 0, y: 0, z: 0 }, dur, "power3.out", onDone);
   };
 
-  /* Tapa: abre desde las bisagras traseras con cremallera suave */
+  /* El broche tiembla un instante antes de soltarse (expectativa) */
+  E.claspShudder = function (clasp, onDone) {
+    E.killTargets(clasp);
+    if (E.fast()) {
+      if (onDone) onDone();
+      return;
+    }
+    var tl = GS.timeline({ onComplete: onDone });
+    tl.to(clasp, { rotationX: -5, duration: 0.05, ease: "power1.inOut" }, 0)
+      .to(clasp, { rotationX: 4, duration: 0.06, ease: "power1.inOut" })
+      .to(clasp, { rotationX: -6, duration: 0.06, ease: "power1.inOut" })
+      .to(clasp, { rotationX: 3, duration: 0.06, ease: "power1.inOut" })
+      .to(clasp, { rotationX: 0, duration: 0.05, ease: "power1.out" });
+    return tl;
+  };
+
+  /* La tapa tensa intentando abrir contra la cerradura, luego se libera */
+  E.lidStrain = function (lid, onDone) {
+    E.killTargets(lid);
+    if (E.fast()) {
+      E.set(lid, { rotationX: 0 });
+      if (onDone) onDone();
+      return;
+    }
+    var tl = GS.timeline({ onComplete: onDone });
+    tl.to(lid, { rotationX: -3, duration: 0.22, ease: "power2.inOut" }, 0)
+      .to(lid, { rotationX: -1.5, duration: 0.1, ease: "power1.in" })
+      .to(lid, { rotationX: -4, duration: 0.13, ease: "power1.out" });
+    return tl;
+  };
+
+  /* Tapa: abre desde las bisagras traseras, pesada y con asentamiento */
   E.lidOpen = function (lid, angle, dur, onMid, onDone) {
     E.killTargets(lid);
     if (E.fast()) {
@@ -101,8 +132,10 @@
       return;
     }
     var tl = GS.timeline({ onComplete: onDone });
-    tl.to(lid, { rotationX: angle, duration: s(dur), ease: "power2.inOut" }, 0)
-      .call(function () { if (onMid) onMid(); }, [], s(dur * 0.42));
+    tl.to(lid, { rotationX: angle, duration: s(dur), ease: "power3.inOut" }, 0)
+      .call(function () { if (onMid) onMid(); }, [], s(dur * 0.45))
+      .to(lid, { rotationX: angle - 1.6, duration: 0.2, ease: "sine.inOut" })
+      .to(lid, { rotationX: angle, duration: 0.26, ease: "sine.inOut" });
     return tl;
   };
 

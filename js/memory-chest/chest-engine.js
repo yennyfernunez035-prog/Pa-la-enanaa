@@ -77,30 +77,41 @@
     /* Cámara: dolly de entrada y destello al encender la luz interior */
     if (E._refs.stage) FX.stageDolly(E._refs.stage, 1.03, c.glowIn * 1.1, "power2.out");
 
-    /* 1. Broche → escena de audio completa (broche, metal, madera,
-       aire, bisagras, cuero, terciopelo, brillo, pad ambiental) */
-    if (AUD && AUD.playOpen) AUD.playOpen();
-    FX.lockOff(E._refs.clasp, c.lockSpeed, function () {
-
-      /* 2. Bisagras y tapa */
-      FX.lidOpen(E._refs.lid, c.lidAngle, fast ? 1 : c.hingeSpeed, function () {
-        /* Mitad de la apertura: luz cálida + partículas */
-        E._refs.root.classList.add("is-open");
-        FX.glowIn(E._refs.glow, fast ? 1 : c.glowIn);
-        if (E._refs.flash) FX.flash(E._refs.flash, fast ? 1 : c.glowIn * 0.9);
-        var cx = c.fan.cx, cy = c.dims.lid + c.dims.base - 30;
-        if (PARTS) {
-          PARTS.spawnGoldenLight(cx, cy, 9);
-          PARTS.spawnDust(cx, cy, 12);
-          PARTS.spawnSparkles(cx, cy, 8);
-          FX.delayed(function () { PARTS.spawnPetals(cx, cy, 8); }, 500);
-        }
-      }, function () {
-        /* 3. Abanico de recuerdos */
-        E._state = "open";
-        if (CARDS) CARDS.spawn();
+    /* 1. Pausa de expectativa antes de tocar el broche */
+    FX.delayed(function () {
+      if (E._state !== "opening") return;
+      /* 2. El broche tiembla y suena el chasquido metálico */
+      if (AUD && AUD.playOpen) AUD.playOpen();
+      FX.claspShudder(E._refs.clasp, function () {
+        if (E._state !== "opening") return;
+        FX.lockOff(E._refs.clasp, c.lockSpeed, function () {
+          if (E._state !== "opening") return;
+          /* 3. La tapa tensa contra la cerradura y se libera */
+          FX.lidStrain(E._refs.lid, function () {
+            if (E._state !== "opening") return;
+            var cx = c.fan.cx, cy = c.dims.lid + c.dims.base - 30;
+            if (PARTS) { PARTS.spawnDust(cx, cy, 10); PARTS.spawnSparkles(cx, cy, 6); }
+            /* 4. Bisagras trabajan: la tapa abre lenta y pesada */
+            FX.lidOpen(E._refs.lid, c.lidAngle, fast ? 1 : c.hingeSpeed * 1.12, function () {
+              /* Mitad de la apertura: luz cálida + partículas */
+              E._refs.root.classList.add("is-open");
+              FX.glowIn(E._refs.glow, fast ? 1 : c.glowIn);
+              if (E._refs.flash) FX.flash(E._refs.flash, fast ? 1 : c.glowIn * 0.9);
+              if (PARTS) {
+                PARTS.spawnGoldenLight(cx, cy, 9);
+                PARTS.spawnDust(cx, cy, 12);
+                PARTS.spawnSparkles(cx, cy, 8);
+                FX.delayed(function () { PARTS.spawnPetals(cx, cy, 8); }, 500);
+              }
+            }, function () {
+              /* 5. Se revelan los recuerdos */
+              E._state = "open";
+              if (CARDS) CARDS.spawn();
+            });
+          });
+        });
       });
-    });
+    }, fast ? 0 : 240);
   };
 
   /* Secuencia completa de cierre */
