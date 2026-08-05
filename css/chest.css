@@ -44,6 +44,15 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Entrada por scroll: el cofre sube y se revela la primera vez que
+   entra en la vista (la clase is-in-view la añade chest-ui.js) */
+#memory-chest-root {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.9s ease 0.1s, transform 1s cubic-bezier(0.2, 0.6, 0.2, 1) 0.1s;
+}
+#memory-chest-root.is-in-view { opacity: 1; transform: none; }
+
 .memory-chest__eyebrow {
   margin: 0;
   font-family: var(--mc-font-caps);
@@ -68,7 +77,10 @@
   font-size: 1rem;
   color: #8a6a3a;
   opacity: 0.85;
+  transition: opacity 0.6s ease;
 }
+/* Al abrir el cofre, la pista deja de tener sentido y se apaga */
+#memory-chest-root.is-open .memory-chest__hint { opacity: 0; }
 
 /* ── Escenario ─────────────────────────────────────────────────── */
 .memory-chest__stage {
@@ -1300,6 +1312,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  #memory-chest-root { transform: none; transition: opacity 0.3s ease; }
   .memory-chest__chest { animation: none; }
   #memory-chest-root.is-pressing .memory-chest__chest { animation: none; }
   #memory-chest-root.is-hover .memory-chest__glint::before { animation: none; }

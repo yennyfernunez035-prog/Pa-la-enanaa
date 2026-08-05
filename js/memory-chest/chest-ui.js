@@ -16,6 +16,7 @@
     _engine: null,
     _hoverGate: 0,
     _sheenPending: false,
+    _io: null,
     _listeners: []
   };
 
@@ -101,6 +102,32 @@
     UI.registerResize();
     UI.updateCursor();
     UI.updateFocus();
+    UI._reveal();
+  };
+
+  /* Entrada por scroll: revela el cofre (fade + subida) la primera vez
+     que entra en la vista. Con fallback temporal por si el observador
+     no dispara. */
+  UI._reveal = function () {
+    var root = UI._refs && UI._refs.root;
+    if (!root || root.classList.contains("is-in-view")) return;
+    var show = function () { root.classList.add("is-in-view"); };
+    if (typeof global.IntersectionObserver === "function") {
+      UI._io = new global.IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            show();
+            if (UI._io) UI._io.disconnect();
+          }
+        });
+      }, { threshold: 0.2 });
+      UI._io.observe(root);
+    } else {
+      show();
+    }
+    global.setTimeout(function () {
+      if (!root.classList.contains("is-in-view")) show();
+    }, 3200);
   };
 
   UI.focusChest = function () {
@@ -131,6 +158,8 @@
   };
 
   UI.disconnect = function () {
+    if (UI._io) UI._io.disconnect();
+    UI._io = null;
     UI._listeners.forEach(function (l) {
       l.el.removeEventListener(l.type, l.fn);
     });
