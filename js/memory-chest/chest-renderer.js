@@ -84,6 +84,10 @@
     var base = buildBase();
     U.mount(chest, [lid, base]);
 
+    var env = U.el("div", "memory-chest__env", { "aria-hidden": "true" });
+    var pedestal = U.el("div", "memory-chest__pedestal", { "aria-hidden": "true" });
+    U.mount(pedestal, [U.el("div", "memory-chest__pedestal-light", { "aria-hidden": "true" })]);
+
     var shadow = U.el("div", "memory-chest__shadow", { "aria-hidden": "true" });
     var reflection = U.el("div", "memory-chest__reflection", { "aria-hidden": "true" });
     var light = U.el("div", "memory-chest__light", { "aria-hidden": "true" });
@@ -93,7 +97,7 @@
     var fan = U.el("div", "memory-chest__fan", { "aria-hidden": "false" });
     var modals = U.el("div", "memory-chest__modals", { "aria-hidden": "true" });
 
-    U.mount(stage, [shadow, reflection, light, chest, glow, bloom, particles, fan, modals]);
+    U.mount(stage, [env, pedestal, shadow, reflection, light, chest, glow, bloom, particles, fan, modals]);
 
     var intro = U.el("div", "memory-chest__intro", null, [
       U.el("p", "memory-chest__eyebrow", { text: "— Un cofre de recuerdos —" }),
@@ -120,6 +124,8 @@
       shadow: shadow,
       light: light,
       bloom: bloom,
+      env: env,
+      pedestal: pedestal,
       sheens: [].slice.call(stage.querySelectorAll(".memory-chest__sheen")),
       particles: particles,
       fan: fan,
