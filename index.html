@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Para Ashley Nicolle</title>
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/chest.css">
   <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -492,79 +491,6 @@
 
 </section>
 
-    <section class="cof-scene" aria-label="El cofre de recuerdos">
-      <div class="cof-scene__veil" aria-hidden="true"></div>
-      <div class="cof-scene__copy">
-        <span class="cof-kicker">Un lugar para lo que importa</span>
-        <h2>El cofre<br><em>de nosotros.</em></h2>
-        <p>Una pequeña habitación para guardar los instantes que merecen quedarse.</p>
-        <span class="cof-mark" aria-hidden="true">A&nbsp; · &nbsp;N</span>
-      </div>
-
-      <div class="cof-room" data-cof-room>
-        <div class="cof-window" aria-hidden="true">
-          <span class="cof-window__moon"></span>
-          <span class="cof-window__glow"></span>
-          <i></i><i></i><i></i>
-        </div>
-        <div class="cof-sconce cof-sconce--left" aria-hidden="true"><span></span></div>
-        <div class="cof-sconce cof-sconce--right" aria-hidden="true"><span></span></div>
-        <div class="cof-bokeh cof-bokeh--one" aria-hidden="true"></div>
-        <div class="cof-bokeh cof-bokeh--two" aria-hidden="true"></div>
-        <div class="cof-bokeh cof-bokeh--three" aria-hidden="true"></div>
-
-        <div class="cof-petal cof-petal--one" aria-hidden="true"></div>
-        <div class="cof-petal cof-petal--two" aria-hidden="true"></div>
-        <div class="cof-petal cof-petal--three" aria-hidden="true"></div>
-        <div class="cof-stem" aria-hidden="true"><span></span><b></b><i></i></div>
-
-        <div class="cof-chest" data-cof-chest data-state="CLOSED">
-          <div class="cof-chest__shadow" aria-hidden="true"></div>
-          <div class="cof-chest__feet" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <div class="cof-chest__body">
-            <div class="cof-chest__front-grain" aria-hidden="true"></div>
-            <div class="cof-chest__inset" aria-hidden="true"></div>
-            <div class="cof-chest__ribbon cof-chest__ribbon--vertical" aria-hidden="true"></div>
-            <div class="cof-chest__ribbon cof-chest__ribbon--horizontal" aria-hidden="true"></div>
-            <button class="cof-chest__lock" type="button" data-cof-key aria-label="Introducir la llave y abrir el cofre" aria-controls="cof-memories"><span></span></button>
-          </div>
-          <div class="cof-chest__lid">
-            <div class="cof-lid__top" aria-hidden="true"></div>
-            <div class="cof-lid__inside" aria-hidden="true"></div>
-            <div class="cof-lid__edge" aria-hidden="true"></div>
-            <div class="cof-lid__ribbon" aria-hidden="true"></div>
-            <div class="cof-bow" aria-hidden="true"><span></span><i></i><b></b></div>
-          </div>
-          <div class="cof-hinge cof-hinge--left" aria-hidden="true"></div>
-          <div class="cof-hinge cof-hinge--right" aria-hidden="true"></div>
-          <div class="cof-chest__glow" aria-hidden="true"></div>
-        </div>
-
-        <div class="cof-cards" id="cof-memories" aria-label="Recuerdos del cofre">
-          <button class="cof-card cof-card--1" type="button" data-card="1" aria-label="Abrir recuerdo uno"><span class="cof-card__photo"><img src="assets/photos/card-01/recuerdo.jpeg" alt="Recuerdo uno" loading="lazy"></span><span class="cof-card__label">Un instante</span></button>
-          <button class="cof-card cof-card--2" type="button" data-card="2" aria-label="Abrir recuerdo dos"><span class="cof-card__photo"><img src="assets/photos/card-02/recuerdo.jpeg" alt="Recuerdo dos" loading="lazy"></span><span class="cof-card__label">Tu sonrisa</span></button>
-          <button class="cof-card cof-card--3" type="button" data-card="3" aria-label="Abrir recuerdo tres"><span class="cof-card__photo"><img src="assets/photos/card-03/recuerdo.jpg" alt="Recuerdo tres" loading="lazy"></span><span class="cof-card__label">Nosotros</span></button>
-          <button class="cof-card cof-card--4" type="button" data-card="4" aria-label="Abrir recuerdo cuatro"><span class="cof-card__photo"><img src="assets/photos/card-04/recuerdo.jpg" alt="Recuerdo cuatro" loading="lazy"></span><span class="cof-card__label">Para guardar</span></button>
-        </div>
-
-        <div class="cof-card-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cof-card-title">
-          <div class="cof-card-modal__paper">
-            <button class="cof-card-modal__close" type="button" data-card-close aria-label="Cerrar contenido del recuerdo">×</button>
-            <span class="cof-card-modal__eyebrow">Recuerdo guardado</span>
-            <h3 id="cof-card-title">Un instante para volver</h3>
-            <p data-card-message>Hay momentos sencillos que terminan significándolo todo.</p>
-            <span class="cof-card-modal__date" data-card-date>Para Ashley · siempre</span>
-          </div>
-        </div>
-
-        <button class="cof-close" type="button" data-cof-close aria-label="Cerrar el cofre y volver al estado cerrado">Cerrar cofre</button>
-
-        <div class="cof-plinth" aria-hidden="true"></div>
-        <div class="cof-caption"><span>EDICIÓN PRIVADA</span><strong>Recuerdos que viven aquí</strong></div>
-      </div>
-      <div class="cof-scroll-cue" aria-hidden="true"><span></span> descubrir</div>
-    </section>
-
     <footer>
       Hecho para Ashley Nicolle, con mucho cariño. <i class="fa-solid fa-heart" aria-hidden="true"></i>
     </footer>
@@ -585,7 +511,6 @@
   <script src="js/player/player-effects.js"></script>
   <script src="js/player/player-ui.js"></script>
   <script src="js/player/player.js?v=phase2"></script>
-  <script src="js/chest.js?v=phase2"></script>
   <script src="js/script.js"></script>
 </body>
 </html>
