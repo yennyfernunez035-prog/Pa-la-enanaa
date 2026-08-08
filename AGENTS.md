@@ -1,79 +1,40 @@
-# AGENTS.md — Libro interactivo premium · Reglas de ingeniería permanentes
+# AGENTS.md — La página de Ashley · Reglas de ingeniería permanentes
 
 > Reglas obligatorias para TODO cambio futuro en este proyecto. Léelas antes de tocar cualquier archivo.
-> Estilo inspirado en las Karpathy Guidelines, adaptado a este libro 3D.
+> Estilo inspirado en las Karpathy Guidelines, adaptado a esta página-libro de regalo.
 
 ## Qué es este proyecto
 
-Libro 3D interactivo de regalo (HTML + CSS + JS + GSAP). Se valida sirviendo la carpeta en `http://127.0.0.1:8123`.
+Un regalo digital para Ashley: un **libro interactivo** (`index.html`) con portada, hojas que se
+voltean, llave, candado, navegación, flores, editor de fotos y un **reproductor de música premium**
+con sus canciones. Diseño premium y romántico. Se valida sirviendo la carpeta en `http://127.0.0.1:8123`.
 Debe sentirse como un regalo de lujo: **elegancia, fluidez, suavidad, realismo, detalle, calidad**.
+
+> **Nota (2026-08-07):** el cofre/caja 3D (three.js) fue eliminado por petición del autor.
+> Todo su código y backups viven ahora en `C:\Users\Luí\Desktop\Respaldo` (carpetas
+> `activos-20260807`, `backups`, `pre-remocion-20260807`). No reintroducir cofre ni three.js.
 
 ### Archivos y responsabilidades
 
 | Archivo | Rol | Riesgo |
 |---|---|---|
-| `js/script.js` | **Motor**: apertura, cierre, hojas (flip), GSAP, llave/candado, navegación, música | 🔒 Zona prohibida |
-| `index.html` | Estructura del libro (10 páginas, capas 3D) | ⚠️ Estable |
-| `css/styles.css` | Capa visual premium (variables, páginas, flores, scroll) | 🟡 Editar con cuidado |
-| `js/flowers.js` | Flores mágicas, nota, partículas, scroll de páginas | 🟢 Capa adicional |
-| `js/book-sounds.js` | Sonidos de pasar página (script aparte) | 🟢 Capa adicional |
+| `index.html` | Página del libro (portada, hojas, llave, candado, navegación, música, player) | ⚠️ Estable |
+| `css/styles.css` | Estilos del libro y del reproductor | 🟡 Editar con cuidado |
+| `js/script.js` | **Motor del libro**: apertura, cierre, hojas, llave, candado, navegación, música | 🔒 Zona prohibida |
+| `js/book-sounds.js` | Música de fondo del libro | 🟡 Editar con cuidado |
+| `js/flowers.js` | Efecto de flores | 🟢 Capa adicional |
+| `js/photo-editor.js` | Editor de fotos de las páginas | 🟢 Capa adicional |
+| `js/player/player-data.js` | Datos de canciones (con campo `audio`) | 🟡 Editar con cuidado |
+| `js/player/player-playlist.js` | Cola/orden de reproducción | 🟡 Editar con cuidado |
+| `js/player/player-audio.js` | Carga/reproducción de audio | 🟡 Editar con cuidado |
+| `js/player/player-effects.js` | Efectos visuales del reproductor | 🟢 Capa adicional |
+| `js/player/player-ui.js` | Interfaz del reproductor premium | 🟡 Editar con cuidado |
+| `js/player/player.js` | Orquestación del reproductor | 🟡 Editar con cuidado |
 
 ## 🔒 Zona prohibida — nunca modificar
 
-- `js/script.js` (lógica de navegación/GSAP: apertura, cierre, sistema de hojas, llave, candado, música).
-- Clases del motor: `.book__cover`, `.book__cover-back`, `.book__back`, la llave `#bookKey` y el candado.
-- La estructura de capas del libro en `index.html`.
-- Los sonidos de página viven en `js/book-sounds.js` (script aparte). NUNCA inyectarlos en el motor.
-
-## 🏗️ PROJECT ARCHITECTURE (DO NOT BREAK)
-
-Sistemas principales del proyecto. Documentados para que cualquier cambio sepa exactamente qué toca y qué no.
-
-```
-BOOK ENGINE          (js/script.js — ZONA PROHIBIDA)
-│
-├── Apertura
-├── Cierre
-├── Navegación
-├── Sistema de hojas
-├── Render 3D
-├── Sombras
-├── Profundidad
-├── GSAP
-└── Eventos
-
-FLOWER SYSTEM        (js/flowers.js — capa adicional)
-│
-├── Partículas
-├── Mensajes
-├── Audio
-├── Pool
-├── Scroll
-└── Animaciones
-
-PLAYER SYSTEM        (página 10 — capa visual premium)
-│
-├── Playlist
-├── Audio
-├── Controles
-├── Barra
-└── Estado
-
-LOCK SYSTEM          (js/script.js — ZONA PROHIBIDA)
-│
-├── Llave
-├── Candado
-├── Sonido
-├── Apertura
-└── Eventos
-```
-
-### NEVER REWRITE THESE SYSTEMS
-
-- Only extend them.
-- Never replace them.
-- Never redesign them.
-- Always integrate with the existing implementation.
+- El motor del libro (`js/script.js`) y su estructura en `index.html`: apertura, cierre, hojas, llave, candado, navegación, música.
+- La estructura del reproductor premium en `js/player/`.
 
 ## Reglas de ingeniería (obligatorias)
 
@@ -81,7 +42,7 @@ LOCK SYSTEM          (js/script.js — ZONA PROHIBIDA)
 2. Nunca reescribir un sistema completo cuando un cambio pequeño sea suficiente.
 3. Antes de modificar cualquier archivo: explicar **qué** va a cambiar, **por qué** y **qué riesgo** existe.
 4. Siempre hacer cambios mínimos.
-5. Nunca romper: motor del libro · apertura · cierre · sistema de hojas · GSAP · llave · candado · navegación · música · flores · scroll · efectos premium.
+5. Nunca romper: apertura · hojas · llave/candado · navegación · música · reproductor · flores · efectos premium.
 6. Mantener siempre el diseño premium.
 7. Nunca reducir calidad visual para simplificar código.
 8. Nunca mover archivos innecesariamente.
@@ -90,8 +51,8 @@ LOCK SYSTEM          (js/script.js — ZONA PROHIBIDA)
 11. Antes de editar una función existente: entender cómo funciona, identificar todas sus dependencias y modificar solo lo necesario.
 12. Toda característica nueva debe integrarse al sistema actual. **No crear motores paralelos.**
 13. Si una tarea afecta a más de un subsistema: **DETENERSE, explicar el impacto y esperar confirmación antes de editar.**
-    - Flores → solo flores. Música → solo música. Scroll → solo scroll.
-    - Si un cambio toca a la vez flores + GSAP + páginas + motor del libro: explicar primero cómo impacta a cada sistema y esperar confirmación.
+    - Libro → solo libro. Reproductor → solo reproductor. CSS → solo CSS.
+    - Si un cambio toca a la vez `script.js` + `index.html` + `styles.css`: explicar primero cómo impacta a cada sistema y esperar confirmación.
 
 ## Animaciones
 
@@ -99,15 +60,14 @@ LOCK SYSTEM          (js/script.js — ZONA PROHIBIDA)
 - Evitar layout thrashing: leer medidas primero, escribir después; no alternar lecturas/escrituras en un bucle.
 - Mantener 60 FPS; si una animación se cae, simplificarla en vez de complicarla.
 - Usar GSAP cuando corresponda (timelines, easing, stagger). No reinventar lo que GSAP ya ofrece.
-- Reutilizar partículas con un pool (patrón `_getParticle`/`_releaseParticle` de `flowers.js`).
-- No generar memory leaks: limpiar timers (`setTimeout`/`setInterval`), listeners y tweens (`gsap.killTweensOf`) al cerrar.
+- No generar memory leaks: limpiar timers (`setTimeout`/`setInterval`) y listeners al cerrar.
 
 ## CSS
 
 - No crear CSS duplicado ni repetir estilos.
-- Usar variables (`--pg-*`, `--flower-*`, etc.) para valores compartidos.
+- Usar variables CSS para valores compartidos.
 - Mantener consistencia visual con el acabado premium actual.
-- Los estilos del libro se cambian SOLO en `css/styles.css`.
+- Todos los estilos viven en `css/styles.css`.
 
 ## JavaScript
 
@@ -119,6 +79,7 @@ LOCK SYSTEM          (js/script.js — ZONA PROHIBIDA)
 
 - Antes de un cambio grande: crear automáticamente una copia del archivo en `backups/` con extensión `.bak`
   (ej. `backups/styles-20260202.css.bak`).
+- Los backups del cofre retirado y snapshots pre-remoción viven en `C:\Users\Luí\Desktop\Respaldo`.
 - Los backups NO se suben al repo (`.gitignore` ya cubre `*.bak` y `backup*/`).
 
 ## Verificación (obligatoria después de cada cambio)
@@ -127,30 +88,18 @@ Con MCP `chrome-devtools`, sobre el servidor local:
 
 1. `gsap.ticker.lagSmoothing(0)` y esperar a que terminen las animaciones.
 2. Comprobar en orden:
-   - ✓ el libro abre (llave → candado)
-   - ✓ las hojas giran (adelante y atrás, 1→10)
-   - ✓ el libro cierra
-   - ✓ GSAP sin errores
-   - ✓ consola limpia (sin errores JS/CSS; el 404 del favicon es aceptable)
-   - ✓ scroll de páginas (el contenido se desplaza, la hoja no)
-   - ✓ flores funcionan (hover y click; la nota aparece y cae)
-   - ✓ música funciona
+   - ✓ el libro abre (portada → hojas) y navega correctamente
+   - ✓ llave/candado y sonidos funcionan
+   - ✓ reproductor premium: play/pausa/resume, next/prev, repeat, shuffle, seek, volumen
+   - ✓ flores y efectos activos
+   - ✓ FPS estables (~60)
+   - ✓ consola limpia (sin errores JS; el 404 del favicon es aceptable)
 3. Si algo se ve mal: **captura de pantalla antes de arreglar a ciegas**.
 
 ## Regla de oro (experiencia)
 
 Cada mejora debe priorizar: elegancia, fluidez, suavidad, realismo, detalle y calidad.
-Si un cambio no hace el libro más lujoso, replantearlo.
-
-## 🗺️ PROJECT PHASES
-
-- **Phase 1** — Book Engine
-- **Phase 2** — Premium Pages
-- **Phase 3** — Flowers
-- **Phase 4** — Music
-- **Phase 5** — Photos
-- **Phase 6** — Optimization
-- **Phase 7** — Final Polish
+Si un cambio no hace la página más lujosa, replantearlo.
 
 ## Convenciones
 

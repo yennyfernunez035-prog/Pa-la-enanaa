@@ -24,8 +24,7 @@
     _noise: null,
     _volume: 1,
     _muted: false,
-    _gates: {},
-    _turnIdx: 0
+    _gates: {}
   };
 
   function ctx() {
@@ -131,21 +130,30 @@
     };
   }
 
-  /* ── Sonido de pasar hoja: papel real (fricción + aire + golpe suave),
-        con dos variantes que se alternan aleatoriamente ── */
+  /* ── Sonido de pasar hoja: mezcla multicapa de papel grueso (crujido del
+        lomo + fricción + aire + golpe de aterrizaje), con variación sutil
+        en cada hoja para que ninguna suene exactamente igual ── */
   function turn() {
     if (gate("turn", 90)) return;
     unlock();
-    var v = M._turnIdx++;
-    if (v % 2 === 0) {
-      noise({ type: "bandpass", freq: 1500, freqEnd: 2600, q: 2.2, dur: 0.16, vol: 0.5, attack: 0.01 });
-      noise({ type: "highpass", freq: 900, freqEnd: 3200, dur: 0.3, vol: 0.15, delay: 0.05 });
-      tone({ freq: 165, freqEnd: 120, dur: 0.12, type: "sine", vol: 0.1, delay: 0.13 });
-    } else {
-      noise({ type: "bandpass", freq: 1000, freqEnd: 2000, q: 2.0, dur: 0.2, vol: 0.45, attack: 0.015 });
-      noise({ type: "highpass", freq: 1200, freqEnd: 3800, dur: 0.28, vol: 0.13, delay: 0.04 });
-      tone({ freq: 190, freqEnd: 130, dur: 0.13, type: "triangle", vol: 0.09, delay: 0.15 });
-    }
+
+    /* Cada hoja suena distinta: jitter de ±10 % en tono/duración y una
+       acentuación aleatoria del golpe de aterrizaje. */
+    var j = 0.9 + Math.random() * 0.2;
+    var louderLand = Math.random() < 0.35;
+
+    /* Crujido del lomo: el papel se despega de la costura */
+    noise({ type: "lowpass", freq: 190 * j, freqEnd: 95, q: 0.8, dur: 0.14, vol: 0.11, delay: 0.02, attack: 0.008 });
+    /* Fricción principal: la hoja se arrastra sobre la pila al despegar */
+    noise({ type: "bandpass", freq: 620 * j, freqEnd: 1850 * j, q: 2.4, dur: 0.3, vol: 0.32, delay: 0.04, attack: 0.012 });
+    /* Segunda pasada: el aire y el papel al descender hacia el otro lado */
+    noise({ type: "bandpass", freq: 2300 * j, freqEnd: 980 * j, q: 1.8, dur: 0.34, vol: 0.2, delay: 0.2, attack: 0.03 });
+    /* Aire: soplido suave que acompaña todo el giro */
+    noise({ type: "highpass", freq: 3100, dur: 0.42, vol: 0.075, delay: 0.05, attack: 0.02 });
+    /* Aterrizaje: la hoja se asienta sobre la pila (golpe + asentamiento) */
+    noise({ type: "bandpass", freq: 420 * j, q: 1.4, dur: 0.075, vol: louderLand ? 0.2 : 0.14, delay: 0.68, attack: 0.004 });
+    tone({ freq: 108 * j, freqEnd: 70, dur: 0.11, type: "sine", vol: louderLand ? 0.08 : 0.05, delay: 0.66 });
+    noise({ type: "highpass", freq: 1600, dur: 0.09, vol: 0.05, delay: 0.76, attack: 0.006 });
   }
 
   /* ── Apertura de flor: campanilla cristalina, tono según la flor ── */

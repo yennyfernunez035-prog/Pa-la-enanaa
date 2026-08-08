@@ -24,3 +24,7 @@ backup*/
 # Capturas de trabajo (no versionar pruebas)
 captures/
 shots/
+
+# Material de referencia (no versionar)
+_ref_img/
+_ref_video.mp4

@@ -326,14 +326,35 @@ function flipLeaf(sheetEl, forward, onDone) {
     pageEl.classList.add("is-flying");
 
     const tl = gsap.timeline();
-    tl.to(pageEl, { z: FLY_Z, duration: 0.16, ease: "power1.out" }, 0)
+
+    /* Física de hoja de papel: resistencia al despegar (ease con arranque
+       lento), impulso en el giro, flexión de la hoja en el punto medio,
+       arrastre de la esquina, caída con gravedad y un micro rebote al
+       asentar en la pila. La duración varía ligeramente por hoja. */
+    const jitter = 0.92 + ((n * 37) % 9) * 0.02;
+    const rotDur = 0.72 * jitter;
+    const rotStart = 0.05;
+    const bend = forward ? 1.5 : -1.5;
+    const rest = forward ? landedZ : restZ;
+
+    tl.to(pageEl, { z: FLY_Z, duration: 0.18, ease: "power2.out" }, 0)
         .to(sheetEl, {
             rotationY: forward ? -180 : 0,
-            duration: 0.8,
-            ease: "power2.inOut",
+            duration: rotDur,
+            ease: "power3.inOut",
             transformOrigin: "left center"
-        }, 0.04)
-        .to(pageEl, { z: forward ? landedZ : restZ, duration: 0.22, ease: "power1.inOut" }, ">-0.12")
+        }, rotStart)
+        /* Flexión del papel: la hoja se comba a mitad del giro y vuelve a plana */
+        .to(sheetEl, { scaleY: 1.02, duration: rotDur * 0.3, ease: "sine.inOut" }, rotStart + rotDur * 0.25)
+        .to(sheetEl, { scaleY: 1, duration: rotDur * 0.3, ease: "sine.inOut" }, rotStart + rotDur * 0.55)
+        /* La esquina exterior se arrastra un instante (curva de la hoja) */
+        .to(sheetEl, { rotationZ: bend, duration: rotDur * 0.28, ease: "sine.out" }, rotStart + rotDur * 0.18)
+        .to(sheetEl, { rotationZ: 0, duration: rotDur * 0.28, ease: "sine.inOut" }, rotStart + rotDur * 0.46)
+        /* La hoja cae al asentar en la pila (gravedad) mientras termina el giro */
+        .to(pageEl, { z: rest, duration: 0.3, ease: "power2.in" }, rotStart + rotDur - 0.1)
+        /* Micro rebote al asentar: sube 2px y se acomoda con un pequeño vaivén */
+        .to(pageEl, { z: "+=" + 2, duration: 0.09, ease: "power2.out" }, rotStart + rotDur + 0.04)
+        .to(pageEl, { z: rest, duration: 0.16, ease: "back.out(1.6)" }, rotStart + rotDur + 0.13)
         .call(() => {
             pageEl.classList.remove("is-flying");
             if (onDone) onDone();

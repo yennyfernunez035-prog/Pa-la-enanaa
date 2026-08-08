@@ -8,7 +8,17 @@
 (function () {
   "use strict";
 
+  /* Playlist inicial intencionalmente vacía. Agrega aquí objetos con
+     id, title, artist, cover y audio cuando Ashley entregue sus canciones. */
   var SONGS = [
+    /* {
+      id: "mi-cancion",
+      title: "Título",
+      artist: "Artista",
+      cover: "img/covers/cover-1.jpg",
+      audio: "audio/mi-cancion.mp3"
+    } */
+  /*
     {
       id: "cosaguapa",
       title: "Cosa Guapa",
@@ -37,9 +47,11 @@
       cover: "img/covers/cover-4.jpg",
       audio: "audio/committed.mp3"
     }
+  */
   ];
 
   function normalize(i) {
+    if (!SONGS.length) return 0;
     return ((i % SONGS.length) + SONGS.length) % SONGS.length;
   }
 

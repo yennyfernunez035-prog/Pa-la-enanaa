@@ -3821,3 +3821,133 @@
     border-radius:50%;
 }
 
+/* ════════════════════════════════════════════════════════════
+   PULIDO AAA · MICROANIMACIONES, SOMBRAS DE VUELO Y LUZ
+   Capa añadida sin tocar el motor: se activa con las clases
+   `is-flying` / `is-open` que ya gestiona script.js.
+   ════════════════════════════════════════════════════════════ */
+
+/* ── Micro · la navegación respira suavemente cuando está activa ── */
+@keyframes navPulse{
+    0%, 100%{ transform:scale(1); }
+    50%{ transform:scale(1.06); }
+}
+.book__nav-btn:not(:disabled),
+.book__nav-close:not(:disabled){
+    animation:navPulse 3.2s ease-in-out infinite;
+}
+.book__nav-btn:active,
+.book__nav-close:active{
+    animation:none;
+}
+
+/* ── Micro · la hoja se despierta al pasar el cursor (brillo sutil) ── */
+.book__page:not(.is-open):hover .page-front{
+    filter:brightness(1.04) saturate(1.02);
+}
+.book__page.is-open:hover .page-back{
+    filter:brightness(1.03);
+}
+
+/* ── Sombra de vuelo 1 · la hoja levantada oscurece su pie junto al lomo ── */
+@keyframes pageSelfShadow{
+    0%{ opacity:0; }
+    25%{ opacity:.55; }
+    75%{ opacity:.22; }
+    100%{ opacity:0; }
+}
+.book__page.is-flying .page-shadow{
+    opacity:0;
+    animation:pageSelfShadow .95s ease-in-out forwards;
+}
+
+/* ── Sombra de vuelo 2 · sombra móvil sobre la hoja que la recibe ── */
+@keyframes pageFlyShadow{
+    0%{ background:linear-gradient(90deg, rgba(120,90,60,.32), rgba(120,90,60,0) 30%); opacity:0; }
+    35%{ background:linear-gradient(90deg, rgba(120,90,60,.22), rgba(120,90,60,0) 46%); opacity:1; }
+    100%{ background:linear-gradient(90deg, rgba(120,90,60,.10), rgba(120,90,60,0) 60%); opacity:0; }
+}
+.book__page.is-flying + .book__page .page-front::after{
+    animation:pageFlyShadow .95s ease-in-out forwards;
+}
+
+/* ── Luz · barrido de luz rasante sobre la hoja mientras vuela ── */
+@keyframes pageLightSweep{
+    0%{ background:linear-gradient(90deg, rgba(255,255,255,.28), rgba(255,255,255,0) 12%); opacity:0; }
+    30%{ opacity:1; }
+    100%{ background:linear-gradient(90deg, rgba(255,255,255,0) 6%, rgba(255,255,255,.40) 52%, rgba(255,255,255,0) 96%); opacity:0; }
+}
+.book__page.is-flying .page-front::after,
+.book__page.is-flying .page-back::after{
+    animation:pageLightSweep .95s ease-in-out forwards;
+}
+
+/* ════════════════════════════════════════════════════════════
+   PULIDO AAA · CONTRAPORTADA PREMIUM
+   Relieve, brillo de borde y entrada escalonada al llegar al final.
+   ════════════════════════════════════════════════════════════ */
+
+/* Brillo metálico del borde y sombra interior profunda */
+.book__back::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:14px;
+    background:
+        linear-gradient(160deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 24%),
+        linear-gradient(180deg, rgba(255,240,210,.08), rgba(0,0,0,0) 32%);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.32),
+        inset 0 -3px 12px rgba(30,5,25,.35);
+    pointer-events:none;
+}
+/* Halo superior: luz que envuelve la contraportada */
+.book__back::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:14px;
+    background:radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.09), rgba(255,255,255,0) 46%);
+    pointer-events:none;
+}
+
+/* Fleurón con relieve (grabado + relieve suave) */
+.book__back-fleuron{
+    text-shadow:
+        0 1px 0 rgba(255,244,224,.5),
+        0 -1px 2px rgba(55,8,38,.65);
+}
+
+/* Entrada escalonada del contenido al mostrar la contraportada */
+.book:has(.book__pages.is-away) .book__back .book__back-heading,
+.book:has(.book__pages.is-away) .book__back .book__back-caption,
+.book:has(.book__pages.is-away) .book__back .book__back-photo,
+.book:has(.book__pages.is-away) .book__back .book__back-sign{
+    animation:backReveal .7s cubic-bezier(.22,1,.36,1) both;
+}
+.book:has(.book__pages.is-away) .book__back .book__back-caption{
+    animation-delay:.08s;
+}
+.book:has(.book__pages.is-away) .book__back .book__back-photo{
+    animation-delay:.16s;
+}
+.book:has(.book__pages.is-away) .book__back .book__back-sign{
+    animation-delay:.24s;
+}
+@keyframes backReveal{
+    from{ opacity:0; transform:translateY(10px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+/* ════════════════════════════════════════════════════════════
+   PULIDO AAA · RENDIMIENTO 60 FPS
+   La hoja en vuelo sube al compositor (capa propia) y se libera al
+   asentar; las páginas ocultas aíslan su layout para no repintar.
+   ════════════════════════════════════════════════════════════ */
+.book__page.is-hidden{
+    contain:layout style paint;
+}
+.book__page.is-flying,
+.book__page.is-flying .book__sheet{
+    will-change:transform;
+}

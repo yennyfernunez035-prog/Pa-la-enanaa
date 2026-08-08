@@ -19,9 +19,22 @@
   var Audio = window.PlayerAudio;
   var UI = window.PlayerUI;
   var FX = window.PlayerFX;
-  if (!P || !P.length || !Data || !Audio || !UI || !FX) return;
+  if (!P || !Data || !Audio || !UI || !FX) return;
 
   var els = UI.init(host, Data);
+  if (!P.length) {
+    host.classList.add("is-empty");
+    if (els.title) els.title.textContent = "Sin canciones";
+    if (els.artist) els.artist.textContent = "Agrega tus propios archivos cuando quieras";
+    [els.play, els.prev, els.next, els.repeat].forEach(function (button) {
+      if (button) button.disabled = true;
+    });
+    if (els.timeCur) els.timeCur.textContent = "0:00";
+    if (els.timeDur) els.timeDur.textContent = "0:00";
+    if (els.timeLeft) els.timeLeft.textContent = "—";
+    return;
+  }
+
   if (!els.play || !els.bar || !els.prev || !els.next || !els.repeat) return;
 
   Audio.init(host);
