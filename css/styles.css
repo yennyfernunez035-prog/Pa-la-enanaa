@@ -5,22 +5,16 @@
       --paper: rgba(255, 255, 255, 0.78);
       --rose: #e85d8c;
       --coral: #ff8a7a;
-      --gold: #e7b85f;
-      --sky: #98d8dc;
-      --mint: #bde7c7;
       --shadow: 0 24px 70px rgba(72, 36, 73, 0.22);
 
       /* ── Libro: papel y tinta (edición de colección) ── */
       --page-light: #fffdf8;
       --page-mid: #faf4ea;
       --page-deep: #f2e9d9;
-      --page-shade: rgba(190, 160, 115, 0.16);
       --page-ink: #46363f;
-      --page-ink-soft: #7c6a6e;
       --page-rose: #8f3f5c;
       --page-rule: rgba(186, 146, 98, 0.55);
       --page-frame: rgba(168, 133, 92, 0.30);
-      --page-gold: #c49345;
       --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
       --font-caps: "Marcellus", Georgia, "Times New Roman", serif;
     }
@@ -181,7 +175,7 @@
       font-weight: 800;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+      transition: transform 180ms cubic-bezier(.22,1,.36,1), box-shadow 180ms cubic-bezier(.22,1,.36,1), background 180ms cubic-bezier(.22,1,.36,1);
     }
 
     a.button.primary,
@@ -342,9 +336,9 @@
     }
 
     .section-title {
-      margin: 0 0 18px;
-      font-size: clamp(3.8rem, 9vw, 5.8rem);
-      line-height: 1.05;
+      margin: 0 0 24px;
+      font-size: clamp(2.8rem, 6vw, 4.2rem);
+      line-height: 1.08;
       background: linear-gradient(90deg, #8e2de2, #b14ce8, #c084fc, #7c3aed, #9b59b6, #a855f7, #8e2de2);
       background-size: 300% 100%;
       -webkit-background-clip: text;
@@ -504,7 +498,7 @@
       }
     }
 .book-section{
-    padding:120px 0;
+    padding:96px 0;
     text-align:center;
 }
 
@@ -860,7 +854,6 @@
     line-height:1;
     text-shadow:0 1px 2px rgba(70,20,45,.5);
 }
-}
 
 /* ── Bloque de hojas (page block) ── */
 .book__pages{
@@ -1023,7 +1016,7 @@
     inset:0;
     pointer-events:none;
     opacity:0;
-    transition:opacity .35s ease;
+    transition:opacity .35s cubic-bezier(.22,1,.36,1);
     background:linear-gradient(90deg, rgba(120,90,60,.16), rgba(120,90,60,0) 16%);
 }
 
@@ -1172,7 +1165,7 @@
     justify-content:center;
     gap:10px;
     font-family:var(--font-caps);
-    font-size:.6rem;
+    font-size:.68rem;
     font-weight:400;
     letter-spacing:.34em;
     text-transform:uppercase;
@@ -1915,7 +1908,7 @@
     font-weight:400;
     font-size:.7rem;
     line-height:1;
-    transition:transform .2s ease, color .2s ease, background-color .2s ease, opacity .2s ease;
+    transition:transform .2s cubic-bezier(.22,1,.36,1), color .2s ease, background-color .2s ease, opacity .2s ease;
     will-change:transform;
     -webkit-tap-highlight-color:transparent;
 }
@@ -2130,6 +2123,8 @@
     .page-music.is-playing .player__glow,
     .page-music.is-playing .player__ctrl--play,
     .page-music.is-playing .player__petal,
+    .page-music.is-playing .flower--song .flower__core,
+    .page-music.is-playing .flower--song .flower__glow,
     .player__viz-idle span{
         animation:none;
     }
@@ -2881,7 +2876,7 @@
     inset:0;
     animation:flowerBreathe calc(var(--breath, 7s) * 0.5) ease-in-out infinite;
     filter:drop-shadow(0 2px 4px rgba(90,40,60,.22));
-    transition:filter .3s ease;
+    transition:filter .3s cubic-bezier(.22,1,.36,1);
 }
 
 .flower:hover .flower__petals{
@@ -2944,6 +2939,7 @@
 
 .flower:hover .flower__core{
     filter:brightness(1.1) saturate(1.05);
+    transform:scale(1.04);
 }
 
 .flower.is-open .flower__core{
@@ -3754,7 +3750,11 @@
     .flower__tab,
     .flower__float,
     .book-letter__petal,
-    .book-finale__line.is-on em{
+    .book-finale__line.is-on em,
+    .flower__motion,
+    .flower__petals,
+    .flower__petal,
+    .flower__glow{
         animation:none;
     }
 }
@@ -3857,7 +3857,17 @@
     .book-wrapper,
     .book__cover-sheen,
     .book-wrapper::before,
-    .book__shadow{
+    .book__shadow,
+    .heart,
+    .spark,
+    .portrait,
+    .portrait span,
+    .portrait small,
+    .section-title,
+    .book-title-main,
+    #bookKey,
+    .book__lock,
+    #bookKey{
         animation:none;
     }
 }
@@ -3897,6 +3907,14 @@
 .book__nav-btn:active,
 .book__nav-close:active{
     animation:none;
+}
+
+/* Movimiento reducido: la navegación no necesita latir */
+@media (prefers-reduced-motion: reduce){
+    .book__nav-btn:not(:disabled),
+    .book__nav-close:not(:disabled){
+        animation:none;
+    }
 }
 
 /* ── Micro · la hoja se despierta al pasar el cursor (brillo sutil) ── */
