@@ -91,16 +91,34 @@
   }
 
   /* ── Progreso: barra + scrubbing con pointer capture ── */
+  /* El rect de la barra se cachea al pulsar y se invalida con resize:
+     evita un getBoundingClientRect() (lectura de layout) en cada pointermove. */
+  var barRect = null;
+  function refreshBarRect() {
+    barRect = els.bar.getBoundingClientRect();
+  }
+  window.addEventListener("resize", function () { barRect = null; });
+
   function ratioFromEvent(e) {
-    var r = els.bar.getBoundingClientRect();
-    return Data.clamp((e.clientX - r.left) / r.width, 0, 1);
+    if (!barRect) refreshBarRect();
+    return Data.clamp((e.clientX - barRect.left) / barRect.width, 0, 1);
   }
 
-  function seekFromRatio(p) {
-    if (isFinite(Audio.duration)) {
-      Audio.seek(p * Audio.duration);
-    }
+  /* Preview visual mientras se arrastra; el seek real se aplica al soltar. */
+  var scrubRatio = 0;
+  var scrubRaf = 0;
+
+  function previewSeek(p) {
     UI.setProgress(p);
+    UI.setTime(isFinite(Audio.duration) ? p * Audio.duration : 0, Audio.duration);
+  }
+
+  function applyScrub() {
+    scrubRaf = 0;
+    if (isFinite(Audio.duration)) {
+      Audio.seek(scrubRatio * Audio.duration);
+    }
+    UI.setProgress(scrubRatio);
     UI.setTime(Audio.currentTime, Audio.duration);
   }
 
@@ -109,19 +127,28 @@
     Audio.scrubbing = true;
     els.bar.classList.add("is-scrubbing");
     try { els.bar.setPointerCapture(e.pointerId); } catch (err) { /* sin captura */ }
-    seekFromRatio(ratioFromEvent(e));
+    refreshBarRect();
+    scrubRatio = ratioFromEvent(e);
+    previewSeek(scrubRatio);
   });
 
   els.bar.addEventListener("pointermove", function (e) {
     if (!Audio.scrubbing) return;
-    seekFromRatio(ratioFromEvent(e));
+    scrubRatio = ratioFromEvent(e);
+    /* Un solo repintado por frame del preview (throttle con rAF). */
+    if (!scrubRaf) {
+      scrubRaf = requestAnimationFrame(function () { previewSeek(scrubRatio); });
+    }
   });
 
   function endScrub() {
     if (!Audio.scrubbing) return;
     Audio.scrubbing = false;
     els.bar.classList.remove("is-scrubbing");
+    if (scrubRaf) { cancelAnimationFrame(scrubRaf); scrubRaf = 0; }
+    applyScrub();
     flush();
+    barRect = null;
   }
   els.bar.addEventListener("pointerup", endScrub);
   els.bar.addEventListener("pointercancel", endScrub);

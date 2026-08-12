@@ -107,38 +107,48 @@
     tulip:  ["#7d9671", "#5f7f5a"]
   };
 
-  var MESSAGES = [
-    "Hay flores que no necesitan nombre para quedarse en la memoria. Tú eres así.",
-    "Si este libro pudiera hablar, te contaría lo importante que eres en cada página.",
-    "Tu risa es el detalle que este libro intenta imitar sin lograrlo.",
-    "Gracias por quedarte en mi mente sin hacer ruido.",
-    "Eres pequeña de apodo, pero gigante en lo que haces sentir.",
-    "Cada foto que guardo aquí vale más que mil palabras.",
-    "No necesitas ser perfecta para ser inolvidable.",
-    "Cuida bonito tu corazón: es de los que dejan huella.",
-    "Que nunca dudes de lo especial que eres para quien te piensa.",
-    "Esta flor se abre igual que tu sonrisa: despacio y dejándolo todo.",
-    "Lo que siento por ti cabe en este libro, y aún le sobra papel.",
-    "Tu nombre se lee bonito; tu presencia, todavía más.",
-    "La ternura no se explica: se guarda, como yo te guardo.",
-    "De todos los detalles de este libro, tú eres el principal.",
-    "Ojalá el tiempo te trate con la suavidad con que te trato yo.",
-    "Hay personas que llegan y se quedan sin pedir permiso. Tú, para siempre.",
-    "Cada página que pasas, me acuerdo más de por qué te escribí esto.",
-    "Tu felicidad es la flor más bonita de este jardín.",
-    "Prometo cuidar de ti lo mismo que este libro cuida sus palabras.",
-    "A veces lo más bonito no se dice: se deja entre líneas, como esto.",
-    "Eres de esas personas que hacen que valga la pena volver a casa.",
-    "Si este jardín hablara, nombraría tu nombre cada mañana.",
-    "No eres el final del libro: eres el motivo por el que empieza.",
-    "Que tu risa nunca aprenda a callarse.",
-    "Te quiero de la manera tranquila en que las flores quieren la luz.",
-    "Deja que este papel te recuerde que hay quien te quiere, hoy y siempre.",
-    "Los días se olvidan; las personas como tú no.",
-    "Eres el pensamiento bonito que aparece cuando nadie mira.",
-    "Gracias por existir despacio y bien, como se hacen las cosas eternas.",
-    "Este libro y yo tenemos algo en común: los dos queremos que tú sonrías."
+  /* Las 27 cartas definitivas. Cada carta es un objeto con `id`, su mensaje
+     inmutable y la ubicación exacta de la flor que la abre (`page`, `face`,
+     `flower`). Las flores sin carta asignada son decorativas: no abren
+     ninguna carta ni reutilizan contenido. El texto es definitivo: no se
+     corrige, resume ni reordena. */
+  var CARDS = [
+    { id: 1, page: 0, face: "front", flower: 0, message: "A veces no sé cómo explicarte lo importante que eres para mí.\nSolo sé que me alegra muchísimo haberte conocido.\nGracias por formar parte de tantos momentos que hoy guardo con cariño." },
+    { id: 2, page: 0, face: "front", flower: 1, message: "Aunque vivamos tirándonos hate y diciéndonos cualquier cosa 😂,\nsé que detrás de todo eso existe un cariño enorme.\nY sinceramente, no cambiaría nuestra forma de ser por nada." },
+    { id: 3, page: 0, face: "front", flower: 2, message: "Quizás tú no lo notes siempre, pero me importa mucho cómo estás.\nCuando te veo diferente, algo dentro de mí me dice que pregunte.\nPorque eres mi amiga y tu bienestar también me importa." },
+    { id: 4, page: 0, face: "front", flower: 3, message: "Hay personas que llegan a nuestra vida sin avisar\ny terminan ocupando un lugar que jamás imaginamos.\nTú eres una de esas personas para mí." },
+    { id: 5, page: 0, face: "front", flower: 4, message: "Gracias por cada conversación, cada relajo y cada momento.\nIncluso los días más simples terminan teniendo valor cuando los comparto contigo.\nY esos recuerdos son de los que quiero conservar." },
+    { id: 6, page: 1, face: "front", flower: 0, message: "Nunca olvides que no tienes que ser fuerte todo el tiempo.\nTambién tienes derecho a sentirte mal, cansarte y necesitar a alguien.\nY cuando lo necesites, aquí tienes a tu loco. 🫂" },
+    { id: 7, page: 2, face: "front", flower: 0, message: "Me gusta nuestra amistad porque nunca ha necesitado ser perfecta.\nPodemos discutir, molestarnos y al rato estar riéndonos otra vez.\nEso también es parte de lo bonito que tenemos." },
+    { id: 8, page: 2, face: "front", flower: 1, message: "Si algún día dudas de lo mucho que vales,\nespero que recuerdes que hay personas que agradecen muchísimo tenerte cerca.\nYo soy una de ellas." },
+    { id: 9, page: 2, face: "front", flower: 2, message: "Hay recuerdos que probablemente tú ya olvidaste,\npero que yo todavía puedo recordar perfectamente.\nSupongo que así sé cuánto valoro los momentos contigo." },
+    { id: 10, page: 3, face: "front", flower: 0, message: "Gracias por confiar en mí incluso siendo una persona tan reservada.\nSé que abrirse con alguien no siempre es fácil.\nPor eso valoro muchísimo cada vez que lo haces." },
+    { id: 11, page: 4, face: "front", flower: 0, message: "No quiero que cambies para agradarle a nadie.\nQuiero que sigas siendo tú, con tus locuras, tus defectos y tu forma única de ser.\nPorque precisamente esa es la persona que aprendí a querer como amiga." },
+    { id: 12, page: 4, face: "front", flower: 1, message: "Si alguna vez necesitas hablar, puedes hacerlo conmigo.\nSi necesitas reírte, también estoy disponible.\nY si necesitas simplemente compañía, tampoco tienes que pedirla dos veces." },
+    { id: 13, page: 4, face: "front", flower: 2, message: "Nuestra amistad tiene una cantidad absurda de momentos que probablemente nadie entendería.\nPero nosotros sí.\nY creo que eso es una de las cosas que más valoro de nosotros." },
+    { id: 14, page: 5, face: "front", flower: 0, message: "Gracias por cada vez que me escuchaste.\nQuizás para ti fueron conversaciones normales,\npero para mí significaron mucho más de lo que probablemente imaginaste." },
+    { id: 15, page: 5, face: "front", flower: 1, message: "Espero que la vida te dé muchísimas razones para sonreír.\nY cuando lleguen los días difíciles, espero que nunca olvides que también pasarán.\nMientras tanto, vive, ríe y sé tú." },
+    { id: 16, page: 6, face: "front", flower: 0, message: "Me alegra poder decir que te conozco.\nNo solamente la versión que todos ven,\nsino también esa parte de ti que aparece cuando bajas un poquito la guardia." },
+    { id: 17, page: 6, face: "front", flower: 1, message: "Quizás nunca te diga todas estas cosas en persona porque probablemente terminaríamos relajando 😂.\nPero hoy quiero que quede escrito:\neres una persona demasiado especial para mí." },
+    { id: 18, page: 7, face: "front", flower: 0, message: "No importa cuántos años pasen,\nsi algún día volvemos a mirar atrás, espero que recordemos todas estas locuras y nos riamos.\nPorque esos pequeños momentos terminan siendo los grandes recuerdos." },
+    { id: 19, page: 7, face: "front", flower: 1, message: "Gracias por dejarme formar parte de tu vida.\nPuede sonar como algo pequeño, pero para mí no lo es.\nHay personas cuya presencia simplemente hace que todo se sienta diferente." },
+    { id: 20, page: 8, face: "front", flower: 0, message: "Nunca pienses que tienes que enfrentar todo sola.\nNo puedo solucionar todos tus problemas,\npero sí puedo escucharte y acompañarte cuando lo necesites." },
+    { id: 21, page: 8, face: "front", flower: 1, message: "Me encanta que podamos pasar de una conversación seria\na estar insultándonos cinco minutos después 😂.\nSupongo que esa mezcla tan rara también es parte de nuestra amistad." },
+    { id: 22, page: 9, face: "front", flower: 0, message: "Si pudiera guardar algunos momentos para siempre,\nmuchos tendrían tu presencia en ellos.\nNo porque hayan sido perfectos, sino porque fueron reales." },
+    { id: 23, page: 9, face: "front", flower: 1, message: "Espero que nunca olvides lo mucho que has crecido.\nHas pasado por cosas que quizá no fueron fáciles,\ny aun así sigues aquí, siendo tú." },
+    { id: 24, page: 9, face: "front", flower: 2, message: "A veces una persona no necesita grandes cosas para cambiarte un poquito la vida.\nA veces solamente necesita estar presente.\nY tú has sido eso para mí muchas veces." },
+    { id: 25, page: 9, face: "front", flower: 3, message: "Gracias por ser mi loca, mi enana, mi compañera de relajo y, sobre todo, mi amiga.\nPuede que nunca nos tomemos demasiado en serio 😂,\npero el cariño que te tengo sí es completamente serio." },
+    { id: 26, page: 0, face: "back", flower: 0, message: "Ojalá este pequeño libro te recuerde algo:\neres querida, eres importante y eres apreciada.\nY espero que nunca tengas que dudar de eso." },
+    { id: 27, page: 9, face: "back", flower: 0, message: "Y si después de leer todo esto sigues pensando que eres insoportable,\npues... probablemente tengas razón. 😂\nPero aun así, te quiero muchísimo, enana. Gracias por existir y por ser parte de mi vida. 💙" }
   ];
+
+  /* Índice por ubicación (page:face:flower): cada flor consulta si tiene
+     carta; las que no, son decorativas. Nunca hay mensajes reutilizados. */
+  var CARD_MAP = {};
+  for (var ck = 0; ck < CARDS.length; ck += 1) {
+    var cd = CARDS[ck];
+    CARD_MAP[cd.page + ":" + cd.face + ":" + cd.flower] = cd;
+  }
 
   var SIGS = ["siempre", "tu enano favorito", "el que te cuida", "con todo mi cariño", "para Ashley", "el que te piensa"];
   var DATE = "Agosto de 2026";
@@ -480,11 +490,28 @@
     return w * h;
   }
 
+  /* Rectángulos que la carta no debe tapar (marcos de foto y bloques de
+     texto), en coordenadas de viewport, igual que la flor. */
+  function letterAvoidRects(host) {
+    var out = [];
+    Array.prototype.forEach.call(
+      host.querySelectorAll(".page-photo-frame, .photo-frame, .page-kicker, .page-title, .page-body"),
+      function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) {
+          out.push({ l: r.left, t: r.top, r: r.right, b: r.bottom });
+        }
+      }
+    );
+    return out;
+  }
+
   /* Elige dónde abrir la ventana de la carta: abajo, arriba, izquierda o
      derecha de la flor según el espacio libre de la ventana. Puntúa cada
      candidata y penaliza los recortes fuera del viewport y el solape con
-     la flor, así una flor en una esquina siempre busca la mejor dirección. */
-  function placeLetter(fb, w, h, vw, vh) {
+     la flor y con los rectángulos a evitar (marcos de foto, texto), así
+     una flor en una esquina siempre busca la mejor dirección. */
+  function placeLetter(fb, w, h, vw, vh, avoid) {
     var gap = 12, pad = 10;
     var cx = (fb.left + fb.right) / 2;
     var cy = (fb.top + fb.bottom) / 2;
@@ -498,6 +525,13 @@
       var ov = overlapArea({ l: l, t: t, r: l + w, b: t + h },
         { l: fb.left, t: fb.top, r: fb.right, b: fb.bottom });
       var score = clip * 10 + ov * 4;
+      if (avoid) {
+        for (var i = 0; i < avoid.length; i += 1) {
+          var a = avoid[i];
+          var av = overlapArea({ l: l, t: t, r: l + w, b: t + h }, a);
+          if (av > 0) score += av * 6 + 40;
+        }
+      }
       if (!best || score < best.score) best = { l: l, t: t, score: score };
     }
     push(cx - w / 2, fb.bottom + gap);   /* abajo (preferido: lee como diario) */
@@ -1138,31 +1172,52 @@
       var lw = Math.min(ld.width || 196, vw - 24);
       var margin = 16; /* aire para sello, cinta, ramita y botón */
       el.style.width = lw + "px";
+      /* Se mide con el mensaje completo para reservar la altura final: la
+         máquina de escribir solo revela texto, nunca redimensiona la carta. */
+      var full = flower.spec.msg || "";
+      var textEl = el.querySelector(".book-letter__text");
+      textEl.textContent = full;
       var lh = el.offsetHeight + margin;
-      var place = placeLetter(fb, lw + margin, lh, vw, vh);
+      textEl.textContent = "";
+      var place = placeLetter(fb, lw + margin, lh, vw, vh, letterAvoidRects(host));
       el.style.left = place.l + "px";
       el.style.top = place.t + "px";
-      el.style.transformOrigin = "50% 50%";
+      /* Origen bajo la carta: al plegarse/desplegarse lo hace desde la
+         flor, como un papel que se levanta y se asienta sobre el libro. */
+      el.style.transformOrigin = "50% 100%";
 
       /* Desplazamiento de la flor a la posición final: la carta nace como
          una pestaña en la flor y se desliza creciendo hasta su hueco. */
       var fcx = (fb.left + fb.right) / 2;
       var fcy = (fb.top + fb.bottom) / 2;
       var ccx = place.l + lw / 2;
-      var ccy = place.t + el.offsetHeight / 2;
+      var ccy = place.t + (lh - margin) / 2;
       el._dx = fcx - ccx;
       el._dy = fcy - ccy;
+
+      /* El texto deja de estar fundido por un cierre anterior */
+      var msgEl = el.querySelector(".book-letter__message");
+      msgEl.style.opacity = "1";
 
       backdrop.classList.add("is-on");
 
       if (GS && !(REDUCED && REDUCED.matches)) {
         if (tl) tl.kill();
         tl = GS.timeline();
+        /* Una sola coreografía: la carta emerge como un pliegue desde la
+           flor, se despega, viaja a su hueco desplegándose con ligera
+           profundidad y se asienta; recién entonces aparece el texto. */
         tl.fromTo(el,
-          { x: el._dx, y: el._dy, scaleX: 0.5, scaleY: 0.12, opacity: 0 },
-          { x: el._dx, y: el._dy, scaleX: 0.5, scaleY: 1, opacity: 1, duration: 0.13, ease: "power2.out" })
-          .to(el, { x: 0, y: 0, scaleX: 1, scaleY: 1, duration: 0.4, ease: "back.out(1.35)" })
-          .call(function () { typeStart(flower); }, null, "+=0.06");
+          { x: el._dx, y: el._dy, scaleX: 0.5, scaleY: 0.08, opacity: 0, rotateZ: -3, rotateX: 14 },
+          { x: el._dx, y: el._dy, scaleX: 0.5, scaleY: 1, opacity: 1, rotateZ: -3, rotateX: 8,
+            duration: 0.16, ease: "power2.out", transformPerspective: 600 })
+          .to(el,
+            { x: el._dx * 0.7, y: el._dy * 0.7, scaleX: 0.7, scaleY: 1,
+              rotateZ: -2, rotateX: 5, duration: 0.22, ease: "power1.out" })
+          .to(el,
+            { x: 0, y: 0, scaleX: 1, scaleY: 1, rotateZ: 0, rotateX: 0,
+              duration: 0.4, ease: "back.out(1.2)", transformPerspective: 600 })
+          .call(function () { typeStart(flower); }, null, "+=0.12");
       } else {
         el.style.transform = "none";
         el.style.opacity = "1";
@@ -1207,28 +1262,36 @@
       el.classList.remove("is-open");
       if (backdrop) backdrop.classList.remove("is-on");
       if (AM && !silent) AM.play("letterClose");
-      if (current) {
-        current.close();
-        current = null;
-      }
+      var from = current;
       if (finale) finaleOff();
       /* El repliegue silencioso (cambiar de flor o girar la hoja) es
          instantáneo: no convive con la apertura de la siguiente carta. */
       if (silent || (REDUCED && REDUCED.matches)) {
+        if (from) { from.close(); current = null; }
         removeEl();
       } else if (GS) {
-        ct = GS.to(el, {
-          x: el._dx || 0, y: el._dy || 0,
-          scaleX: 0.5, scaleY: 0.1,
-          opacity: 0,
-          duration: 0.3,
-          ease: "power2.in",
-          onComplete: function () {
+        var msgEl = el.querySelector(".book-letter__message");
+        ct = GS.timeline();
+        /* Cierre en una sola coreografía, un poco más rápida que la
+           apertura: el texto se apaga, la carta se repliega y regresa
+           hacia la flor, que recupera su estado al llegar. */
+        ct.to(msgEl, { opacity: 0, duration: 0.14, ease: "power1.in" }, 0)
+          .to(el, {
+            x: el._dx || 0, y: el._dy || 0,
+            scaleX: 0.7, scaleY: 0.55, rotateZ: 2,
+            duration: 0.2, ease: "power1.in"
+          }, "-=0.06")
+          .to(el, {
+            scaleX: 0.5, scaleY: 0.08, rotateZ: -2, opacity: 0,
+            duration: 0.18, ease: "power2.in"
+          }, "-=0.08")
+          .call(function () {
             ct = null;
+            if (from) { from.close(); current = null; }
             if (!open) removeEl();
-          }
-        });
+          });
       } else {
+        if (from) { from.close(); current = null; }
         removeEl();
       }
     }
@@ -1341,6 +1404,14 @@
     var flutterAmp = Math.max(0.4, life.flutterAmp * lm.flutterM) / 140;
     var glowAmp = Math.min(0.95, life.glowAmp * lm.glowM * (0.85 + ((pageIdx * 17) % 21) / 100));
 
+    /* Flotación ambiental: duración, retraso y amplitud propias por flor
+       (brisa ligeramente desfasada entre flores, nunca sincronizada).
+       `--float-delay` negativo arranca cada flor a mitad de ciclo, así
+       el desfase es inmediato y armónico. */
+    var floatDur = life.swayDur * (0.95 + ((idx * 13) % 9) / 100);
+    var floatAmp = (2.6 + ((idx * 7) % 10) / 10);
+    var floatDelay = -((idx * 29) % 200) / 20;
+
     btn.style.width = size + "px";
     btn.style.height = size + "px";
     btn.style.left = cfg.x + "%";
@@ -1357,6 +1428,14 @@
     btn.style.setProperty("--glow-op", glowAmp.toFixed(2));
     btn.style.setProperty("--breath", breathDur.toFixed(1) + "s");
     btn.style.setProperty("--tilt", btn._baseTilt + "deg");
+    btn.style.setProperty("--float-dur", floatDur.toFixed(1) + "s");
+    btn.style.setProperty("--float-amp", floatAmp.toFixed(2) + "px");
+    btn.style.setProperty("--float-delay", floatDelay.toFixed(2) + "s");
+
+    /* Capa de brisa: envuelve el balanceo. La flotación vertical vive
+       aquí (`.flower__float`), separada del sway para no pisarlo. */
+    var float = document.createElement("span");
+    float.className = "flower__float";
 
     /* Cuerpo de la flor: balanceo + respiración en `.flower__motion` */
     var motion = document.createElement("span");
@@ -1419,18 +1498,26 @@
     motion.appendChild(core);
     motion.appendChild(glow);
     motion.appendChild(flash);
-    btn.appendChild(motion);
+    float.appendChild(motion);
+    btn.appendChild(float);
+
+    /* Cada flor consulta su carta por ubicación (page:face:flower).
+       Las flores sin carta asignada son decorativas: no abren nada. */
+    var card = CARD_MAP[pageIdx + ":" + face + ":" + counter] || null;
 
     /* Pestaña integrada bajo la flor: anuncia la carta sin ser un popup.
-       El click lo gestiona la propia flor (la pestaña es decorativa). */
-    var ld = LETTER_DESIGNS[scene.letter ? scene.letter.variant : "delicate"] || LETTER_DESIGNS.delicate;
-    var tab = document.createElement("span");
-    tab.className = "flower__tab";
-    tab.setAttribute("aria-hidden", "true");
-    tab.innerHTML =
-      '<span class="flower__tab-blossom">' + blossomSVG(pal) + '</span>' +
-      '<span class="flower__tab-label">' + ld.tab + '</span>';
-    btn.appendChild(tab);
+       El click lo gestiona la propia flor (la pestaña es decorativa).
+       Solo las flores con carta asignada llevan pestaña "Leer/Abrir". */
+    if (card) {
+      var ld = LETTER_DESIGNS[scene.letter ? scene.letter.variant : "delicate"] || LETTER_DESIGNS.delicate;
+      var tab = document.createElement("span");
+      tab.className = "flower__tab";
+      tab.setAttribute("aria-hidden", "true");
+      tab.innerHTML =
+        '<span class="flower__tab-blossom">' + blossomSVG(pal) + '</span>' +
+        '<span class="flower__tab-label">' + ld.tab + '</span>';
+      btn.appendChild(tab);
+    }
 
     var spec = {
       type: type,
@@ -1438,7 +1525,8 @@
       design: d,
       pageIdx: pageIdx,
       letter: scene.letter,
-      msg: MESSAGES[idx % MESSAGES.length],
+      card: card,
+      msg: card ? card.message : "",
       sig: SIGS[(idx + pageIdx) % SIGS.length],
       date: DATE,
       pitch: TYPES[type].pitch * (1 + (((idx % 3) - 1) * 0.04))
@@ -1446,6 +1534,7 @@
 
     var state = "idle";
     var hoverTimer = null;
+    var bloomOnly = !card; /* flor decorativa: florece sin carta */
 
     btn.box = function () {
       var r = btn.getBoundingClientRect();
@@ -1482,12 +1571,19 @@
         scaleUp: true
       });
       setTimeout(function () {
+        /* Flor decorativa: la apertura termina aquí, solo florece. */
+        if (bloomOnly) return;
         Letter.openWith(btn);
       }, 160);
     }
 
     btn.addEventListener("click", function () {
-      if (state === "open") { Letter.closeNow(); return; }
+      if (state === "open") {
+        /* Flor decorativa: se repliega sola, sin pasar por la carta. */
+        if (bloomOnly) { btn.close(); return; }
+        Letter.closeNow();
+        return;
+      }
       if (state !== "idle") return;
       state = "opening";
       if (AM) AM.play("click");
