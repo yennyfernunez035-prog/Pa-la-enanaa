@@ -139,7 +139,15 @@
     { id: 24, page: 9, face: "front", flower: 2, message: "A veces una persona no necesita grandes cosas para cambiarte un poquito la vida.\nA veces solamente necesita estar presente.\nY tú has sido eso para mí muchas veces." },
     { id: 25, page: 9, face: "front", flower: 3, message: "Gracias por ser mi loca, mi enana, mi compañera de relajo y, sobre todo, mi amiga.\nPuede que nunca nos tomemos demasiado en serio 😂,\npero el cariño que te tengo sí es completamente serio." },
     { id: 26, page: 0, face: "back", flower: 0, message: "Ojalá este pequeño libro te recuerde algo:\neres querida, eres importante y eres apreciada.\nY espero que nunca tengas que dudar de eso." },
-    { id: 27, page: 9, face: "back", flower: 0, message: "Y si después de leer todo esto sigues pensando que eres insoportable,\npues... probablemente tengas razón. 😂\nPero aun así, te quiero muchísimo, enana. Gracias por existir y por ser parte de mi vida. 💙" }
+    { id: 27, page: 9, face: "back", flower: 0, message: "Y si después de leer todo esto sigues pensando que eres insoportable,\npues... probablemente tengas razón. 😂\nPero aun así, te quiero muchísimo, enana. Gracias por existir y por ser parte de mi vida. 💙" },
+    { id: 28, page: 1, face: "back", flower: 0, message: "Nunca pienses que tienes que enfrentar todo sola.\nNo puedo solucionar todos tus problemas,\npero sí puedo escucharte y acompañarte cuando lo necesites." },
+    { id: 29, page: 2, face: "back", flower: 0, message: "No importa cuántos años pasen,\nsi algún día volvemos a mirar atrás, espero que recordemos todas estas locuras y nos riamos.\nPorque esos pequeños momentos terminan siendo los grandes recuerdos." },
+    { id: 30, page: 3, face: "back", flower: 0, message: "Me alegra poder decir que te conozco.\nNo solamente la versión que todos ven,\nsino también esa parte de ti que aparece cuando bajas un poquito la guardia." },
+    { id: 31, page: 4, face: "back", flower: 0, message: "Gracias por cada vez que me escuchaste.\nQuizás para ti fueron conversaciones normales,\npero para mí significaron mucho más de lo que probablemente imaginaste." },
+    { id: 32, page: 5, face: "back", flower: 0, message: "No quiero que cambies para agradarle a nadie.\nQuiero que sigas siendo tú, con tus locuras, tus defectos y tu forma única de ser.\nPorque precisamente esa es la persona que aprendí a querer como amiga." },
+    { id: 33, page: 6, face: "back", flower: 0, message: "Gracias por confiar en mí incluso siendo una persona tan reservada.\nSé que abrirse con alguien no siempre es fácil.\nPor eso valoro muchísimo cada vez que lo haces." },
+    { id: 34, page: 7, face: "back", flower: 0, message: "Me gusta nuestra amistad porque nunca ha necesitado ser perfecta.\nPodemos discutir, molestarnos y al rato estar riéndonos otra vez.\nEso también es parte de lo bonito que tenemos." },
+    { id: 35, page: 8, face: "back", flower: 0, message: "Nunca olvides que no tienes que ser fuerte todo el tiempo.\nTambién tienes derecho a sentirte mal, cansarte y necesitar a alguien.\nY cuando lo necesites, aquí tienes a tu loco. 🫂" }
   ];
 
   /* Índice por ubicación (page:face:flower): cada flor consulta si tiene
@@ -1392,6 +1400,7 @@
     btn.className = "flower flower--" + d.mood;
     btn.setAttribute("aria-label", "Flor del libro");
     btn.setAttribute("data-page", String(pageIdx + 1));
+    btn._altarFlower = !isBack && scene.altar === true;
 
     var life = TYPES[type].life;
     var lm = d.life;
@@ -1703,8 +1712,11 @@
     var hostRect = host.getBoundingClientRect();
     var avoid = rectsIn(host, btn);
     /* Zona protegida del reproductor (solo página de la música): estricta,
-       sin tolerancia, ninguna flor puede entrar ni tocar el aire del player. */
-    var zone = playerZoneRect(host);
+       sin tolerancia, ninguna flor puede entrar ni tocar el aire del player.
+       Las flores decorativas del altar (sin carta) solo respetan el rect
+       real del reproductor (margen 0): están plantadas para enmarcar el
+       panel sin cubrirlo, y no necesitan el aire extra de 45px. */
+    var zone = playerZoneRect(host, btn._altarFlower ? 2 : null);
     if (zone && r.left < zone.r + hostRect.left && r.right > zone.l + hostRect.left &&
         r.top < zone.b + hostRect.top && r.bottom > zone.t + hostRect.top) {
       return true;
@@ -1752,12 +1764,15 @@
     btn.style.display = "";
     btn.style.transition = "none";
     btn.style.removeProperty("--guard-scale");
+    /* Flores del altar: más nudges antes de rendirse, sin escalar ni
+       ocultar (su zona es solo el rect real del player con 2px de aire). */
     var tries = 0;
-    while (overlapsText(btn, host) && tries < 6) {
+    var manyTries = btn._altarFlower ? 14 : 6;
+    while (overlapsText(btn, host) && tries < manyTries) {
       nudgeOutward(btn, 4);
       tries += 1;
     }
-    if (overlapsText(btn, host)) {
+    if (overlapsText(btn, host) && !btn._altarFlower) {
       var scales = [0.92, 0.85, 0.78];
       var s = 0;
       while (overlapsText(btn, host) && s < scales.length) {
@@ -1770,7 +1785,9 @@
         s += 1;
       }
     }
-    if (overlapsText(btn, host)) btn.style.display = "none";
+    /* Las flores del altar no se ocultan jamás: el nudge ya las saca al borde
+     de la hoja y su zona es solo el rect real del player (margen 2px). */
+    if (overlapsText(btn, host) && !btn._altarFlower) btn.style.display = "none";
     btn.style.transition = prevTransition;
   }
 
@@ -1779,17 +1796,18 @@
      del libro no se ve afectado. */
   var PLAYER_ZONE_MARGIN = 45;
 
-  function playerZoneRect(host) {
+  function playerZoneRect(host, marginOverride) {
     var player = host.querySelector(".player");
     if (!player) return null;
     var base = host.getBoundingClientRect();
     var pr = player.getBoundingClientRect();
     if (pr.width <= 0 || pr.height <= 0) return null;
+    var m = marginOverride !== null && marginOverride !== undefined ? marginOverride : PLAYER_ZONE_MARGIN;
     return {
-      l: pr.left - base.left - PLAYER_ZONE_MARGIN,
-      t: pr.top - base.top - PLAYER_ZONE_MARGIN,
-      r: pr.right - base.left + PLAYER_ZONE_MARGIN,
-      b: pr.bottom - base.top + PLAYER_ZONE_MARGIN
+      l: pr.left - base.left - m,
+      t: pr.top - base.top - m,
+      r: pr.right - base.left + m,
+      b: pr.bottom - base.top + m
     };
   }
 

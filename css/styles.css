@@ -1474,8 +1474,8 @@
     padding:136px 10px 3px;
     border-radius:18px;
     background:linear-gradient(165deg, rgba(44,33,58,.74), rgba(25,18,35,.70) 55%, rgba(15,11,24,.80));
-    -webkit-backdrop-filter:blur(20px) saturate(150%);
-    backdrop-filter:blur(20px) saturate(150%);
+    -webkit-backdrop-filter:blur(10px) saturate(130%);
+    backdrop-filter:blur(10px) saturate(130%);
     color:#fff;
     border:1px solid rgba(255,255,255,.10);
     box-shadow:
@@ -1505,7 +1505,7 @@
     border-radius:50%;
     overflow:hidden;
     background:radial-gradient(circle, rgba(232,93,140,.26), rgba(232,93,140,.08) 45%, transparent 70%);
-    filter:blur(24px);
+    filter:blur(10px);
     opacity:.16;
     transition:opacity .7s ease;
     pointer-events:none;
@@ -2885,13 +2885,20 @@
 
 /* Pétalo: lo coloca el motor (rotate + translateY) y se mece con su
    propio drift usando la propiedad `rotate` (independiente de
-   `transform`, así no pisa la posición inline). */
+   `transform`, así no pisa la posición inline).
+   Solo se mecen los pétalos impares: el vaivén se percibe igual pero se
+   corta a la mitad el número de animaciones infinitas simultáneas, lo
+   que mantiene el FPS estable con decenas de flores en pantalla. */
 .flower__petal{
     position:absolute;
     left:50%;
     top:50%;
     display:block;
     animation:petalDrift var(--drift-dur, 6s) ease-in-out infinite alternate;
+}
+
+.flower__petal:nth-child(even){
+    animation:none;
 }
 
 .flower__petal svg{
