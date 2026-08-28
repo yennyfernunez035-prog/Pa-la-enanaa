@@ -491,6 +491,145 @@
 
 </section>
 
+
+    <!-- ═══════════════════════════════════════════════════════
+         CAJA SORPRESA · El último detalle · namespace bx-
+         Módulo aislado: su JS vive en js/gift-box.js y no toca el motor.
+         ═══════════════════════════════════════════════════════ -->
+    <section class="bx-scene" id="caja" aria-label="Una caja sorpresa para ti">
+      <div class="bx-veil" aria-hidden="true"></div>
+
+      <div class="bx-copy">
+        <p class="bx-kicker">Antes de cerrar el libro</p>
+        <h2 class="bx-title">Hay algo<br /><em>m&aacute;s para ti</em></h2>
+        <p class="bx-lede">
+          Al final del libro qued&oacute; una caja con tu nombre.
+          Dentro guard&eacute; pedacitos de nosotros que no cab&iacute;an
+          en ninguna p&aacute;gina.
+        </p>
+        <span class="bx-mark">&Aacute;brela despacio</span>
+      </div>
+
+      <div class="bx-room">
+        <div class="bx-moon" aria-hidden="true"></div>
+        <i class="bx-bokeh bx-bokeh--a" aria-hidden="true"></i>
+        <i class="bx-bokeh bx-bokeh--b" aria-hidden="true"></i>
+        <i class="bx-candle bx-candle--l" aria-hidden="true"></i>
+        <i class="bx-candle bx-candle--r" aria-hidden="true"></i>
+
+        <div class="bx-dust" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="bx-petals" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+
+        <div class="bx-stage">
+          <div class="bx-surface" aria-hidden="true"></div>
+          <div class="bx-shadow" aria-hidden="true"></div>
+
+          <!-- Recuerdos: ocultos tras las paredes de la caja hasta la apertura -->
+          <div class="bx-content" id="bxCards">
+            <button class="bx-card bx-card--p1" type="button" data-item="0" aria-label="Ver la foto: Un instante">
+              <span class="bx-card__photo"><img src="img/album-2.jpg" alt="" /></span>
+              <span class="bx-card__label">Un instante</span>
+              <span class="bx-card__stamp"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+            </button>
+            <button class="bx-note bx-note--t1" type="button" data-item="1" aria-label="Leer la carta: Lo que pienso">
+              <span class="bx-note__icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+              <span class="bx-note__script">Lo que pienso</span>
+              <span class="bx-note__mini">Carta</span>
+            </button>
+            <button class="bx-card bx-card--p2" type="button" data-item="2" aria-label="Ver la foto: Contigo">
+              <span class="bx-card__photo"><img src="img/album-4.jpg" alt="" /></span>
+              <span class="bx-card__label">Contigo</span>
+              <span class="bx-card__stamp"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+            </button>
+            <button class="bx-note bx-note--t2" type="button" data-item="3" aria-label="Leer la carta: Mi lugar favorito">
+              <span class="bx-note__icon"><i class="fa-solid fa-spa" aria-hidden="true"></i></span>
+              <span class="bx-note__script">Mi lugar favorito</span>
+              <span class="bx-note__mini">Carta</span>
+            </button>
+            <button class="bx-card bx-card--p3" type="button" data-item="4" aria-label="Ver la foto: Para siempre">
+              <span class="bx-card__photo"><img src="img/nuestra-foto.jpg" alt="" /></span>
+              <span class="bx-card__label">Para siempre</span>
+              <span class="bx-card__stamp"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+            </button>
+            <button class="bx-note bx-note--t3" type="button" data-item="5" aria-label="Leer la carta: Promesa">
+              <span class="bx-note__icon"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
+              <span class="bx-note__script">Promesa</span>
+              <span class="bx-note__mini">Carta</span>
+            </button>
+          </div>
+
+          <i class="bx-puff bx-puff--a" aria-hidden="true"></i>
+          <i class="bx-puff bx-puff--b" aria-hidden="true"></i>
+          <i class="bx-puff bx-puff--c" aria-hidden="true"></i>
+          <p class="bx-cue">Hay recuerdos esperando</p>
+
+<!-- La caja regalo v8: caja rígida REAL de dos piezas (base + tapa
+               telescópica). Geometría 3D CSS pura: caras con translateZ bajo una
+               cámara frontal-tiltada. Tapa con cinta de satén ceñida y lazo de
+               tela. Al abrir, el lazo se desata y se posa; la tapa SE ELEVA y
+               la base revela su interior de papel crema con los recuerdos. -->
+          <button class="bx-hit" id="boxHit" type="button" aria-label="Abrir la caja sorpresa" aria-haspopup="dialog" aria-expanded="false">
+            <span class="bx-box">
+              <span class="fx-rig">
+                <!-- TAPA: se eleva entera al abrir -->
+                <span class="fx-lid">
+                  <i class="fx-f fx-lid__top"><i class="fx-strap fx-strap--across"></i></i>
+                  <i class="fx-f fx-lid__front"><i class="fx-strap fx-strap--front"></i></i>
+                  <i class="fx-f fx-lid__back"></i>
+                  <i class="fx-f fx-lid__left"></i>
+                  <i class="fx-f fx-lid__right"></i>
+                  <i class="fx-f fx-lid__inner"></i>
+                </span>
+                <!-- BASE: permanece; interior de papel crema con los recuerdos -->
+                <span class="fx-base">
+                  <i class="fx-f fx-base__front"></i>
+                  <i class="fx-f fx-base__left"></i>
+                  <i class="fx-f fx-base__right"></i>
+                  <i class="fx-f fx-base__inner-back"></i>
+                  <i class="fx-f fx-base__inner-l"></i>
+                  <i class="fx-f fx-base__inner-r"></i>
+                  <i class="fx-f fx-base__floor">
+                    <i class="bx-glow"></i>
+                    <i class="bx-spill"></i>
+                  </i>
+                </span>
+                <!-- Lazo de tela: se desata y cae a la mesa antes de la tapa -->
+                <span class="bx-bow" aria-hidden="true">
+                  <span class="bx-bow__loop bx-bow__loop--l"></span>
+                  <span class="bx-bow__loop bx-bow__loop--r"></span>
+                  <span class="bx-bow__tail bx-bow__tail--l"></span>
+                  <span class="bx-bow__tail bx-bow__tail--r"></span>
+                  <span class="bx-bow__knot"></span>
+                  <span class="bx-tag">&hearts;</span>
+                </span>
+              </span>
+            </span>
+            <i class="fx-lid-shadow" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="bx-view" id="boxView" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="viewTitle">
+        <div class="bx-view__veil" data-bx-view-close></div>
+        <figure class="bx-view__paper">
+          <button class="bx-view__close" type="button" data-bx-view-close aria-label="Cerrar recuerdo">&#10005;</button>
+          <p class="bx-view__eyebrow">Recuerdo</p>
+          <div class="bx-view__photo"><img id="viewImg" src="" alt="" /></div>
+          <figcaption class="bx-view__caption">
+            <h3 id="viewTitle"></h3>
+            <span class="bx-view__rule"></span>
+            <p id="viewText"></p>
+            <span class="bx-view__sign">&mdash; tuyo, siempre</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+
     <footer>
       Hecho para Ashley Nicolle, con mucho cariño. <i class="fa-solid fa-heart" aria-hidden="true"></i>
     </footer>
@@ -512,5 +651,17 @@
   <script src="js/player/player-ui.js"></script>
   <script src="js/player/player.js?v=phase2"></script>
   <script src="js/script.js"></script>
+  <script src="js/gift-box.js?v=26"></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
