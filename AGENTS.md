@@ -66,6 +66,12 @@ Debe sentirse como un regalo de lujo: **elegancia, fluidez, suavidad, realismo, 
 > lid=97°, 6/6 landed+settled, consola limpia) y móvil (343×660, inter-card gaps≥18px,
 > 0 intersecciones, 6/6 landed+settled). Performance: LCP=455ms, CLS=0.00. Backups:
 > `backups/*-20260826-pre-v5.*`.
+>
+> **Nota (2026-09-09 · caja ELIMINADA):** la caja sorpresa fue eliminada por petición
+> del autor. El libro vuelve a ser la pieza central (estado estable V10, commit
+> `278c456`), **sin caja**. Archivos de la caja movidos a `backups/`
+> (`book-box-removed-*`, `book-restore-before-*`). El estado estable está documentado
+> en `BOOK_STABLE_STATE.md`. **No reintroducir la caja.**
 
 ### Archivos y responsabilidades
 
@@ -76,7 +82,6 @@ Debe sentirse como un regalo de lujo: **elegancia, fluidez, suavidad, realismo, 
 | `js/script.js` | **Motor del libro**: apertura, cierre, hojas, llave, candado, navegación, música | 🔒 Zona prohibida |
 | `js/book-sounds.js` | Música de fondo del libro | 🟡 Editar con cuidado |
 | `js/flowers.js` | Efecto de flores | 🟢 Capa adicional |
-| `js/gift-box.js` | Caja sorpresa (`bx-`): estados, apertura GSAP, cartas | 🟢 Capa adicional |
 | `js/photo-editor.js` | Editor de fotos de las páginas | 🟢 Capa adicional |
 | `js/player/player-data.js` | Datos de canciones (con campo `audio`) | 🟡 Editar con cuidado |
 | `js/player/player-playlist.js` | Cola/orden de reproducción | 🟡 Editar con cuidado |
@@ -160,3 +165,591 @@ Si un cambio no hace la página más lujosa, replantearlo.
 - Commits en español, imperativo, descriptivos (comando `commit`).
 - Validar siempre con el servidor local `http://127.0.0.1:8123`.
 - No versionar capturas ni backups (están en `.gitignore`).
+
+# REGLA GLOBAL — CONTINUIDAD VISUAL ENTRE ENTORNOS Y ATMÓSFERAS
+
+Cuando una experiencia web tenga más de un entorno, escena, sección visual o atmósfera, TODA transición entre ellas debe tratarse como una transformación del MISMO UNIVERSO VISUAL.
+
+El objetivo no es colocar un nuevo fondo encima del anterior.
+
+El objetivo es hacer sentir que el espacio existente evoluciona naturalmente hacia una nueva atmósfera.
+
+============================================================
+
+1. PRINCIPIO FUNDAMENTAL
+   ============================================================
+
+NO construir:
+
+ENTORNO A
+↓
+bloque nuevo
+↓
+fondo nuevo
+↓
+ENTORNO B
+
+DEBE construirse:
+
+ENTORNO A
+↓
+TRANSICIÓN
+↓
+EVOLUCIÓN DE LUZ/COLOR/PROFUNDIDAD
+↓
+ENTORNO B
+
+La nueva escena debe sentirse como una evolución natural de la anterior.
+
+El usuario no debería pensar:
+
+"ahora apareció otra sección."
+
+Debe pensar:
+
+"el mismo mundo acaba de transformarse."
+
+============================================================
+2. PROHIBICIÓN DE "CAPAS PEGADAS"
+=================================
+
+Evitar explícitamente:
+
+* fondos rectangulares independientes;
+* paneles gigantes usados como escenario;
+* tarjetas envolviendo escenas completas;
+* imágenes de fondo pegadas detrás de un componente;
+* overlays con límites visuales evidentes;
+* cambios bruscos de color;
+* bloques con bordes que delaten dónde empieza el nuevo entorno;
+* una escena colocada encima de otra sin transición.
+
+No utilizar una nueva sección visual como si fuera una tarjeta.
+
+============================================================
+3. CONTINUIDAD DEL UNIVERSO
+===========================
+
+Antes de crear un nuevo entorno, analizar el entorno anterior.
+
+Comparar:
+
+* temperatura de color;
+* luminosidad;
+* contraste;
+* saturación;
+* textura;
+* materiales;
+* dirección de luz;
+* profundidad;
+* ritmo visual;
+* densidad de elementos;
+* lenguaje tipográfico;
+* escala de objetos;
+* sensación emocional.
+
+La nueva atmósfera debe HEREDAR algunos de esos atributos.
+
+No crear una identidad completamente desconectada salvo que el usuario lo pida explícitamente.
+
+============================================================
+4. TRANSICIÓN DE COLOR
+======================
+
+Nunca cambiar de un color A a un color B de forma arbitraria.
+
+Preferir:
+
+* gradientes continuos;
+* mezcla de tonalidades;
+* variación gradual de saturación;
+* variación gradual de luminosidad;
+* transición de temperatura;
+* luces ambientales que crucen la frontera;
+* color bleeding;
+* pseudo-elementos difusos.
+
+La transición debe evitar una línea visual que marque:
+
+"AQUÍ TERMINA EL FONDO ANTERIOR."
+
+============================================================
+5. TRANSICIÓN DE LUZ
+====================
+
+La iluminación es una de las herramientas principales para unir dos ambientes.
+
+En lugar de cambiar repentinamente toda la iluminación:
+
+* modificar gradualmente la intensidad;
+* modificar progresivamente la temperatura;
+* desplazar suavemente el foco;
+* introducir nuevas luces mientras las antiguas pierden presencia;
+* mantener continuidad en sombras y highlights.
+
+La iluminación debe parecer evolucionar físicamente dentro del espacio.
+
+============================================================
+6. TRANSICIÓN DE PROFUNDIDAD
+============================
+
+La profundidad también debe continuar entre entornos.
+
+Evitar:
+
+fondo plano A
+→
+fondo plano B.
+
+Preferir:
+
+foreground
+→
+midground
+→
+background
+
+con elementos que ayuden a conectar ambos espacios.
+
+Puede utilizarse:
+
+* niebla sutil;
+* partículas;
+* sombras ambientales;
+* gradientes;
+* luz difusa;
+* elementos que atraviesen la zona de transición.
+
+============================================================
+7. TRANSICIÓN DE MATERIALES Y TEXTURAS
+======================================
+
+Cuando exista un cambio de materiales:
+
+NO saltar directamente de uno a otro si la experiencia no lo requiere.
+
+Buscar una transición visual.
+
+Ejemplo conceptual:
+
+madera clara
+→
+madera más cálida
+→
+superficie más refinada
+
+No:
+
+madera
+→
+rectángulo completamente distinto.
+
+============================================================
+8. ELEMENTOS PUENTE
+===================
+
+Cuando sea apropiado, utilizar elementos que conecten ambas atmósferas.
+
+Ejemplos:
+
+* luz;
+* sombras;
+* pétalos;
+* partículas;
+* reflejos;
+* vegetación;
+* pequeños objetos;
+* texturas.
+
+Estos elementos pueden aparecer en ambos espacios y cambiar progresivamente.
+
+Esto ayuda a crear continuidad.
+
+============================================================
+9. TRANSICIÓN ESPACIAL
+======================
+
+No tratar cada sección como una isla.
+
+Preguntarse:
+
+"¿Desde dónde viene el espacio?"
+
+"¿Hacia dónde continúa?"
+
+"¿Dónde está la luz?"
+
+"¿Qué elementos podrían existir en ambos lugares?"
+
+La respuesta debe influir en la composición.
+
+============================================================
+10. TRANSICIÓN EMOCIONAL
+========================
+
+No solamente debe cambiar la apariencia.
+
+Debe cambiar también la ATMÓSFERA EMOCIONAL de manera progresiva.
+
+Ejemplos:
+
+tranquilo
+→
+íntimo
+→
+cálido
+→
+especial
+
+o:
+
+luminoso
+→
+sereno
+→
+misterioso
+
+La transición debe tener una narrativa.
+
+Evitar cambios emocionales bruscos sin una razón.
+
+============================================================
+11. EL NUEVO ENTORNO NO DEBE COMPETIR CON EL OBJETO PRINCIPAL
+=============================================================
+
+Cuando exista un protagonista visual:
+
+* producto;
+* caja;
+* carta;
+* fotografía;
+* ilustración;
+* componente 3D;
+
+el entorno debe reforzarlo.
+
+No aumentar la cantidad de elementos simplemente porque se está creando una nueva atmósfera.
+
+La prioridad es:
+
+PROTAGONISTA
+
+>
+
+LUZ
+
+>
+
+ENTORNO
+
+>
+
+DECORACIÓN.
+
+============================================================
+12. PROHIBIDO USAR UNA IMAGEN COMO SOLUCIÓN AUTOMÁTICA
+======================================================
+
+No asumir:
+
+"Necesitamos otro ambiente → busquemos una imagen de fondo."
+
+Una imagen puede ser apropiada, pero NO debe ser la solución predeterminada.
+
+Primero considerar:
+
+* color;
+* gradientes;
+* luz;
+* profundidad;
+* textura;
+* composición;
+* partículas;
+* sombras;
+* capas atmosféricas.
+
+============================================================
+13. TRANSICIONES INVISIBLES
+===========================
+
+Una transición de alta calidad debe ser difícil de señalar.
+
+Ideal:
+
+"¿Dónde exactamente cambió el entorno?"
+
+Si el usuario puede señalar claramente un borde, panel o bloque:
+
+la transición probablemente necesita más trabajo.
+
+============================================================
+14. USAR LAS SKILLS DE DISEÑO
+=============================
+
+Cuando estén disponibles, considerar:
+
+TASTE
+→ continuidad estética, composición, calidad visual.
+
+IMPECCABLE
+→ spacing, jerarquía, consistencia, estructura, problemas visuales.
+
+EMIL KOWALSKI
+→ motion, easing, microinteracciones y transiciones.
+
+Estas skills deben usarse como herramientas de criterio.
+
+NO deben utilizarse como justificación para rediseñar arbitrariamente toda la página.
+
+============================================================
+15. INVESTIGACIÓN CUANDO SEA ÚTIL
+=================================
+
+Si una transición de entorno es especialmente compleja, se permite investigar referencias profesionales sobre:
+
+* cinematic transitions;
+* atmospheric transitions;
+* environmental storytelling;
+* premium product scenes;
+* art direction;
+* interactive storytelling;
+* seamless section transitions.
+
+No copiar diseños ni código.
+
+Extraer principios.
+
+============================================================
+16. MOVIMIENTO DURANTE EL CAMBIO
+================================
+
+Si el entorno cambia mediante animación:
+
+NO hacer:
+
+background A
+→
+fade
+→
+background B
+
+como solución automática.
+
+Preferir, cuando sea apropiado:
+
+* movimiento progresivo de luz;
+* cambios graduales de color;
+* partículas que migran;
+* profundidad que evoluciona;
+* pequeñas variaciones de escala;
+* transición atmosférica.
+
+El objetivo es continuidad.
+
+============================================================
+17. RENDIMIENTO
+===============
+
+Las transiciones deben ser eficientes.
+
+Preferir:
+
+* transform;
+* opacity;
+* gradientes;
+* capas ligeras;
+* composición GPU cuando corresponda.
+
+Evitar:
+
+* filtros extremadamente pesados;
+* blur excesivo;
+* múltiples efectos permanentes;
+* animaciones costosas innecesarias;
+* loops infinitos sin propósito.
+
+============================================================
+18. RESPONSIVE
+==============
+
+La continuidad visual debe mantenerse en:
+
+* desktop;
+* tablet;
+* móvil.
+
+No asumir que una transición correcta en desktop funcionará automáticamente en 390×844.
+
+En móvil:
+
+* evitar cortes;
+* evitar bandas;
+* evitar paneles visibles;
+* mantener continuidad de color y profundidad.
+
+============================================================
+19. VALIDACIÓN VISUAL
+=====================
+
+Cuando sea posible, validar con:
+
+* Playwright;
+* Chrome DevTools;
+* screenshots.
+
+Revisar:
+
+1. antes de la transición;
+2. mitad de la transición;
+3. después de la transición;
+4. desktop;
+5. móvil.
+
+La transición debe seguir pareciendo un mismo universo en todas las etapas.
+
+============================================================
+20. TEST DE CALIDAD
+===================
+
+Antes de considerar una transición terminada, preguntar:
+
+¿Parece que apareció un fondo nuevo?
+
+Si sí:
+CORREGIR.
+
+¿Se ve una frontera entre las dos escenas?
+
+Si sí:
+CORREGIR.
+
+¿Los colores parecen pertenecer al mismo universo?
+
+Si no:
+CORREGIR.
+
+¿La iluminación conecta ambos espacios?
+
+Si no:
+CORREGIR.
+
+¿La nueva atmósfera parece pegada?
+
+Si sí:
+CORREGIR.
+
+¿El protagonista sigue siendo el foco?
+
+Si no:
+CORREGIR.
+
+¿El cambio tiene una narrativa emocional?
+
+Si no:
+CORREGIR.
+
+============================================================
+21. REGLA PARA CAMBIOS DE ATMÓSFERA
+===================================
+
+Un cambio de atmósfera NO significa:
+
+"poner otro fondo."
+
+Significa:
+
+"transformar el espacio."
+
+El espacio debe:
+
+* cambiar;
+* evolucionar;
+* respirar;
+* conservar continuidad;
+* mantener su identidad.
+
+============================================================
+22. REGLA PARA FUTUROS AGENTS
+=============================
+
+Cualquier AGENT que trabaje en:
+
+* diseño;
+* frontend;
+* UI;
+* UX;
+* motion;
+* experiencias interactivas;
+
+debe considerar estas reglas antes de crear una nueva escena o atmósfera.
+
+No introducir fondos independientes por defecto.
+
+No crear paneles visuales para separar ambientes sin una razón explícita.
+
+No tratar cada sección como una página independiente cuando el objetivo sea una experiencia continua.
+
+============================================================
+23. CRITERIO DE DISEÑO FINAL
+============================
+
+Quiero que las transiciones hagan sentir:
+
+"el mundo continúa"
+
+y no:
+
+"el mundo cambió de página."
+
+La nueva atmósfera debe sentirse descubierta, no colocada.
+
+La escena debe transformarse, no superponerse.
+
+La luz debe conectar, no dividir.
+
+El color debe evolucionar, no saltar.
+
+La profundidad debe continuar, no reiniciarse.
+
+============================================================
+24. PRINCIPIO SUPREMO
+=====================
+
+DISEÑAR EL CAMBIO.
+
+NO DISEÑAR DOS FONDOS.
+
+Una transición excelente no se percibe como una transición.
+
+Se percibe como una evolución natural del mismo universo.
+# REGLA SUPREMA — OBLIGATORIA
+
+NINGÚN CAMBIO VISUAL, FUNCIONAL O DE ARQUITECTURA SE CONSIDERA TERMINADO HASTA QUE EL RESULTADO REAL HAYA SIDO EJECUTADO Y VERIFICADO VISUALMENTE.
+
+Código que compila ≠ trabajo terminado.
+Código sin errores de consola ≠ trabajo terminado.
+
+OBLIGATORIO:
+
+1. Ejecutar la aplicación real.
+2. Inspeccionar el resultado real.
+3. Verificar visualmente los cambios.
+4. Comprobar que el comportamiento corresponde exactamente con la intención solicitada.
+5. Corregir cualquier problema encontrado.
+6. Volver a ejecutar y verificar.
+7. Solo entonces considerar la tarea TERMINADA.
+
+Para tareas visuales, SIEMPRE que sea posible, utilizar screenshots, inspección visual, navegador, Playwright, DevTools o análisis de imágenes.
+
+NO se permite declarar una tarea "terminada" basándose únicamente en:
+- lectura del código;
+- ausencia de errores;
+- compilación exitosa;
+- suposiciones;
+- "debería verse bien".
+
+LA FUENTE DE VERDAD ES EL RESULTADO REAL.
+
+Si el resultado real contradice la intención del usuario, el trabajo NO está terminado.
+
+Si una captura, imagen o referencia visual del usuario demuestra que algo está mal, esa evidencia visual tiene prioridad sobre la interpretación teórica del código.

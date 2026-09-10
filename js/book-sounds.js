@@ -7,10 +7,6 @@
       AudioManager.play(tipo, { pitch })  → 'turn' | 'bloom' | 'fold'
                                              | 'letterOpen' | 'letterClose'
                                              | 'hover' | 'click'
-                                             | 'boxTension' | 'boxRibbon'
-                                             | 'boxLid' | 'boxLidSettle'
-                                              | 'boxGlow' | 'boxCard' | 'boxCardLand'
-                                              | 'boxPaper' | 'boxWall'
      AudioManager.unlock()               → crea/reactiva el contexto (gesto)
      AudioManager.setVolume(v)           → 0..1
      AudioManager.toggleMute()           → devuelve el nuevo estado
@@ -212,87 +208,6 @@
     tone({ freq: 1350, dur: 0.05, type: "sine", vol: 0.045, attack: 0.004 });
   }
 
-  /* ══ CAJA SORPRESA · sonidos de la secuencia de apertura (box*) ══ */
-
-  /* Tensión: el lazo se aprieta un instante antes de soltarse */
-  function boxTension() {
-    if (gate("boxTension", 300)) return;
-    unlock();
-    var j = 0.94 + Math.random() * 0.12;
-    noise({ type: "bandpass", freq: 480 * j, freqEnd: 720, q: 3, dur: 0.2, vol: 0.09, attack: 0.02 });
-    tone({ freq: 140, freqEnd: 118, dur: 0.22, type: "sine", vol: 0.05 });
-  }
-
-  /* El lazo se desata: seda deslizándose con chasquido final */
-  function boxRibbon() {
-    if (gate("boxRibbon", 400)) return;
-    unlock();
-    noise({ type: "bandpass", freq: 1650, freqEnd: 520, q: 1.6, dur: 0.34, vol: 0.16, attack: 0.012 });
-    noise({ type: "highpass", freq: 2800, dur: 0.1, vol: 0.05, delay: 0.26, attack: 0.005 });
-  }
-
-  /* La tapa se levanta: cartón rígido con peso */
-  function boxLid() {
-    if (gate("boxLid", 700)) return;
-    unlock();
-    var j = 0.92 + Math.random() * 0.16;
-    noise({ type: "bandpass", freq: 300 * j, freqEnd: 560, q: 4, dur: 0.55, vol: 0.14, attack: 0.05 });
-    tone({ freq: 96 * j, freqEnd: 132, dur: 0.5, type: "triangle", vol: 0.04 });
-  }
-
-  /* La tapa se asienta abierta: golpe grave */
-  function boxLidSettle() {
-    if (gate("boxLidSettle", 500)) return;
-    unlock();
-    noise({ type: "lowpass", freq: 500, freqEnd: 160, dur: 0.16, vol: 0.18, attack: 0.004 });
-    tone({ freq: 124, freqEnd: 84, dur: 0.19, type: "sine", vol: 0.09 });
-  }
-
-  /* Luz interior: campana cálida, más grave que la de las flores */
-  function boxGlow() {
-    if (gate("boxGlow", 500)) return;
-    unlock();
-    tone({ freq: 1046.5, dur: 0.5, type: "sine", vol: 0.07, attack: 0.01, release: 0.42 });
-    tone({ freq: 1567.98, dur: 0.44, type: "sine", vol: 0.05, delay: 0.09, attack: 0.01, release: 0.36 });
-    tone({ freq: 2093, dur: 0.36, type: "sine", vol: 0.03, delay: 0.17, attack: 0.01, release: 0.28 });
-  }
-
-  /* Una carta sale disparada: chasquido de papel */
-  function boxCard() {
-    if (gate("boxCard", 260)) return;
-    unlock();
-    var j = 0.9 + Math.random() * 0.2;
-    noise({ type: "bandpass", freq: 950 * j, freqEnd: 1550 * j, q: 2, dur: 0.16, vol: 0.12, attack: 0.008 });
-  }
-
-  /* La carta aterriza: toque seco sobre la superficie */
-  function boxCardLand() {
-    if (gate("boxCardLand", 240)) return;
-    unlock();
-    var j = 0.92 + Math.random() * 0.16;
-    noise({ type: "bandpass", freq: 460 * j, q: 1.6, dur: 0.07, vol: 0.12, attack: 0.004 });
-    tone({ freq: 148 * j, freqEnd: 96, dur: 0.09, type: "sine", vol: 0.05 });
-  }
-
-  /* Tela/cinta cayendo al suelo: flop suave con asentamiento */
-  function boxPaper() {
-    if (gate("boxPaper", 300)) return;
-    unlock();
-    var j = 0.9 + Math.random() * 0.2;
-    noise({ type: "bandpass", freq: 780 * j, freqEnd: 300, q: 1.1, dur: 0.26, vol: 0.15, attack: 0.02 });
-    noise({ type: "lowpass", freq: 420, freqEnd: 140, dur: 0.12, vol: 0.12, delay: 0.16, attack: 0.006 });
-  }
-
-  /* Golpe suave de cartón al caer una pared */
-  function boxWall() {
-    if (gate("boxWall", 260)) return;
-    unlock();
-    var j = 0.92 + Math.random() * 0.16;
-    noise({ type: "lowpass", freq: 560 * j, freqEnd: 180, dur: 0.13, vol: 0.17, attack: 0.004 });
-    tone({ freq: 112 * j, freqEnd: 78, dur: 0.16, type: "sine", vol: 0.08 });
-    noise({ type: "bandpass", freq: 900 * j, q: 1.4, dur: 0.05, vol: 0.05, attack: 0.003 });
-  }
-
   var AudioManager = {
     unlock: unlock,
 
@@ -306,15 +221,6 @@
           case "letterClose": letterClose(); break;
           case "hover": hover(); break;
           case "click": click(); break;
-          case "boxTension": boxTension(); break;
-          case "boxRibbon": boxRibbon(); break;
-          case "boxLid": boxLid(); break;
-          case "boxLidSettle": boxLidSettle(); break;
-          case "boxGlow": boxGlow(); break;
-          case "boxCard": boxCard(); break;
-          case "boxCardLand": boxCardLand(); break;
-          case "boxPaper": boxPaper(); break;
-          case "boxWall": boxWall(); break;
         }
       } catch (e) {
         /* nunca romper la experiencia si el audio falla */
