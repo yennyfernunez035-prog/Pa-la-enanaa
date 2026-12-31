@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Para Ashley Nicolle</title>
   <link rel="stylesheet" href="css/styles.css?v=20260908R17">
+  <link rel="stylesheet" href="css/gift-box.css?v=20261106">
 
   <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -495,6 +496,159 @@
 
 </section>
 
+  <section class="gift-section" aria-label="Caja de regalo">
+    <header class="gift-header">
+      <span class="gift-kicker">Un detalle para la enana</span>
+      <h2 class="gift-title">Hay algo más <em>guardado</em> para ti</h2>
+      <p class="gift-subtitle">No es solo una caja. Es un recuerdo guardado con cuidado, esperando a que lo abras despacio.</p>
+    </header>
+
+    <!-- ESCENA 3D -->
+    <div class="gb-scene" data-state="REST">
+      <div class="gb-atmo gb-atmo--rose" aria-hidden="true"></div>
+      <div class="gb-atmo gb-atmo--gold" aria-hidden="true"></div>
+
+      <div class="gb-stage">
+        <div class="gb-contact-shadow" aria-hidden="true"></div>
+        <button class="gb-hit" type="button" aria-label="Abrir caja de regalo" aria-expanded="false"></button>
+        <div class="gb-cue"><i class="fa-solid fa-hand-pointer"></i> Toca la caja</div>
+
+        <div class="gb-box-wrap">
+          <div class="gb-box-position">
+            <div class="gb-box-interaction">
+              <div class="gb-box-rig">
+                
+                <!-- CUERPO EXTERIOR -->
+                <div class="gb-face gb-face-front">
+                  <div class="gb-texture"></div>
+                  <div class="gb-ribbon gb-ribbon--front-v"></div>
+                  <div class="gb-ribbon gb-ribbon--front-h"></div>
+                </div>
+                <div class="gb-face gb-face-back">
+                  <div class="gb-texture"></div>
+                </div>
+                <div class="gb-face gb-face-left">
+                  <div class="gb-texture"></div>
+                  <div class="gb-ribbon gb-ribbon--left-h"></div>
+                </div>
+                <div class="gb-face gb-face-right">
+                  <div class="gb-texture"></div>
+                  <div class="gb-ribbon gb-ribbon--right-h"></div>
+                </div>
+                <div class="gb-face gb-face-bottom">
+                  <div class="gb-texture"></div>
+                </div>
+
+                <!-- CAVIDAD INTERIOR REAL -->
+                <div class="gb-cavity" aria-hidden="true">
+                  <div class="gb-face gb-cavity-floor"></div>
+                  <div class="gb-face gb-cavity-back"></div>
+                  <div class="gb-face gb-cavity-front"></div>
+                  <div class="gb-face gb-cavity-left"></div>
+                  <div class="gb-face gb-cavity-right"></div>
+                  
+                  <div class="gb-tissue-paper">
+                    <div class="gb-tissue-fold gb-tissue--1"></div>
+                    <div class="gb-tissue-fold gb-tissue--2"></div>
+                  </div>
+
+                  <div class="gb-inner-glow"></div>
+                </div>
+
+                <!-- TAPA DE LA CAJA CON BISAGRA -->
+                <div class="gb-lid-rig">
+                  <div class="gb-lid-face gb-lid-top">
+                    <div class="gb-texture"></div>
+                    <div class="gb-ribbon gb-ribbon--lid-v"></div>
+                    <div class="gb-ribbon gb-ribbon--lid-h"></div>
+                  </div>
+                  
+                  <div class="gb-lid-face gb-lid-inner"></div>
+                  <div class="gb-lid-face gb-lid-front">
+                    <div class="gb-ribbon gb-ribbon--lid-front"></div>
+                  </div>
+                  <div class="gb-lid-face gb-lid-back"></div>
+                  <div class="gb-lid-face gb-lid-left"></div>
+                  <div class="gb-lid-face gb-lid-right"></div>
+                </div>
+
+                <!-- Lazo (Bow): fuera de la tapa para que su vuelo no herede la bisagra.
+                     Misma posición cerrada: lid-rig(0,-60,-85) + bow-pos(0,-8,87) = (0,-68,2) -->
+                <div class="gb-bow-pos">
+                  <div class="gb-bow">
+                    <div class="gb-bow__loop gb-bow__loop--left"></div>
+                    <div class="gb-bow__loop gb-bow__loop--right"></div>
+                    <div class="gb-bow__knot"></div>
+                    <div class="gb-bow__tail gb-bow__tail--left"></div>
+                    <div class="gb-bow__tail gb-bow__tail--right"></div>
+
+                    <div class="gb-tag" aria-hidden="true">
+                      <span class="gb-tag-text">Pa' ti<br>Ashley</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ZONA DE CARTAS -->
+                <div class="gb-card-zone">
+                  <div class="gb-card" data-idx="0" role="button" tabindex="-1" aria-hidden="true">
+                    <div class="gb-card__face">
+                      <div class="gb-card__seal">♥</div>
+                      <div class="gb-card__icon">✿</div>
+                      <p class="gb-card__text">Eres la clase de persona que hace que todo se sienta más bonito.</p>
+                      <span class="gb-card__sig">— para ti</span>
+                    </div>
+                  </div>
+
+                  <div class="gb-card" data-idx="1" role="button" tabindex="-1" aria-hidden="true">
+                    <div class="gb-card__face">
+                      <div class="gb-card__seal">♥</div>
+                      <div class="gb-card__icon">☾</div>
+                      <p class="gb-card__text">Gracias por existir de la forma en que existes: sin pedir permiso y sin darte cuenta de cuánto iluminas.</p>
+                      <span class="gb-card__sig">— con cariño</span>
+                    </div>
+                  </div>
+
+                  <div class="gb-card" data-idx="2" role="button" tabindex="-1" aria-hidden="true">
+                    <div class="gb-card__face">
+                      <div class="gb-card__seal">♥</div>
+                      <div class="gb-card__icon">✦</div>
+                      <p class="gb-card__text">Si algún día dudas de ti, recuerda: hay alguien que te piensa con una sonrisa.</p>
+                      <span class="gb-card__sig">— siempre</span>
+                    </div>
+                  </div>
+
+                  <div class="gb-card" data-idx="3" role="button" tabindex="-1" aria-hidden="true">
+                    <div class="gb-card__face">
+                      <div class="gb-card__seal">♥</div>
+                      <div class="gb-card__icon">❋</div>
+                      <p class="gb-card__text">Tu presencia vale más de lo que imaginas. No lo olvides.</p>
+                      <span class="gb-card__sig">— yo</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="gb-reclose" type="button"><i class="fa-solid fa-box-open"></i> Cerrar la caja</button>
+
+      <!-- MODAL DE DETALLE DE CARTA -->
+      <div class="gb-card-view" aria-hidden="true">
+        <div class="gb-card-view__wash"></div>
+        <div class="gb-card-view__paper">
+          <button class="gb-card-view__close" type="button" aria-label="Cerrar carta"><i class="fa-solid fa-xmark"></i></button>
+          <div class="gb-card-view__icon">✿</div>
+          <div class="gb-card-view__text"></div>
+          <div class="gb-card-view__sig">— para ti</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
 <footer>
       Hecho para Ashley Nicolle, con mucho cariño. <i class="fa-solid fa-heart" aria-hidden="true"></i>
     </footer>
@@ -517,6 +671,8 @@
   <script src="js/player/player.js?v=phase2"></script>
   <script src="js/player/player-lyrics.js?v=20260830c"></script>
   <script src="js/script.js"></script>
+  <script src="js/gift-box.js?v=20261106"></script>
 </body>
 </html>
+
 

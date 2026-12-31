@@ -72,6 +72,22 @@ Debe sentirse como un regalo de lujo: **elegancia, fluidez, suavidad, realismo, 
 > `278c456`), **sin caja**. Archivos de la caja movidos a `backups/`
 > (`book-box-removed-*`, `book-restore-before-*`). El estado estable está documentado
 > en `BOOK_STABLE_STATE.md`. **No reintroducir la caja.**
+>
+> **Nota (2026-11-06 · caja REINTRODUCIDA):** por petición expresa del autor se
+> reintrodujo una **caja de regalo 3D en CSS puro** (namespace `gb-`, distinta de la
+> antigua `bx-`): sección `.gift-section` entre el libro y el footer, estilos en
+> `css/gift-box.css`, motor en `js/gift-box.js` (GSAP + `AudioManager`), 4 cartas
+> con modal de lectura y botón `.gb-reclose`. OJO: las caras 3D se pintan por
+> encima del hit-area por `preserve-3d`, así que el clic se gestiona por bubbling
+> en `.gb-box-wrap` y `.gb-reclose` vive fuera de `.gb-stage`. Backups:
+> `backups/*-20261106-gift-pre.*`, `backups/gift-box-*-20261106-pre.*`.
+>
+> **Nota (2026-11-06 · rediseño v2):** la caja pasó a ciruela profundo con tapa
+> marfil + marco dorado, cinta de satén rosado con filetes dorados
+> (`.gb-ribbon::before` + `--gb-ribbon-edge`), interior marfil con motas de pan
+> de oro, lazo con pliegues/brillos/cuenta dorada y lazo que CAE a la mesa al
+> abrir (translateZ 150, sonido `fold`). El lazo vive en `.gb-box-rig` (no en la
+> tapa) para que su animación sea independiente de la bisagra.
 
 ### Archivos y responsabilidades
 
@@ -83,6 +99,8 @@ Debe sentirse como un regalo de lujo: **elegancia, fluidez, suavidad, realismo, 
 | `js/book-sounds.js` | Música de fondo del libro | 🟡 Editar con cuidado |
 | `js/flowers.js` | Efecto de flores | 🟢 Capa adicional |
 | `js/photo-editor.js` | Editor de fotos de las páginas | 🟢 Capa adicional |
+| `css/gift-box.css` | Estilos de la caja de regalo 3D (`gb-`) | 🟢 Capa adicional |
+| `js/gift-box.js` | Motor de la caja de regalo (apertura, cartas, modal) | 🟢 Capa adicional |
 | `js/player/player-data.js` | Datos de canciones (con campo `audio`) | 🟡 Editar con cuidado |
 | `js/player/player-playlist.js` | Cola/orden de reproducción | 🟡 Editar con cuidado |
 | `js/player/player-audio.js` | Carga/reproducción de audio | 🟡 Editar con cuidado |
